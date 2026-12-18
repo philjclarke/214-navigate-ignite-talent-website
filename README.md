@@ -1,34 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ignite Talent website
 
-## Getting Started
+Commercial site for Ignite Talent (Powered by Navigate). Next.js 16, Prismic and Vercel.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server runs on [http://localhost:3002](http://localhost:3002), the port the Prismic preview and slice simulator are configured for. Ports 3000 and 3001 are used by other local projects.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Services
 
-## Learn More
+- **Prismic:** repository `ignite-talent`, master locale English (UK). Models live in `customtypes/` and `slices/`; push changes with `npx prismic push`.
+- **Vercel:** project `214-navigate-ignite-talent-website` in the `philloopdesignos-projects` team. Deploys from `main`. Deployment protection is on.
+- **Publishing:** a Prismic webhook calls `/api/revalidate` on production when documents are published or unpublished. It needs `PRISMIC_WEBHOOK_SECRET` set in Vercel.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [docs/setup-notes.md](docs/setup-notes.md) for how this was set up and the problems we hit along the way.
