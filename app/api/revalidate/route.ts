@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
-import { revalidatePrismicPages } from "@prismicio/next";
+import { PRISMIC_CACHE_TAG } from "@/prismicio";
 
 /**
  * Prismic publish webhook. Prismic sends the webhook's secret in the request
@@ -15,7 +16,10 @@ export async function POST(request: Request) {
 		return NextResponse.json({ error: "Invalid secret" }, { status: 401 });
 	}
 
-	if (body.type === "api-update") revalidatePrismicPages(body.documents);
+	// Expire every cached Prismic lookup, not only the published documents:
+	// lookups that found nothing have no document tag, and would otherwise keep
+	// serving a 404 for a newly published page.
+	if (body.type === "api-update") revalidateTag(PRISMIC_CACHE_TAG, { expire: 0 });
 
 	return NextResponse.json({ revalidated: true, now: Date.now() });
 }

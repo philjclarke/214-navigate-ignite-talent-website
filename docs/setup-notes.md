@@ -1,19 +1,23 @@
 # Setup notes: Next.js 16, Prismic and Vercel
 
-What we learned setting up this site, so the Navigate website (and any later site) can skip the same problems. The same team maintains both sites: share build conventions, keep brand and services separate.
+What we learned setting up this site and the Navigate website (`213-navigate-2027-website`), so later sites can skip the same problems. The same team maintains both sites: share build conventions, keep brand and services separate.
 
 ## Before you start
 
-- **Set the Prismic master locale to English (UK) before creating content.** We created the home page in `en-us`, then switched the master locale. The API then returned no pages, so the site showed nothing and the Vercel build failed. If you have already created content, make an `en-gb` copy of each document.
+- **Set the Prismic master locale to English (UK) before creating content.** We created the home page in `en-us`, then switched the master locale. The API then returned no pages, so the site showed nothing and the Vercel build failed. If you have already created content, make an `en-gb` copy of each document. On an empty repository, the CLI can switch it right after `prismic init`: `prismic locale add en-gb`, `prismic locale set-master en-gb`, then `prismic locale remove en-us`.
+- **The Prismic CLI refuses commands without `--task-id` and `--user-intent`.** Get an id with `npx prismic@latest task-id` and pass the same id and a one-sentence intent on every command for that piece of work. They're used for analytics only.
 - **create-next-app needs an empty folder.** Move `_reference/` aside, create the app, then move it back. Keep `_reference/` and `.DS_Store` in `.gitignore`: briefs contain internal notes and figures that aren't approved for publication.
-- **Give each site its own dev port**, set in the `dev` script (`next dev --port 3002` here). Use that port for the Prismic preview and slice simulator URLs, so both sites can run at once.
+- **Give each site its own dev port**, set in the `dev` script, and use it for the Prismic preview and slice simulator URLs, so the sites can run at once. Ports in use: 3000–3001 other projects, **3002 Ignite Talent**, **3003 Navigate**. `prismic init` sets the preview to port 3000, so replace it.
+- **`prismic push` refuses uncommitted model files.** Commit `customtypes/` and `slices/` first. Don't use `--force`.
 
 ## Next.js 16
 
 - **Projects start with `cacheComponents: true`, so every `generateStaticParams` must return at least one entry.** The `[uid]` page that `prismic init` generates fails the build when the repository has no published pages. Fix, as in `app/[uid]/page.tsx`: return `[{ uid: "home" }]` as a fallback, and redirect `/home` to `/` with `permanentRedirect`.
 - **`prismic init` removes `app/page.tsx`.** Recreate it to fetch the page with UID `home`, and add `{ "type": "page", "uid": "home", "path": "/" }` as the first route in `prismic.config.json`.
+- **A cached 404 can outlive a page's first publish.** The generated pages throw `notFound()` inside a `"use cache"` function with `cacheLife("max")`, and tag the entry only with the IDs of documents they found. A "not found" result therefore has no tag, and the publish webhook can't clear it: a page requested, or built, before it was published keeps returning 404 until the next deploy. Navigate's production home page did exactly this. Fix, in `lib/get-page.ts`: tag every lookup with a shared `prismic` tag (`PRISMIC_CACHE_TAG` in `prismicio.ts`), return `null` on `NotFoundError` (rethrow anything else, so an outage isn't cached as a missing page), call `notFound()` outside the cache, and have the webhook expire the shared tag.
+- **Missing pages return 200, not 404 (unresolved).** With Partial Prerendering the status is sent before the route finds out the page is missing, so Next serves the not-found page with status 200 and `<meta name="robots" content="noindex">`. Fix before launch if the brief asks for real 404s.
 - **A stray `package-lock.json` in the home folder makes Turbopack guess the wrong root.** Set `turbopack.root: __dirname` in `next.config.ts`.
-- If TypeScript rejects `PageProps<"/[uid]">` after adding routes, run `npx next typegen`.
+- If TypeScript rejects `PageProps<"/[uid]">` after adding routes, run `npx next typegen` (or `npm run build`, which generates the route types).
 
 ## Vercel
 
@@ -21,14 +25,16 @@ What we learned setting up this site, so the Navigate website (and any later sit
 - Deployment protection is on by default, which suits a private preview. Prismic's webhook can't get through it unless you turn on **Protection Bypass for Automation**:
   `npx vercel project protection enable <project-name> --protection-bypass --protection-bypass-secret <32-character secret>`.
   Then add `?x-vercel-protection-bypass=<secret>` to the webhook URL.
+- **Check a protected deployment from the terminal** with `npx vercel curl <path>` (add `--deployment <url>` for a branch preview). It handles the bypass for you.
+- **An environment variable added after a deploy needs a redeploy** before the site sees it: `npx vercel redeploy <deployment url> --target production`.
 
 ## Publish webhook
 
-The `/api/revalidate` route that Prismic generates accepts any request. Replace it with the version below. It checks the secret Prismic sends in the request body, and refuses everything when the env var isn't set.
+The `/api/revalidate` route that Prismic generates accepts any request. Replace it with the version below. It checks the secret Prismic sends in the request body, refuses everything when the env var isn't set, and expires every cached Prismic lookup on each publish.
 
-1. Generate a secret: `openssl rand -hex 32`.
-2. Store it in Vercel as a sensitive Production variable: `npx vercel env add PRISMIC_WEBHOOK_SECRET production --sensitive`.
-3. Deploy the route below.
+1. Generate the secrets inside the commands that use them (for example into a private temporary file, deleted afterwards), so they never appear in a chat or a log.
+2. Store the webhook secret in Vercel as a sensitive Production variable: `npx vercel env add PRISMIC_WEBHOOK_SECRET production --sensitive` (it reads the value from stdin).
+3. Deploy the route below, with `lib/get-page.ts`.
 4. Create the webhook with the same secret:
    `npx prismic webhook create "<production URL>/api/revalidate?x-vercel-protection-bypass=<bypass secret>" -n "Vercel production revalidate" -s <secret> -t documentsPublished -t documentsUnpublished`.
 5. Test: a request with a wrong secret should get 401, and one with the right secret 200.
@@ -39,15 +45,10 @@ Don't commit secrets or paste them into chats. They can be found again in Prismi
 
 ```ts
 import { timingSafeEqual } from "node:crypto";
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
-import { revalidatePrismicPages } from "@prismicio/next";
+import { PRISMIC_CACHE_TAG } from "@/prismicio";
 
-/**
- * Prismic publish webhook. Prismic sends the webhook's secret in the request
- * body; it must match PRISMIC_WEBHOOK_SECRET (set in Vercel). Requests are
- * refused when the secret is missing or wrong, including when the env var
- * isn't set.
- */
 export async function POST(request: Request) {
 	const body = await request.json().catch(() => null);
 
@@ -55,7 +56,10 @@ export async function POST(request: Request) {
 		return NextResponse.json({ error: "Invalid secret" }, { status: 401 });
 	}
 
-	if (body.type === "api-update") revalidatePrismicPages(body.documents);
+	// Expire every cached Prismic lookup, not only the published documents:
+	// lookups that found nothing have no document tag, and would otherwise keep
+	// serving a 404 for a newly published page.
+	if (body.type === "api-update") revalidateTag(PRISMIC_CACHE_TAG, { expire: 0 });
 
 	return NextResponse.json({ revalidated: true, now: Date.now() });
 }
@@ -70,12 +74,40 @@ function isAuthorised(secret: unknown): boolean {
 }
 ```
 
+`lib/get-page.ts`:
+
+```ts
+import { cacheLife, cacheTag } from "next/cache";
+import { NotFoundError } from "@prismicio/client";
+import { cacheTagPrismicPages } from "@prismicio/next";
+import { createClient, PRISMIC_CACHE_TAG } from "@/prismicio";
+
+export async function getPage(uid: string, ref?: string) {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	try {
+		const page = await createClient().getByUID("page", uid, { ref });
+		cacheTagPrismicPages([page]);
+		return page;
+	} catch (error) {
+		if (error instanceof NotFoundError) return null;
+		throw error;
+	}
+}
+```
+
+Pages call `const page = await getPage(uid, await getPreviewRef()); if (!page) notFound();`.
+
 ## Prismic
 
-- The Prismic MCP is set up at user level in Claude Code, so it works in every project once signed in (`/mcp` → prismic → Authenticate).
+- The Prismic MCP is set up at user level in Claude Code, so it works in every project once signed in (`/mcp` → prismic → Authenticate). The CLI's `prismic mcp call <tool>` works without it.
 - Push models (`npx prismic push`) before creating documents that use them.
 - Write content changes into a release and publish only after a person has reviewed it.
 - Add two previews: localhost on the site's port plus `/api/preview`, and the Vercel URL plus `/api/preview`. Set the slice simulator to localhost plus `/slice-simulator`.
+- Web links accept relative paths such as `/colleges`, so internal links don't need a domain.
+- A new slice that's only on a feature branch won't show in the Production preview. Preview it on localhost, or merge first.
 
 ## Shared between sites, and kept separate
 
@@ -83,6 +115,6 @@ function isAuthorised(secret: unknown): boolean {
 | --- | --- |
 | Next.js App Router and TypeScript | Brand tokens, fonts and components |
 | Tailwind v4, tokens in `@theme` | Prismic repository and content models |
-| Prismic layout: `slices/`, `customtypes/`, `prismicio.ts` | Vercel project and environment variables |
+| Prismic layout: `slices/`, `customtypes/`, `prismicio.ts`, `lib/get-page.ts` | Vercel project and environment variables |
 | Slice naming, release-based publishing | Analytics properties |
 | The revalidate route above | Webhook and bypass secrets |

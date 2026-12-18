@@ -22,3 +22,9 @@ export const createClient = (config: ClientConfig = {}) => {
 		...config,
 	});
 };
+/**
+ * Cache tag on every cached Prismic lookup, including lookups that found
+ * nothing. The publish webhook expires it, so a page that was requested before
+ * it was published doesn't keep returning a cached 404.
+ */
+export const PRISMIC_CACHE_TAG = "prismic";
