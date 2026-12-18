@@ -1,0 +1,53 @@
+{
+  "id": "hero",
+  "name": "Hero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow"
+          },
+          "type": "Text"
+        },
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        },
+        "primary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary Action"
+          },
+          "type": "Link"
+        },
+        "secondary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary Action"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

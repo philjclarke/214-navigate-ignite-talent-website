@@ -1,0 +1,14 @@
+{
+  "repositoryName": "ignite-talent",
+  "routes": [
+    {
+      "type": "page",
+      "uid": "home",
+      "path": "/"
+    },
+    {
+      "type": "page",
+      "path": "/:uid"
+    }
+  ]
+}
