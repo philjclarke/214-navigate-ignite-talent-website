@@ -53,6 +53,17 @@ type PageDocumentDataSlicesSlice = HeroSlice | TextSlice
  */
 interface PageDocumentData {
 	/**
+	 * Name in the breadcrumb trail field in *Page*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: page.nav_label
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	nav_label: prismic.KeyTextField;
+	
+	/**
 	 * Slice Zone field in *Page*
 	 *
 	 * - **Field Type**: Slice Zone
@@ -106,7 +117,190 @@ interface PageDocumentData {
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-export type AllDocumentTypes = PageDocument;
+/**
+ * Item in *Settings → Menus (in the order shown) → Links (hidden until their page is published)*
+ */
+export interface SettingsDocumentDataMenusLinksItem {
+	/**
+	 * Link field in *Settings → Menus (in the order shown) → Links (hidden until their page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Description (optional) field in *Settings → Menus (in the order shown) → Links (hidden until their page is published)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].links[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Group heading (optional; same words on each link in the group) field in *Settings → Menus (in the order shown) → Links (hidden until their page is published)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].links[].heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Settings → Menus (in the order shown)*
+ */
+export interface SettingsDocumentDataMenusItem {
+	/**
+	 * Menu name field in *Settings → Menus (in the order shown)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Links (hidden until their page is published) field in *Settings → Menus (in the order shown)*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.NestedGroupField<Simplify<SettingsDocumentDataMenusLinksItem>>;
+	
+	/**
+	 * Featured product field in *Settings → Menus (in the order shown)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].feature_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	feature_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Featured product: one line field in *Settings → Menus (in the order shown)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].feature_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	feature_text: prismic.KeyTextField;
+	
+	/**
+	 * Featured product: image (optional) field in *Settings → Menus (in the order shown)*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[].feature_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	feature_image: prismic.ImageField<never>;
+}
+
+/**
+ * Item in *Settings → Footer links (hidden until their page is published)*
+ */
+export interface SettingsDocumentDataFooterLinksItem {
+	/**
+	 * Link field in *Settings → Footer links (hidden until their page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.footer_links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Content for Settings documents
+ */
+interface SettingsDocumentData {
+	/**
+	 * Menus (in the order shown) field in *Settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.menus[]
+	 * - **Tab**: Menus
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	menus: prismic.GroupField<Simplify<SettingsDocumentDataMenusItem>>;/**
+	 * Main action (Build Your Audience) field in *Settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.primary_action
+	 * - **Tab**: Actions
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	primary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Second action (Talk to Us) field in *Settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.secondary_action
+	 * - **Tab**: Actions
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	secondary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Customer login (leave empty until the portal is live) field in *Settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.login_link
+	 * - **Tab**: Actions
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	login_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;/**
+	 * Footer links (hidden until their page is published) field in *Settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.footer_links[]
+	 * - **Tab**: Footer
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	footer_links: prismic.GroupField<Simplify<SettingsDocumentDataFooterLinksItem>>;
+	
+	/**
+	 * Company details (approved wording only) field in *Settings*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.company_details
+	 * - **Tab**: Footer
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	company_details: prismic.RichTextField;
+}
+
+/**
+ * Settings document from Prismic
+ *
+ * - **API ID**: `settings`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
+
+export type AllDocumentTypes = PageDocument | SettingsDocument;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -242,6 +436,11 @@ declare module "@prismicio/client" {
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
+			SettingsDocument,
+			SettingsDocumentData,
+			SettingsDocumentDataMenusLinksItem,
+			SettingsDocumentDataMenusItem,
+			SettingsDocumentDataFooterLinksItem,
 			AllDocumentTypes,
 			HeroSlice,
 			HeroSliceDefaultPrimary,

@@ -9,6 +9,12 @@
         },
         "type": "UID"
       },
+      "nav_label": {
+        "type": "Text",
+        "config": {
+          "label": "Name in the breadcrumb trail"
+        }
+      },
       "slices": {
         "config": {
           "choices": {

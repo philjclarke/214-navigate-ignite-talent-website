@@ -1,0 +1,129 @@
+{
+  "id": "settings",
+  "label": "Settings",
+  "format": "custom",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Menus": {
+      "menus": {
+        "type": "Group",
+        "config": {
+          "label": "Menus (in the order shown)",
+          "repeat": true,
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Menu name"
+              }
+            },
+            "links": {
+              "type": "Group",
+              "config": {
+                "label": "Links (hidden until their page is published)",
+                "repeat": true,
+                "fields": {
+                  "link": {
+                    "type": "Link",
+                    "config": {
+                      "label": "Link",
+                      "allowText": true,
+                      "allowTargetBlank": true
+                    }
+                  },
+                  "description": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Description (optional)"
+                    }
+                  },
+                  "heading": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Group heading (optional; same words on each link in the group)"
+                    }
+                  }
+                }
+              }
+            },
+            "feature_link": {
+              "type": "Link",
+              "config": {
+                "label": "Featured product",
+                "allowText": true,
+                "allowTargetBlank": true
+              }
+            },
+            "feature_text": {
+              "type": "Text",
+              "config": {
+                "label": "Featured product: one line"
+              }
+            },
+            "feature_image": {
+              "type": "Image",
+              "config": {
+                "label": "Featured product: image (optional)",
+                "constraint": {},
+                "thumbnails": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "Actions": {
+      "primary_action": {
+        "type": "Link",
+        "config": {
+          "label": "Main action (Build Your Audience)",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
+      },
+      "secondary_action": {
+        "type": "Link",
+        "config": {
+          "label": "Second action (Talk to Us)",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
+      },
+      "login_link": {
+        "type": "Link",
+        "config": {
+          "label": "Customer login (leave empty until the portal is live)",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
+      }
+    },
+    "Footer": {
+      "footer_links": {
+        "type": "Group",
+        "config": {
+          "label": "Footer links (hidden until their page is published)",
+          "repeat": true,
+          "fields": {
+            "link": {
+              "type": "Link",
+              "config": {
+                "label": "Link",
+                "allowText": true,
+                "allowTargetBlank": true
+              }
+            }
+          }
+        }
+      },
+      "company_details": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Company details (approved wording only)",
+          "multi": "paragraph,hyperlink"
+        }
+      }
+    }
+  }
+}
