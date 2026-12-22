@@ -2,11 +2,31 @@ import { FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
 import { PrismicText, SliceComponentProps } from "@prismicio/react";
 import { PrismicNextLink } from "@prismicio/next";
-import { buttonPrimary, buttonSecondary, gradientLine, section } from "@/components/styles";
+import { buttonPrimary, buttonSecondary, container, gradientLine, section } from "@/components/styles";
 
 export type HeroProps = SliceComponentProps<Content.HeroSlice>;
 
 const Hero: FC<HeroProps> = ({ slice }) => {
+	if (slice.variation === "page") {
+		return (
+			<section
+				data-slice-type={slice.slice_type}
+				data-slice-variation={slice.variation}
+				className={`${container} pt-10 pb-14 md:pt-14 md:pb-20`}
+			>
+				<h1 className="max-w-[18ch] type-title">
+					<PrismicText field={slice.primary.heading} />
+				</h1>
+				<span aria-hidden className={`mt-7 ${gradientLine}`} />
+				{isFilled.richText(slice.primary.text) && (
+					<p className="mt-8 max-w-[48ch] type-lead">
+						<PrismicText field={slice.primary.text} />
+					</p>
+				)}
+			</section>
+		);
+	}
+
 	const { eyebrow, heading, text, primary_action, secondary_action } =
 		slice.primary;
 

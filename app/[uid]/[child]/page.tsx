@@ -7,6 +7,7 @@ import { PrismicRichText } from "@prismicio/react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageOpening } from "@/components/PageOpening";
+import { ShareActions } from "@/components/ShareActions";
 import { StudentExample } from "@/components/StudentExample";
 import { buttonPrimary, section } from "@/components/styles";
 import { getOffers, getProduct } from "@/lib/get-catalogue";
@@ -30,6 +31,7 @@ export default async function ProductPage({ params }: PageProps<"/[uid]/[child]"
 				<Link href={`/contact?product=${child}`} className={`${buttonPrimary} mt-8 text-lg max-md:w-full print:hidden`}>
 					{action}
 				</Link>
+				<ShareActions />
 			</PageOpening>
 
 			<div className="border-t border-ink/15">

@@ -44,7 +44,7 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 	const errors: Record<string, string> = {};
 	if (!market) errors.market = "Choose a market, or “Help me choose”.";
 	if (offer === undefined) errors.product = "Choose a product, or “Help me choose”.";
-	else if (offer && market && offer.market !== market.value) errors.product = "Choose a product for this market, or “Help me choose”.";
+	else if (offer?.market && market && offer.market !== market.value) errors.product = "Choose a product for this market, or “Help me choose”.";
 	if (!values.name) errors.name = "Enter your name.";
 	if (!EMAIL.test(values.email)) errors.email = "Enter a work email so we can reply.";
 	if (!values.organisation) errors.organisation = "Enter your organisation.";
@@ -76,7 +76,7 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 		page: text("page", 300) || undefined,
 		referrer: text("referrer", 300) || undefined,
 		tags: Object.fromEntries(
-			[...new URLSearchParams(text("page", 300).split("?")[1])].filter(([name]) => name.startsWith("utm_")),
+			[...new URLSearchParams(text("page", 300).split("?")[1])].filter(([name]) => name.startsWith("utm_") || name === "interest"),
 		),
 		receivedAt: new Date(now).toISOString(),
 	}).then(

@@ -69,7 +69,7 @@ export async function getLiveMarkets(): Promise<NavLink[]> {
 const CODE_PAGES = ["/contact"];
 
 /** The address of every published page. */
-async function getLivePaths(ref?: string): Promise<string[]> {
+export async function getLivePaths(ref?: string): Promise<string[]> {
 	"use cache";
 	cacheLife("max");
 	cacheTag(PRISMIC_CACHE_TAG);

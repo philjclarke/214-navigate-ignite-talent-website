@@ -23,6 +23,12 @@
             },
             "text": {
               "type": "SharedSlice"
+            },
+            "buying_options": {
+              "type": "SharedSlice"
+            },
+            "product_catalogue": {
+              "type": "SharedSlice"
             }
           }
         },

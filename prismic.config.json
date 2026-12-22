@@ -20,6 +20,10 @@
         "market": "market"
       },
       "path": "/:market/:uid"
+    },
+    {
+      "type": "package",
+      "path": "/:uid"
     }
   ]
 }

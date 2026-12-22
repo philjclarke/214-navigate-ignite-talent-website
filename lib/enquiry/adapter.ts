@@ -20,7 +20,7 @@ export type Enquiry = {
 	/** The page the form was on, and the page or site before it. */
 	page?: string;
 	referrer?: string;
-	/** utm_ tags from the address. */
+	/** utm_ tags from the address, and `interest`, such as a tailored price. */
 	tags: Record<string, string>;
 	receivedAt: string;
 };

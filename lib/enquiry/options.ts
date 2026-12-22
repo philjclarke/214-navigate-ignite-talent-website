@@ -14,8 +14,8 @@ export const MARKET_OPTIONS = [
 /** The choice for a buyer who isn't sure, for both market and product. */
 export const HELP = { value: "help-me-choose", label: "Help me choose", queue: "unassigned" } as const;
 
-/** A product someone can enquire about. */
-export type Offer = { id: string; market: string; name: string; question: string | null };
+/** A product or package someone can enquire about. A package has no market: anyone can buy it. */
+export type Offer = { id: string; market: string | null; name: string; question: string | null };
 
 /** What someone agrees to by ticking the marketing box, versioned for the consent record. Draft: needs approval before launch. */
 export const MARKETING_WORDING = {
