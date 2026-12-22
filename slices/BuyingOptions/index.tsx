@@ -1,12 +1,11 @@
 import type { FC } from "react";
-import { asLink, isFilled, type Content } from "@prismicio/client";
+import { isFilled, type Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { PackagePanel } from "@/components/PackagePanel";
 import { section, textLink } from "@/components/styles";
 import { getPackages } from "@/lib/get-catalogue";
-import { getLivePaths } from "@/lib/get-site-nav";
-import { pathOf } from "@/lib/site-nav";
+import { getLivePaths, isLive } from "@/lib/get-site-nav";
 
 export type BuyingOptionsProps = SliceComponentProps<Content.BuyingOptionsSlice>;
 
@@ -18,10 +17,7 @@ const BuyingOptions: FC<BuyingOptionsProps> = async ({ slice }) => {
 	const ref = await getPreviewRef();
 	const [packages, live] = await Promise.all([getPackages(ref), getLivePaths(ref)]);
 	const { heading, options } = slice.primary;
-	const shown = options.filter(({ name, link }) => {
-		const href = asLink(link);
-		return name && (!href || !href.startsWith("/") || live.includes(pathOf(href)));
-	});
+	const shown = options.filter(({ name, link }) => name && (!isFilled.link(link) || isLive(link, live)));
 	const Name = heading ? "h3" : "h2";
 
 	return (

@@ -4,7 +4,7 @@
   "type": "SharedSlice",
   "variations": [
     {
-      "description": "Default",
+      "description": "The home page opening: the promise, the buyer choices and a portrait",
       "docURL": "",
       "id": "default",
       "imageUrl": "",
@@ -45,6 +45,56 @@
             "label": "Secondary Action"
           },
           "type": "Link"
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Portrait (shown in black and white)",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_brief": {
+          "type": "Text",
+          "config": {
+            "label": "Describe the photo needed (shown until one is added)"
+          }
+        },
+        "choices_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading above the choices"
+          }
+        },
+        "choices_text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text beside that heading",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "choices": {
+          "type": "Group",
+          "config": {
+            "label": "Choices (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text"
+                }
+              }
+            }
+          }
         }
       },
       "version": ""

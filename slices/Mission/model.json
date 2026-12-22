@@ -1,0 +1,68 @@
+{
+  "id": "mission",
+  "name": "Mission",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "A question from the mission, with a dated figure",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "figure_text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Sentence with a dated figure (hidden until an expiry date is set)",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "figure_expires": {
+          "type": "Date",
+          "config": {
+            "label": "Expires: the last day the figure may show. Set it once it has been checked"
+          }
+        },
+        "figure_source": {
+          "type": "Link",
+          "config": {
+            "label": "Source of the figure",
+            "allowText": true,
+            "allowTargetBlank": true
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

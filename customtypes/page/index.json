@@ -29,6 +29,15 @@
             },
             "product_catalogue": {
               "type": "SharedSlice"
+            },
+            "mission": {
+              "type": "SharedSlice"
+            },
+            "example_journey": {
+              "type": "SharedSlice"
+            },
+            "enquiry_panel": {
+              "type": "SharedSlice"
             }
           }
         },
