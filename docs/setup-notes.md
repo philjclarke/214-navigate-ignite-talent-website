@@ -144,9 +144,25 @@ Navigate did most of these partway through, and had to go back over finished pag
 - **Build a slice gallery** (Navigate's `/brand/slices`). It shows every slice with real content, gives the tests something to check, and produces the thumbnails for Prismic's slice picker (`scripts/slice-screenshots.mjs`).
 - **Build breadcrumbs as one shared component,** with `BreadcrumbList` structured data.
 
-## Forms before the CRM is confirmed
+## Sending the forms by email
 
-Put sending behind an adapter, as in Navigate's `lib/enquiry/`. The default sends nothing and logs no personal details. A second adapter emails the team through Resend, on local and preview deployments only. Resend's test sender delivers only to the account owner's address, so sending to anyone else needs a verified domain.
+The enquiry, sign-up and partner forms email their answers to the team through Resend (`lib/mailer.ts`). Nothing goes to the person who filled the form in. Until the settings below are in place, every form stays in test mode, says so and sends nothing.
+
+1. In Resend, create an API key for Ignite Talent only, with sending access. Keep it separate from Navigate's.
+2. In Vercel, add these for Production, and for Preview too if you want to test there:
+   - `FORMS_ADAPTER`: `resend`
+   - `RESEND_API_KEY`: the key
+   - `FORMS_TO`: who gets every form, separated by commas
+   - optional `ENQUIRY_TO`, `SUBSCRIBE_TO` and `PARTNER_TO`, to send one form somewhere else
+   - optional `FORMS_FROM`: the sender, such as `Ignite Talent <website@example.com>`, on a domain verified in Resend
+3. Redeploy. The test-mode note is part of the built pages, so it stays until you do.
+
+Without `FORMS_FROM`, mail comes from Resend's test sender, which delivers only to the Resend account's own address. To go back to test mode, remove `FORMS_ADAPTER` and redeploy.
+
+Before launch:
+
+- The limit on repeat sends is held in each server's memory (`lib/form-guard.ts`), so it needs a shared store.
+- Sign-ups arrive as emails, not as a mailing list. Set up a way to unsubscribe before emailing anyone on it.
 
 ## Launching
 

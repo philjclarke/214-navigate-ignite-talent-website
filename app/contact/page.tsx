@@ -3,6 +3,7 @@ import { getPreviewRef } from "@prismicio/next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { gradientLine, section } from "@/components/styles";
 import { getOffers } from "@/lib/get-catalogue";
+import { isTestMode } from "@/lib/mailer";
 import { pageMetadata } from "@/lib/page-metadata";
 
 /*
@@ -37,5 +38,5 @@ async function PreselectedForm({ searchParams }: Pick<PageProps<"/contact">, "se
 	const offers = await getOffers(await getPreviewRef());
 	const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
 	// Keyed, so following another product's link starts the form afresh.
-	return <EnquiryForm key={`${product}:${market}`} offers={offers} product={one(product)} market={one(market)} />;
+	return <EnquiryForm key={`${product}:${market}`} offers={offers} test={isTestMode("enquiry")} product={one(product)} market={one(market)} />;
 }

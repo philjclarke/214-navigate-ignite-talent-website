@@ -26,5 +26,6 @@ The browser tests build the site, serve it on port 3102 and check the pages list
 - **Prismic:** repository `ignite-talent`, master locale English (UK). Models live in `customtypes/` and `slices/`; push changes with `npx prismic push`.
 - **Vercel:** project `214-navigate-ignite-talent-website` in the `philloopdesignos-projects` team. Deploys from `main`. Deployment protection is on.
 - **Publishing:** a Prismic webhook calls `/api/revalidate` on production when documents are published or unpublished. It needs `PRISMIC_WEBHOOK_SECRET` set in Vercel.
+- **Resend:** emails the forms to the team once its settings are in Vercel. Until then the forms are in test mode. See "Sending the forms by email" in the setup notes.
 
 See [docs/setup-notes.md](docs/setup-notes.md) for how this was set up and the problems we hit along the way.

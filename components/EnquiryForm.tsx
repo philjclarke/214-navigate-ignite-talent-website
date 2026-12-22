@@ -18,13 +18,15 @@ const ORDER = ["market", "product", "name", "email", "organisation"];
 
 type Props = {
 	offers: Offer[];
+	/** Nothing is really sent yet, so the form says so. */
+	test: boolean;
 	market?: string;
 	product?: string;
 	/** Campaign components to send with the enquiry. */
 	plan?: string;
 };
 
-export function EnquiryForm({ offers, market: startMarket, product: startProduct, plan }: Props) {
+export function EnquiryForm({ offers, test, market: startMarket, product: startProduct, plan }: Props) {
 	const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
 	const values: Record<string, string> = "values" in state ? state.values : {};
 	const errors = state.status === "invalid" ? state.errors : {};
@@ -174,7 +176,7 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 				</span>
 			</label>
 
-			<p className="type-caption">Test mode: this form doesn’t send anything yet.</p>
+			{test && <p className="type-caption">Test mode: this form doesn’t send anything yet.</p>}
 
 			<button type="submit" aria-disabled={pending} className={`${buttonPrimary} aria-disabled:opacity-60 max-md:w-full`}>
 				{pending ? "Sending…" : "Request a proposal"}

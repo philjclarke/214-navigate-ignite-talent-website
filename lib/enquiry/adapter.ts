@@ -1,10 +1,13 @@
 import "server-only";
 
+import { getMailer } from "@/lib/mailer";
+import { HELP, MARKET_OPTIONS } from "@/lib/enquiry/options";
+
 /*
- * Where enquiries go. The destination isn't agreed yet, so the only adapter
- * is the sandbox: it accepts an enquiry, sends nothing, and logs routing
- * details but never names, emails or free text. Add the real one here and
- * choose it in getAdapter; the form and its checks don't change.
+ * Where enquiries go: an email to the team (lib/mailer.ts), or the sandbox
+ * until that's set up. The sandbox sends nothing and logs routing details, but
+ * never names, emails or free text. A CRM would be another adapter here; the
+ * form and its checks wouldn't change.
  */
 
 export type Enquiry = {
@@ -12,6 +15,7 @@ export type Enquiry = {
 	market: string;
 	/** The product's fixed id, or null for "Help me choose". */
 	product: string | null;
+	productName: string | null;
 	queue: string;
 	contact: { name: string; email: string; organisation: string };
 	answer?: string;
@@ -52,5 +56,32 @@ const sandbox: EnquiryAdapter = {
 };
 
 export function getAdapter(): EnquiryAdapter {
-	return sandbox;
+	const mail = getMailer("enquiry");
+	if (!mail) return sandbox;
+	return {
+		test: false,
+		send: (enquiry) => {
+			const market = [...MARKET_OPTIONS, HELP].find(({ value }) => value === enquiry.market)?.label ?? enquiry.market;
+			const { name, email, organisation } = enquiry.contact;
+			return mail({
+				id: enquiry.id,
+				subject: `Website enquiry: ${enquiry.productName ?? market}, from ${organisation}`,
+				replyTo: email,
+				lines: [
+					["Market", market],
+					["Product", enquiry.productName ?? HELP.label],
+					["Name", name],
+					["Work email", email],
+					["Organisation", organisation],
+					["Needed by", enquiry.timing],
+					["Answer", enquiry.answer],
+					["Campaign plan", enquiry.plan],
+					["Marketing emails", enquiry.marketing.agreed ? `Yes (wording ${enquiry.marketing.wordingVersion})` : "No"],
+					["Sent from", enquiry.page],
+					["Came from", enquiry.referrer],
+					["Received", enquiry.receivedAt],
+				],
+			});
+		},
+	};
 }

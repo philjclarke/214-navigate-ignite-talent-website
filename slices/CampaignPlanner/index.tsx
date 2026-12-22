@@ -4,6 +4,7 @@ import { getPreviewRef } from "@prismicio/next";
 import type { SliceComponentProps } from "@prismicio/react";
 import { CampaignPicker } from "@/components/CampaignPicker";
 import { getOffers } from "@/lib/get-catalogue";
+import { isTestMode } from "@/lib/mailer";
 
 export type CampaignPlannerProps = SliceComponentProps<Content.CampaignPlannerSlice>;
 
@@ -22,6 +23,7 @@ const CampaignPlanner: FC<CampaignPlannerProps> = async ({ slice }) => {
 				checks={checks.flatMap(({ text }) => text ?? [])}
 				enquiryHeading={enquiry_heading}
 				offers={await getOffers(await getPreviewRef())}
+				test={isTestMode("enquiry")}
 			/>
 		</div>
 	);
