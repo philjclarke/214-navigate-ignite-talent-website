@@ -59,6 +59,8 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - Content changes go into a release. Publish only when the user asks, and only after the code it depends on is on `main`.
 - Preview links are snapshots: get a new one after each edit.
 - Prismic holds editorial content only. Payment, live estimates and customer access must never be switched on by a content edit.
+- Products belong to one market. A package (Network Access) can be bought by any market: its Prismic document says which market pages show its price panel, and a price always appears with the way to ask for a tailored one.
+- Figures that go out of date go in a market's dated note, with an expiry date. They disappear by themselves after it; without a date they never show.
 
 ## Next.js in this project
 

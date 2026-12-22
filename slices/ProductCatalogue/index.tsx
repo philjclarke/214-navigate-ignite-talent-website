@@ -3,7 +3,7 @@ import Link from "next/link";
 import { asText, type Content } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import type { SliceComponentProps } from "@prismicio/react";
-import { card, cardLink, section, textLink } from "@/components/styles";
+import { card, cardLink, section } from "@/components/styles";
 import { getCatalogue } from "@/lib/get-catalogue";
 
 export type ProductCatalogueProps = SliceComponentProps<Content.ProductCatalogueSlice>;
@@ -21,7 +21,7 @@ const ProductCatalogue: FC<ProductCatalogueProps> = async ({ slice }) => {
 				{groups.map((group) => (
 					<div key={group.href}>
 						<Group className="type-heading">
-							<Link href={group.href} className={`${textLink} font-[inherit]! no-underline hover:underline`}>
+							<Link href={group.href} className="decoration-4 underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-current">
 								{group.name}
 							</Link>
 						</Group>
