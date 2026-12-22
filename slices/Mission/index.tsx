@@ -1,21 +1,26 @@
 import type { FC } from "react";
 import { isFilled, type Content } from "@prismicio/client";
-import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
+import { LiveLinks } from "@/components/LiveLinks";
 import { section, textLink } from "@/components/styles";
-import { getLivePaths, isLive } from "@/lib/get-site-nav";
 import { isCurrent } from "@/lib/is-current";
 
 export type MissionProps = SliceComponentProps<Content.MissionSlice>;
+type Variation<Name> = { slice: Extract<MissionProps["slice"], { variation: Name }> };
+
+const Mission: FC<MissionProps> = ({ slice }) =>
+	slice.variation === "statement" ? <Statement slice={slice} /> : <Question slice={slice} />;
+
+export default Mission;
 
 /**
  * A question from the mission, with room for a dated figure. The figure and
  * its source show only until their expiry date, and never without one.
  */
-const Mission: FC<MissionProps> = async ({ slice }) => {
-	const { heading, text, figure_text, figure_expires, figure_source } = slice.primary;
-	const [live, current] = await Promise.all([getLivePaths(await getPreviewRef()), isCurrent(figure_expires)]);
-	const links = slice.primary.links.filter(({ link }) => isLive(link, live));
+async function Question({ slice }: Variation<"default">) {
+	const { heading, text, figure_text, figure_expires, figure_source, links } = slice.primary;
+	const current = await isCurrent(figure_expires);
 
 	return (
 		<div data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className="bg-ink text-white">
@@ -33,19 +38,26 @@ const Mission: FC<MissionProps> = async ({ slice }) => {
 						</div>
 					)}
 					<PrismicRichText field={text} />
-					{links.length > 0 && (
-						<ul className="flex flex-wrap gap-x-8 gap-y-3">
-							{links.map(({ link }) => (
-								<li key={link.text}>
-									<PrismicNextLink field={link} className={textLink} />
-								</li>
-							))}
-						</ul>
-					)}
+					<LiveLinks links={links} />
 				</div>
 			</section>
 		</div>
 	);
-};
+}
 
-export default Mission;
+/** The ambition in large type, with the commitment that goes with it. */
+function Statement({ slice }: Variation<"statement">) {
+	const { statement, text, links } = slice.primary;
+
+	return (
+		<div data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className="bg-ink text-white">
+			<section className={section}>
+				<p className="max-w-[34ch] type-heading">{statement}</p>
+				<div className="mt-8 max-w-[56ch] type-lead">
+					<PrismicRichText field={text} />
+				</div>
+				<LiveLinks links={links} className="mt-8" />
+			</section>
+		</div>
+	);
+}

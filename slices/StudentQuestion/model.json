@@ -1,0 +1,107 @@
+{
+  "id": "student_question",
+  "name": "StudentQuestion",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "A dated figure beside a student's question, which opens to show what helps",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "figure_text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text with a dated figure (hidden until an expiry date is set)",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "figure_expires": {
+          "type": "Date",
+          "config": {
+            "label": "Expires: the last day the figure may show. Set it once it has been checked"
+          }
+        },
+        "figure_source": {
+          "type": "Link",
+          "config": {
+            "label": "Source of the figure",
+            "allowText": true,
+            "allowTargetBlank": true
+          }
+        },
+        "fallback": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text to show without the figure",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "question": {
+          "type": "Text",
+          "config": {
+            "label": "The student's question"
+          }
+        },
+        "prompt": {
+          "type": "Text",
+          "config": {
+            "label": "Label of the button that opens the answer"
+          }
+        },
+        "answer_heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading of the answer"
+          }
+        },
+        "answer": {
+          "type": "Group",
+          "config": {
+            "label": "Answer",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label"
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text"
+                }
+              }
+            }
+          }
+        },
+        "answer_note": {
+          "type": "Text",
+          "config": {
+            "label": "What this lets the student do"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

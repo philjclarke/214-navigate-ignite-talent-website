@@ -1,0 +1,142 @@
+{
+  "id": "points",
+  "name": "Points",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "A heading over two to four short points",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading: say whose points these are"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "points": {
+          "type": "Group",
+          "config": {
+            "label": "Points",
+            "repeat": true,
+            "fields": {
+              "heading": {
+                "type": "Text",
+                "config": {
+                  "label": "Heading"
+                }
+              },
+              "text": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Text",
+                  "multi": "paragraph,hyperlink"
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link (hidden until its page is published)",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "Link",
+          "config": {
+            "label": "Source",
+            "allowText": true,
+            "allowTargetBlank": true
+          }
+        },
+        "checked": {
+          "type": "Date",
+          "config": {
+            "label": "Date last checked against the source"
+          }
+        }
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "description": "Dated events, each with its source",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "events": {
+          "type": "Group",
+          "config": {
+            "label": "Events, oldest first",
+            "repeat": true,
+            "fields": {
+              "date": {
+                "type": "Date",
+                "config": {
+                  "label": "Date"
+                }
+              },
+              "by": {
+                "type": "Select",
+                "config": {
+                  "label": "Whose step it was",
+                  "options": [
+                    "The review",
+                    "The government"
+                  ]
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "What happened"
+                }
+              },
+              "source": {
+                "type": "Link",
+                "config": {
+                  "label": "Source",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        },
+        "checked": {
+          "type": "Date",
+          "config": {
+            "label": "Date last checked against the sources"
+          }
+        }
+      }
+    }
+  ]
+}

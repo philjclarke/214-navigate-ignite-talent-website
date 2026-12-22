@@ -7,8 +7,10 @@ import ExampleJourney from "./ExampleJourney";
 import ExampleLibrary from "./ExampleLibrary";
 import Hero from "./Hero";
 import Mission from "./Mission";
+import Points from "./Points";
 import ProductCatalogue from "./ProductCatalogue";
 import SampleReport from "./SampleReport";
+import StudentQuestion from "./StudentQuestion";
 import StudentStories from "./StudentStories";
 import Text from "./Text";
 
@@ -20,8 +22,10 @@ export const components = {
 	example_library: ExampleLibrary,
 	hero: Hero,
 	mission: Mission,
+	points: Points,
 	product_catalogue: ProductCatalogue,
 	sample_report: SampleReport,
+	student_question: StudentQuestion,
 	student_stories: StudentStories,
 	text: Text
 };
