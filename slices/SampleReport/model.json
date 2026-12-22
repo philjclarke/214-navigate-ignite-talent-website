@@ -1,0 +1,45 @@
+{
+  "id": "sample_report",
+  "name": "SampleReport",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "A blank report, showing its columns",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "columns": {
+          "type": "Group",
+          "config": {
+            "label": "Columns",
+            "repeat": true,
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

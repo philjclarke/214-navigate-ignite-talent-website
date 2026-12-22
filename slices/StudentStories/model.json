@@ -1,0 +1,23 @@
+{
+  "id": "student_stories",
+  "name": "StudentStories",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "The four clickable stories. Their steps are in the Student story documents.",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading (optional)"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -398,7 +398,7 @@ interface PackageDocumentData {
  */
 export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice
 
 /**
  * Content for Page documents
@@ -845,7 +845,186 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = MarketDocument | PackageDocument | PageDocument | ProductDocument | SettingsDocument;
+/**
+ * Item in *Student story → Steps → Facts, such as the lines of a payslip*
+ */
+export interface StoryDocumentDataStepsFactsItem {
+	/**
+	 * Label field in *Student story → Steps → Facts, such as the lines of a payslip*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].facts[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Value field in *Student story → Steps → Facts, such as the lines of a payslip*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].facts[].value
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	value: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Student story → Steps → Choices (leave empty for a step with nothing to choose)*
+ */
+export interface StoryDocumentDataStepsOptionsItem {
+	/**
+	 * Choice field in *Student story → Steps → Choices (leave empty for a step with nothing to choose)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].options[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+	
+	/**
+	 * Feedback when chosen field in *Student story → Steps → Choices (leave empty for a step with nothing to choose)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].options[].feedback
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	feedback: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Student story → Steps → Only show to buyers of these products (leave empty to show to everyone)*
+ */
+export interface StoryDocumentDataStepsProductsItem {
+	/**
+	 * Product field in *Student story → Steps → Only show to buyers of these products (leave empty to show to everyone)*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].products[].product
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	product: ContentRelationshipFieldWithData<[{"id":"product","fields":["name"]}]>;
+}
+
+/**
+ * Item in *Student story → Steps*
+ */
+export interface StoryDocumentDataStepsItem {
+	/**
+	 * Title field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Facts, such as the lines of a payslip field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].facts[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	facts: prismic.NestedGroupField<Simplify<StoryDocumentDataStepsFactsItem>>;
+	
+	/**
+	 * Choices (leave empty for a step with nothing to choose) field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].options[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	options: prismic.NestedGroupField<Simplify<StoryDocumentDataStepsOptionsItem>>;
+	
+	/**
+	 * What the buyer sees field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].buyer_note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	buyer_note: prismic.KeyTextField;
+	
+	/**
+	 * Only show to buyers of these products (leave empty to show to everyone) field in *Student story → Steps*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[].products[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	products: prismic.NestedGroupField<Simplify<StoryDocumentDataStepsProductsItem>>;
+}
+
+/**
+ * Content for Student story documents
+ */
+interface StoryDocumentData {
+	/**
+	 * Market field in *Student story*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.market
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	market: ContentRelationshipFieldWithData<[{"id":"market","fields":["name"]}]>;
+	
+	/**
+	 * Title field in *Student story*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Steps field in *Student story*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: story.steps[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	steps: prismic.GroupField<Simplify<StoryDocumentDataStepsItem>>;
+}
+
+/**
+ * Student story document from Prismic
+ *
+ * - **API ID**: `story`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type StoryDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<StoryDocumentData>, "story", Lang>;
+
+export type AllDocumentTypes = MarketDocument | PackageDocument | PageDocument | ProductDocument | SettingsDocument | StoryDocument;
 
 /**
  * Item in *BuyingOptions → Default → Primary → Ways to buy*
@@ -931,6 +1110,139 @@ type BuyingOptionsSliceVariation = BuyingOptionsSliceDefault
 export type BuyingOptionsSlice = prismic.SharedSlice<"buying_options", BuyingOptionsSliceVariation>;
 
 /**
+ * Item in *CampaignPlanner → Default → Primary → Purposes → Components to choose from*
+ */
+export interface CampaignPlannerSliceDefaultPrimaryGroupsComponentsItem {
+	/**
+	 * Component field in *CampaignPlanner → Default → Primary → Purposes → Components to choose from*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.groups[].components[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+}
+
+/**
+ * Item in *CampaignPlanner → Default → Primary → Purposes*
+ */
+export interface CampaignPlannerSliceDefaultPrimaryGroupsItem {
+	/**
+	 * Purpose field in *CampaignPlanner → Default → Primary → Purposes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.groups[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Note field in *CampaignPlanner → Default → Primary → Purposes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.groups[].note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
+	
+	/**
+	 * Components to choose from field in *CampaignPlanner → Default → Primary → Purposes*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.groups[].components[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	components: prismic.NestedGroupField<Simplify<CampaignPlannerSliceDefaultPrimaryGroupsComponentsItem>>;
+}
+
+/**
+ * Item in *CampaignPlanner → Default → Primary → To confirm before scheduling*
+ */
+export interface CampaignPlannerSliceDefaultPrimaryChecksItem {
+	/**
+	 * Item field in *CampaignPlanner → Default → Primary → To confirm before scheduling*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.checks[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *CampaignPlanner → Default → Primary*
+ */
+export interface CampaignPlannerSliceDefaultPrimary {
+	/**
+	 * Purposes field in *CampaignPlanner → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.groups[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	groups: prismic.GroupField<Simplify<CampaignPlannerSliceDefaultPrimaryGroupsItem>>;
+	
+	/**
+	 * Heading above what to confirm field in *CampaignPlanner → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.checks_heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	checks_heading: prismic.KeyTextField;
+	
+	/**
+	 * To confirm before scheduling field in *CampaignPlanner → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.checks[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	checks: prismic.GroupField<Simplify<CampaignPlannerSliceDefaultPrimaryChecksItem>>;
+	
+	/**
+	 * Heading above the enquiry form field in *CampaignPlanner → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: campaign_planner.default.primary.enquiry_heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	enquiry_heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for CampaignPlanner Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Campaign components to choose from, then an enquiry with the chosen plan
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CampaignPlannerSliceDefault = prismic.SharedSliceVariation<"default", Simplify<CampaignPlannerSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *CampaignPlanner*
+ */
+type CampaignPlannerSliceVariation = CampaignPlannerSliceDefault
+
+/**
+ * CampaignPlanner Shared Slice
+ *
+ * - **API ID**: `campaign_planner`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CampaignPlannerSlice = prismic.SharedSlice<"campaign_planner", CampaignPlannerSliceVariation>;
+
+/**
  * Primary content in *EnquiryPanel → Default → Primary*
  */
 export interface EnquiryPanelSliceDefaultPrimary {
@@ -1014,6 +1326,76 @@ export interface ExampleJourneySliceDefaultPrimaryFramesItem {
 }
 
 /**
+ * Item in *ExampleJourney → Walkthrough → Primary → Frames*
+ */
+export interface ExampleJourneySliceWalkthroughPrimaryFramesItem {
+	/**
+	 * Stage field in *ExampleJourney → Walkthrough → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[].stage
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	stage: prismic.KeyTextField;
+	
+	/**
+	 * What the student does field in *ExampleJourney → Walkthrough → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+	
+	/**
+	 * A question they answer field in *ExampleJourney → Walkthrough → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[].question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Sample feedback field in *ExampleJourney → Walkthrough → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[].feedback
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	feedback: prismic.KeyTextField;
+	
+	/**
+	 * What the buyer decides field in *ExampleJourney → Walkthrough → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[].decision
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	decision: prismic.KeyTextField;
+}
+
+/**
+ * Item in *ExampleJourney → Walkthrough → Primary → Links (each is hidden until its page is published)*
+ */
+export interface ExampleJourneySliceWalkthroughPrimaryLinksItem {
+	/**
+	 * Page field in *ExampleJourney → Walkthrough → Primary → Links (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *ExampleJourney → Default → Primary*
  */
 export interface ExampleJourneySliceDefaultPrimary {
@@ -1058,9 +1440,53 @@ export interface ExampleJourneySliceDefaultPrimary {
 export type ExampleJourneySliceDefault = prismic.SharedSliceVariation<"default", Simplify<ExampleJourneySliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *ExampleJourney → Walkthrough → Primary*
+ */
+export interface ExampleJourneySliceWalkthroughPrimary {
+	/**
+	 * Who the example follows field in *ExampleJourney → Walkthrough → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Frames field in *ExampleJourney → Walkthrough → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.frames[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	frames: prismic.GroupField<Simplify<ExampleJourneySliceWalkthroughPrimaryFramesItem>>;
+	
+	/**
+	 * Links (each is hidden until its page is published) field in *ExampleJourney → Walkthrough → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.walkthrough.primary.links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.GroupField<Simplify<ExampleJourneySliceWalkthroughPrimaryLinksItem>>;
+}
+
+/**
+ * Walkthrough variation for ExampleJourney Slice
+ *
+ * - **API ID**: `walkthrough`
+ * - **Description**: Each student screen beside the decision the buyer makes
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleJourneySliceWalkthrough = prismic.SharedSliceVariation<"walkthrough", Simplify<ExampleJourneySliceWalkthroughPrimary>, never>;
+
+/**
  * Slice variation for *ExampleJourney*
  */
-type ExampleJourneySliceVariation = ExampleJourneySliceDefault
+type ExampleJourneySliceVariation = ExampleJourneySliceDefault | ExampleJourneySliceWalkthrough
 
 /**
  * ExampleJourney Shared Slice
@@ -1070,6 +1496,44 @@ type ExampleJourneySliceVariation = ExampleJourneySliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type ExampleJourneySlice = prismic.SharedSlice<"example_journey", ExampleJourneySliceVariation>;
+
+/**
+ * Primary content in *ExampleLibrary → Default → Primary*
+ */
+export interface ExampleLibrarySliceDefaultPrimary {
+	/**
+	 * Heading (optional) field in *ExampleLibrary → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_library.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ExampleLibrary Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Every published product's example, filtered by market. The examples come from the products.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleLibrarySliceDefault = prismic.SharedSliceVariation<"default", Simplify<ExampleLibrarySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *ExampleLibrary*
+ */
+type ExampleLibrarySliceVariation = ExampleLibrarySliceDefault
+
+/**
+ * ExampleLibrary Shared Slice
+ *
+ * - **API ID**: `example_library`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleLibrarySlice = prismic.SharedSlice<"example_library", ExampleLibrarySliceVariation>;
 
 /**
  * Item in *Hero → Default → Primary → Choices (each is hidden until its page is published)*
@@ -1400,6 +1864,117 @@ type ProductCatalogueSliceVariation = ProductCatalogueSliceDefault
 export type ProductCatalogueSlice = prismic.SharedSlice<"product_catalogue", ProductCatalogueSliceVariation>;
 
 /**
+ * Item in *SampleReport → Default → Primary → Columns*
+ */
+export interface SampleReportSliceDefaultPrimaryColumnsItem {
+	/**
+	 * Name field in *SampleReport → Default → Primary → Columns*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sample_report.default.primary.columns[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *SampleReport → Default → Primary*
+ */
+export interface SampleReportSliceDefaultPrimary {
+	/**
+	 * Heading field in *SampleReport → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sample_report.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *SampleReport → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sample_report.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Columns field in *SampleReport → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: sample_report.default.primary.columns[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	columns: prismic.GroupField<Simplify<SampleReportSliceDefaultPrimaryColumnsItem>>;
+}
+
+/**
+ * Default variation for SampleReport Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: A blank report, showing its columns
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SampleReportSliceDefault = prismic.SharedSliceVariation<"default", Simplify<SampleReportSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *SampleReport*
+ */
+type SampleReportSliceVariation = SampleReportSliceDefault
+
+/**
+ * SampleReport Shared Slice
+ *
+ * - **API ID**: `sample_report`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SampleReportSlice = prismic.SharedSlice<"sample_report", SampleReportSliceVariation>;
+
+/**
+ * Primary content in *StudentStories → Default → Primary*
+ */
+export interface StudentStoriesSliceDefaultPrimary {
+	/**
+	 * Heading (optional) field in *StudentStories → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_stories.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for StudentStories Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: The four clickable stories. Their steps are in the Student story documents.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StudentStoriesSliceDefault = prismic.SharedSliceVariation<"default", Simplify<StudentStoriesSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *StudentStories*
+ */
+type StudentStoriesSliceVariation = StudentStoriesSliceDefault
+
+/**
+ * StudentStories Shared Slice
+ *
+ * - **API ID**: `student_stories`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StudentStoriesSlice = prismic.SharedSlice<"student_stories", StudentStoriesSliceVariation>;
+
+/**
  * Primary content in *Text → Default → Primary*
  */
 export interface TextSliceDefaultPrimary {
@@ -1470,12 +2045,25 @@ declare module "@prismicio/client" {
 			SettingsDocumentDataMenusLinksItem,
 			SettingsDocumentDataMenusItem,
 			SettingsDocumentDataFooterLinksItem,
+			StoryDocument,
+			StoryDocumentData,
+			StoryDocumentDataStepsFactsItem,
+			StoryDocumentDataStepsOptionsItem,
+			StoryDocumentDataStepsProductsItem,
+			StoryDocumentDataStepsItem,
 			AllDocumentTypes,
 			BuyingOptionsSlice,
 			BuyingOptionsSliceDefaultPrimaryOptionsItem,
 			BuyingOptionsSliceDefaultPrimary,
 			BuyingOptionsSliceVariation,
 			BuyingOptionsSliceDefault,
+			CampaignPlannerSlice,
+			CampaignPlannerSliceDefaultPrimaryGroupsComponentsItem,
+			CampaignPlannerSliceDefaultPrimaryGroupsItem,
+			CampaignPlannerSliceDefaultPrimaryChecksItem,
+			CampaignPlannerSliceDefaultPrimary,
+			CampaignPlannerSliceVariation,
+			CampaignPlannerSliceDefault,
 			EnquiryPanelSlice,
 			EnquiryPanelSliceDefaultPrimary,
 			EnquiryPanelSliceVariation,
@@ -1483,8 +2071,16 @@ declare module "@prismicio/client" {
 			ExampleJourneySlice,
 			ExampleJourneySliceDefaultPrimaryFramesItem,
 			ExampleJourneySliceDefaultPrimary,
+			ExampleJourneySliceWalkthroughPrimaryFramesItem,
+			ExampleJourneySliceWalkthroughPrimaryLinksItem,
+			ExampleJourneySliceWalkthroughPrimary,
 			ExampleJourneySliceVariation,
 			ExampleJourneySliceDefault,
+			ExampleJourneySliceWalkthrough,
+			ExampleLibrarySlice,
+			ExampleLibrarySliceDefaultPrimary,
+			ExampleLibrarySliceVariation,
+			ExampleLibrarySliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimaryChoicesItem,
 			HeroSliceDefaultPrimary,
@@ -1501,6 +2097,15 @@ declare module "@prismicio/client" {
 			ProductCatalogueSliceDefaultPrimary,
 			ProductCatalogueSliceVariation,
 			ProductCatalogueSliceDefault,
+			SampleReportSlice,
+			SampleReportSliceDefaultPrimaryColumnsItem,
+			SampleReportSliceDefaultPrimary,
+			SampleReportSliceVariation,
+			SampleReportSliceDefault,
+			StudentStoriesSlice,
+			StudentStoriesSliceDefaultPrimary,
+			StudentStoriesSliceVariation,
+			StudentStoriesSliceDefault,
 			TextSlice,
 			TextSliceDefaultPrimary,
 			TextSliceVariation,

@@ -1,0 +1,23 @@
+{
+  "id": "example_library",
+  "name": "ExampleLibrary",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Every published product's example, filtered by market. The examples come from the products.",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading (optional)"
+          }
+        }
+      }
+    }
+  ]
+}

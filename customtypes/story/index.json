@@ -1,0 +1,126 @@
+{
+  "id": "story",
+  "label": "Student story",
+  "format": "custom",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "market": {
+        "type": "Link",
+        "config": {
+          "label": "Market",
+          "select": "document",
+          "customtypes": [
+            {
+              "id": "market",
+              "fields": [
+                "name"
+              ]
+            }
+          ]
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title"
+        }
+      },
+      "steps": {
+        "type": "Group",
+        "config": {
+          "label": "Steps",
+          "repeat": true,
+          "fields": {
+            "title": {
+              "type": "Text",
+              "config": {
+                "label": "Title"
+              }
+            },
+            "text": {
+              "type": "StructuredText",
+              "config": {
+                "label": "Text",
+                "multi": "paragraph,hyperlink"
+              }
+            },
+            "facts": {
+              "type": "Group",
+              "config": {
+                "label": "Facts, such as the lines of a payslip",
+                "repeat": true,
+                "fields": {
+                  "label": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Label"
+                    }
+                  },
+                  "value": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Value"
+                    }
+                  }
+                }
+              }
+            },
+            "options": {
+              "type": "Group",
+              "config": {
+                "label": "Choices (leave empty for a step with nothing to choose)",
+                "repeat": true,
+                "fields": {
+                  "text": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Choice"
+                    }
+                  },
+                  "feedback": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Feedback when chosen"
+                    }
+                  }
+                }
+              }
+            },
+            "buyer_note": {
+              "type": "Text",
+              "config": {
+                "label": "What the buyer sees"
+              }
+            },
+            "products": {
+              "type": "Group",
+              "config": {
+                "label": "Only show to buyers of these products (leave empty to show to everyone)",
+                "repeat": true,
+                "fields": {
+                  "product": {
+                    "type": "Link",
+                    "config": {
+                      "label": "Product",
+                      "select": "document",
+                      "customtypes": [
+                        {
+                          "id": "product",
+                          "fields": [
+                            "name"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

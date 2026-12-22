@@ -58,6 +58,79 @@
           }
         }
       }
+    },
+    {
+      "id": "walkthrough",
+      "name": "Walkthrough",
+      "description": "Each student screen beside the decision the buyer makes",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Who the example follows",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "frames": {
+          "type": "Group",
+          "config": {
+            "label": "Frames",
+            "repeat": true,
+            "fields": {
+              "stage": {
+                "type": "Text",
+                "config": {
+                  "label": "Stage"
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "What the student does"
+                }
+              },
+              "question": {
+                "type": "Text",
+                "config": {
+                  "label": "A question they answer"
+                }
+              },
+              "feedback": {
+                "type": "Text",
+                "config": {
+                  "label": "Sample feedback"
+                }
+              },
+              "decision": {
+                "type": "Text",
+                "config": {
+                  "label": "What the buyer decides"
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

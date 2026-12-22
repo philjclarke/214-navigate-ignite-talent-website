@@ -38,6 +38,18 @@
             },
             "enquiry_panel": {
               "type": "SharedSlice"
+            },
+            "sample_report": {
+              "type": "SharedSlice"
+            },
+            "example_library": {
+              "type": "SharedSlice"
+            },
+            "campaign_planner": {
+              "type": "SharedSlice"
+            },
+            "student_stories": {
+              "type": "SharedSlice"
             }
           }
         },

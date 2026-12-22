@@ -1,9 +1,11 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTagPrismicPages } from "@prismicio/next";
+import { isFilled } from "@prismicio/client";
 import { createClient, PRISMIC_CACHE_TAG } from "@/prismicio";
 import { isMissing } from "@/lib/get-page";
 import { MARKETS } from "@/lib/site-nav";
 import type { Offer } from "@/lib/enquiry/options";
+import type { Story } from "@/lib/story";
 
 /* Markets and products, cached and tagged like getPage (lib/get-page.ts). */
 
@@ -75,6 +77,28 @@ export async function getPackages(ref?: string) {
 	cacheTag(PRISMIC_CACHE_TAG);
 
 	return createClient().getAllByType("package", { ref });
+}
+
+/** The clickable student stories, in market order. */
+export async function getStories(ref?: string): Promise<Story[]> {
+	"use cache";
+	cacheLife("max");
+	cacheTag(PRISMIC_CACHE_TAG);
+
+	const documents = await createClient().getAllByType("story", { ref });
+	return MARKETS.flatMap(({ href, label }) => {
+		const found = documents.find(({ data }) => isFilled.contentRelationship(data.market) && `/${data.market.uid}` === href);
+		if (!found) return [];
+		const steps = found.data.steps.map((step) => ({
+			title: step.title ?? "",
+			text: step.text,
+			facts: step.facts.map((fact) => ({ label: fact.label ?? "", value: fact.value ?? "" })),
+			options: step.options.flatMap((option) => (option.text ? [{ text: option.text, feedback: option.feedback }] : [])),
+			buyerNote: step.buyer_note,
+			products: step.products.flatMap(({ product }) => (isFilled.contentRelationship(product) && product.uid ? [product.uid] : [])),
+		}));
+		return steps.length > 0 ? [{ href, market: label, title: found.data.title ?? "", steps }] : [];
+	});
 }
 
 /** The published products of each published market, in the order editors set. */

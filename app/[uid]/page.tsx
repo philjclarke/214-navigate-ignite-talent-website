@@ -4,7 +4,7 @@ import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { getMarket, getOffers, getPackage, getPackages } from "@/lib/get-catalogue";
-import { getPage } from "@/lib/get-page";
+import { getPageAt } from "@/lib/get-page";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MarketPage } from "@/components/MarketPage";
 import { PackagePage } from "@/components/PackagePage";
@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 	if (uid === "home") permanentRedirect("/");
 
 	const ref = await getPreviewRef();
-	const [page, market, item] = await Promise.all([getPage(uid, ref), getMarket(uid, ref), getPackage(uid, ref)]);
+	const [page, market, item] = await Promise.all([getPageAt(`/${uid}`, ref), getMarket(uid, ref), getPackage(uid, ref)]);
 	if (market) return <MarketPage market={market} packages={await getPackages(ref)} />;
 	if (item) return <PackagePage item={item} offers={await getOffers(ref)} />;
 	if (!page) notFound();
@@ -32,7 +32,7 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise<Metadata> {
 	const { uid } = await params;
 	const ref = await getPreviewRef();
-	const [page, market, item] = await Promise.all([getPage(uid, ref), getMarket(uid, ref), getPackage(uid, ref)]);
+	const [page, market, item] = await Promise.all([getPageAt(`/${uid}`, ref), getMarket(uid, ref), getPackage(uid, ref)]);
 	const offer = market ?? item;
 	const data = offer?.data ?? page?.data;
 	return {
@@ -49,5 +49,5 @@ export async function generateStaticParams() {
 	// Cache Components needs at least one entry, so "home" stays in the list,
 	// and is the fallback when the repository has no published pages yet.
 	if (pages.length === 0) return [{ uid: "home" }];
-	return pages.map((page) => ({ uid: page.uid }));
+	return pages.flatMap(({ uid, url }) => (url === "/" || url === `/${uid}` ? [{ uid }] : []));
 }
