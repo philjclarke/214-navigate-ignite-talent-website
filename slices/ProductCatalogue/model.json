@@ -1,0 +1,23 @@
+{
+  "id": "product_catalogue",
+  "name": "ProductCatalogue",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Every published product, grouped by market.",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading (optional)"
+          }
+        }
+      }
+    }
+  ]
+}

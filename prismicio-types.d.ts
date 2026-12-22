@@ -108,6 +108,59 @@ interface MarketDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	products: prismic.GroupField<Simplify<MarketDocumentDataProductsItem>>;/**
+	 * Heading field in *Market*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.note_heading
+	 * - **Tab**: Dated note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note_heading: prismic.KeyTextField;
+	
+	/**
+	 * Text with figures (hidden until an expiry date is set) field in *Market*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.note_text
+	 * - **Tab**: Dated note
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	note_text: prismic.RichTextField;
+	
+	/**
+	 * Expires: the last day the figures may show. Set it once they have been checked field in *Market*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.note_expires
+	 * - **Tab**: Dated note
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	note_expires: prismic.DateField;
+	
+	/**
+	 * Text after it expires field in *Market*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.note_fallback
+	 * - **Tab**: Dated note
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	note_fallback: prismic.RichTextField;
+	
+	/**
+	 * Official source field in *Market*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.note_link
+	 * - **Tab**: Dated note
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	note_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;/**
 	 * Title in search results field in *Market*
 	 *
 	 * - **Field Type**: Text
@@ -141,7 +194,211 @@ interface MarketDocumentData {
  */
 export type MarketDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<MarketDocumentData>, "market", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice
+/**
+ * Item in *Package → Show the price panel on these market pages*
+ */
+export interface PackageDocumentDataMarketsItem {
+	/**
+	 * Market field in *Package → Show the price panel on these market pages*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.markets[].market
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	market: ContentRelationshipFieldWithData<[{"id":"market","fields":["name"]}]>;
+}
+
+/**
+ * Item in *Package → Options to compare*
+ */
+export interface PackageDocumentDataOptionsItem {
+	/**
+	 * Name field in *Package → Options to compare*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.options[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Package → Options to compare*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.options[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Content for Package documents
+ */
+interface PackageDocumentData {
+	/**
+	 * Name field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Headline field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.headline
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline: prismic.KeyTextField;
+	
+	/**
+	 * Introduction field in *Package*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Summary, for the list of ways to buy field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.summary
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	summary: prismic.KeyTextField;
+	
+	/**
+	 * The question we ask buyers (shown in the enquiry form) field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.question
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Show the price panel on these market pages field in *Package*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.markets[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	markets: prismic.GroupField<Simplify<PackageDocumentDataMarketsItem>>;/**
+	 * Price (approved wording only) field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.price
+	 * - **Tab**: Price
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	price: prismic.KeyTextField;
+	
+	/**
+	 * Line under the price field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.price_note
+	 * - **Tab**: Price
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	price_note: prismic.KeyTextField;
+	
+	/**
+	 * Button for a tailored price field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.price_action
+	 * - **Tab**: Price
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	price_action: prismic.KeyTextField;/**
+	 * Heading field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.comparison_heading
+	 * - **Tab**: Comparison
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	comparison_heading: prismic.KeyTextField;
+	
+	/**
+	 * Wording of the link down to it field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.comparison_link
+	 * - **Tab**: Comparison
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	comparison_link: prismic.KeyTextField;
+	
+	/**
+	 * Options to compare field in *Package*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.options[]
+	 * - **Tab**: Comparison
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	options: prismic.GroupField<Simplify<PackageDocumentDataOptionsItem>>;/**
+	 * Title in search results field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.meta_title
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description in search results field in *Package*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: package.meta_description
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+}
+
+/**
+ * Package document from Prismic
+ *
+ * - **API ID**: `package`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
+
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice
 
 /**
  * Content for Page documents
@@ -588,7 +845,90 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = MarketDocument | PageDocument | ProductDocument | SettingsDocument;
+export type AllDocumentTypes = MarketDocument | PackageDocument | PageDocument | ProductDocument | SettingsDocument;
+
+/**
+ * Item in *BuyingOptions → Default → Primary → Ways to buy*
+ */
+export interface BuyingOptionsSliceDefaultPrimaryOptionsItem {
+	/**
+	 * Name field in *BuyingOptions → Default → Primary → Ways to buy*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: buying_options.default.primary.options[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *BuyingOptions → Default → Primary → Ways to buy*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: buying_options.default.primary.options[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Link (the option is hidden until this page is published) field in *BuyingOptions → Default → Primary → Ways to buy*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: buying_options.default.primary.options[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *BuyingOptions → Default → Primary*
+ */
+export interface BuyingOptionsSliceDefaultPrimary {
+	/**
+	 * Heading (optional) field in *BuyingOptions → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: buying_options.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Ways to buy field in *BuyingOptions → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: buying_options.default.primary.options[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	options: prismic.GroupField<Simplify<BuyingOptionsSliceDefaultPrimaryOptionsItem>>;
+}
+
+/**
+ * Default variation for BuyingOptions Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Ways to buy. Published packages are shown below them with their price.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BuyingOptionsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<BuyingOptionsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *BuyingOptions*
+ */
+type BuyingOptionsSliceVariation = BuyingOptionsSliceDefault
+
+/**
+ * BuyingOptions Shared Slice
+ *
+ * - **API ID**: `buying_options`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BuyingOptionsSlice = prismic.SharedSlice<"buying_options", BuyingOptionsSliceVariation>;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -655,9 +995,43 @@ export interface HeroSliceDefaultPrimary {
 export type HeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<HeroSliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *Hero → Page → Primary*
+ */
+export interface HeroSlicePagePrimary {
+	/**
+	 * Heading field in *Hero → Page → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.page.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Text field in *Hero → Page → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.page.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Page variation for Hero Slice
+ *
+ * - **API ID**: `page`
+ * - **Description**: The opening of any page but the home page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSlicePage = prismic.SharedSliceVariation<"page", Simplify<HeroSlicePagePrimary>, never>;
+
+/**
  * Slice variation for *Hero*
  */
-type HeroSliceVariation = HeroSliceDefault
+type HeroSliceVariation = HeroSliceDefault | HeroSlicePage
 
 /**
  * Hero Shared Slice
@@ -667,6 +1041,44 @@ type HeroSliceVariation = HeroSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
+
+/**
+ * Primary content in *ProductCatalogue → Default → Primary*
+ */
+export interface ProductCatalogueSliceDefaultPrimary {
+	/**
+	 * Heading (optional) field in *ProductCatalogue → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_catalogue.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ProductCatalogue Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Every published product, grouped by market.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductCatalogueSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ProductCatalogueSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *ProductCatalogue*
+ */
+type ProductCatalogueSliceVariation = ProductCatalogueSliceDefault
+
+/**
+ * ProductCatalogue Shared Slice
+ *
+ * - **API ID**: `product_catalogue`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductCatalogueSlice = prismic.SharedSlice<"product_catalogue", ProductCatalogueSliceVariation>;
 
 /**
  * Primary content in *Text → Default → Primary*
@@ -724,6 +1136,10 @@ declare module "@prismicio/client" {
 			MarketDocument,
 			MarketDocumentData,
 			MarketDocumentDataProductsItem,
+			PackageDocument,
+			PackageDocumentData,
+			PackageDocumentDataMarketsItem,
+			PackageDocumentDataOptionsItem,
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
@@ -736,10 +1152,21 @@ declare module "@prismicio/client" {
 			SettingsDocumentDataMenusItem,
 			SettingsDocumentDataFooterLinksItem,
 			AllDocumentTypes,
+			BuyingOptionsSlice,
+			BuyingOptionsSliceDefaultPrimaryOptionsItem,
+			BuyingOptionsSliceDefaultPrimary,
+			BuyingOptionsSliceVariation,
+			BuyingOptionsSliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
+			HeroSlicePagePrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
+			HeroSlicePage,
+			ProductCatalogueSlice,
+			ProductCatalogueSliceDefaultPrimary,
+			ProductCatalogueSliceVariation,
+			ProductCatalogueSliceDefault,
 			TextSlice,
 			TextSliceDefaultPrimary,
 			TextSliceVariation,

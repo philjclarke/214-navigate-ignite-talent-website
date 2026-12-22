@@ -58,6 +58,42 @@
         }
       }
     },
+    "Dated note": {
+      "note_heading": {
+        "type": "Text",
+        "config": {
+          "label": "Heading"
+        }
+      },
+      "note_text": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Text with figures (hidden until an expiry date is set)",
+          "multi": "paragraph,hyperlink"
+        }
+      },
+      "note_expires": {
+        "type": "Date",
+        "config": {
+          "label": "Expires: the last day the figures may show. Set it once they have been checked"
+        }
+      },
+      "note_fallback": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Text after it expires",
+          "multi": "paragraph,hyperlink"
+        }
+      },
+      "note_link": {
+        "type": "Link",
+        "config": {
+          "label": "Official source",
+          "allowText": true,
+          "allowTargetBlank": true
+        }
+      }
+    },
     "Search": {
       "meta_title": {
         "type": "Text",

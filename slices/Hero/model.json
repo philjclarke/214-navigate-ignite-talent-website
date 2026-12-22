@@ -48,6 +48,30 @@
         }
       },
       "version": ""
+    },
+    {
+      "id": "page",
+      "name": "Page",
+      "description": "The opening of any page but the home page",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "text": {
+          "config": {
+            "label": "Text",
+            "single": "paragraph"
+          },
+          "type": "StructuredText"
+        }
+      }
     }
   ]
 }

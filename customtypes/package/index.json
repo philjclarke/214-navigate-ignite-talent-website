@@ -1,0 +1,142 @@
+{
+  "id": "package",
+  "label": "Package",
+  "format": "page",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "Web address (don't change once published)"
+        }
+      },
+      "name": {
+        "type": "Text",
+        "config": {
+          "label": "Name"
+        }
+      },
+      "headline": {
+        "type": "Text",
+        "config": {
+          "label": "Headline"
+        }
+      },
+      "intro": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Introduction",
+          "multi": "paragraph,hyperlink"
+        }
+      },
+      "summary": {
+        "type": "Text",
+        "config": {
+          "label": "Summary, for the list of ways to buy"
+        }
+      },
+      "question": {
+        "type": "Text",
+        "config": {
+          "label": "The question we ask buyers (shown in the enquiry form)"
+        }
+      },
+      "markets": {
+        "type": "Group",
+        "config": {
+          "label": "Show the price panel on these market pages",
+          "repeat": true,
+          "fields": {
+            "market": {
+              "type": "Link",
+              "config": {
+                "label": "Market",
+                "select": "document",
+                "customtypes": [
+                  {
+                    "id": "market",
+                    "fields": [
+                      "name"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Price": {
+      "price": {
+        "type": "Text",
+        "config": {
+          "label": "Price (approved wording only)"
+        }
+      },
+      "price_note": {
+        "type": "Text",
+        "config": {
+          "label": "Line under the price"
+        }
+      },
+      "price_action": {
+        "type": "Text",
+        "config": {
+          "label": "Button for a tailored price"
+        }
+      }
+    },
+    "Comparison": {
+      "comparison_heading": {
+        "type": "Text",
+        "config": {
+          "label": "Heading"
+        }
+      },
+      "comparison_link": {
+        "type": "Text",
+        "config": {
+          "label": "Wording of the link down to it"
+        }
+      },
+      "options": {
+        "type": "Group",
+        "config": {
+          "label": "Options to compare",
+          "repeat": true,
+          "fields": {
+            "name": {
+              "type": "Text",
+              "config": {
+                "label": "Name"
+              }
+            },
+            "text": {
+              "type": "StructuredText",
+              "config": {
+                "label": "Text",
+                "multi": "paragraph,hyperlink"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Search": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Title in search results"
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Description in search results"
+        }
+      }
+    }
+  }
+}

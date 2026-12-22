@@ -3,10 +3,11 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
-import { getMarket } from "@/lib/get-catalogue";
+import { getMarket, getOffers, getPackage, getPackages } from "@/lib/get-catalogue";
 import { getPage } from "@/lib/get-page";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MarketPage } from "@/components/MarketPage";
+import { PackagePage } from "@/components/PackagePage";
 import { components } from "@/slices";
 
 export default async function Page({ params }: PageProps<"/[uid]">) {
@@ -15,8 +16,9 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 	if (uid === "home") permanentRedirect("/");
 
 	const ref = await getPreviewRef();
-	const [page, market] = await Promise.all([getPage(uid, ref), getMarket(uid, ref)]);
-	if (market) return <MarketPage market={market} />;
+	const [page, market, item] = await Promise.all([getPage(uid, ref), getMarket(uid, ref), getPackage(uid, ref)]);
+	if (market) return <MarketPage market={market} packages={await getPackages(ref)} />;
+	if (item) return <PackagePage item={item} offers={await getOffers(ref)} />;
 	if (!page) notFound();
 
 	return (
@@ -30,18 +32,19 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise<Metadata> {
 	const { uid } = await params;
 	const ref = await getPreviewRef();
-	const [page, market] = await Promise.all([getPage(uid, ref), getMarket(uid, ref)]);
-	const data = market?.data ?? page?.data;
+	const [page, market, item] = await Promise.all([getPage(uid, ref), getMarket(uid, ref), getPackage(uid, ref)]);
+	const offer = market ?? item;
+	const data = offer?.data ?? page?.data;
 	return {
-		title: data?.meta_title || (market ? `${market.data.name} | Ignite Talent` : undefined),
-		description: data?.meta_description || market?.data.headline || undefined,
+		title: data?.meta_title || (offer ? `${offer.data.name} | Ignite Talent` : undefined),
+		description: data?.meta_description || offer?.data.headline || undefined,
 		alternates: { canonical: `/${uid}` },
 	};
 }
 
 export async function generateStaticParams() {
 	const client = createClient();
-	const pages = (await Promise.all([client.getAllByType("page"), client.getAllByType("market")])).flat();
+	const pages = (await Promise.all([client.getAllByType("page"), client.getAllByType("market"), client.getAllByType("package")])).flat();
 
 	// Cache Components needs at least one entry, so "home" stays in the list,
 	// and is the fallback when the repository has no published pages yet.

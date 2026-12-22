@@ -113,7 +113,7 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 					onChange={(event) => {
 						setMarket(event.target.value);
 						// Keep the product only if it belongs to the new market.
-						if (offer && offer.market !== event.target.value) setProduct("");
+						if (offer?.market && offer.market !== event.target.value) setProduct("");
 					}}
 				>
 					<option value="" disabled>
@@ -136,13 +136,20 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 					onChange={(event) => {
 						setProduct(event.target.value);
 						const chosen = offers.find((o) => o.id === event.target.value);
-						if (chosen) setMarket(chosen.market);
+						if (chosen?.market) setMarket(chosen.market);
 					}}
 				>
 					<option value="" disabled>
 						Choose one
 					</option>
 					<option value={HELP.value}>{HELP.label}</option>
+					{offers
+						.filter((o) => o.market === null)
+						.map((item) => (
+							<option key={item.id} value={item.id}>
+								{item.name}
+							</option>
+						))}
 					{MARKET_OPTIONS.map((group) => {
 						const items = offers.filter((o) => o.market === group.value);
 						return items.length === 0 ? null : (
