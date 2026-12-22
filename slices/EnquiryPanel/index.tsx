@@ -5,6 +5,7 @@ import type { SliceComponentProps } from "@prismicio/react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { section } from "@/components/styles";
 import { getOffers } from "@/lib/get-catalogue";
+import { isTestMode } from "@/lib/mailer";
 
 export type EnquiryPanelProps = SliceComponentProps<Content.EnquiryPanelSlice>;
 
@@ -14,7 +15,7 @@ const EnquiryPanel: FC<EnquiryPanelProps> = async ({ slice }) => (
 		<section className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
 			<h2 className="type-heading lg:col-span-5">{slice.primary.heading}</h2>
 			<div className="lg:col-span-6 lg:col-start-7">
-				<EnquiryForm offers={await getOffers(await getPreviewRef())} />
+				<EnquiryForm offers={await getOffers(await getPreviewRef())} test={isTestMode("enquiry")} />
 			</div>
 		</section>
 	</div>

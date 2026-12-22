@@ -12,6 +12,7 @@ import { StudentExample } from "@/components/StudentExample";
 import { buttonPrimary, section, textLink } from "@/components/styles";
 import { getOffers, getProduct } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
+import { isTestMode } from "@/lib/mailer";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getLivePaths } from "@/lib/get-site-nav";
 import { STORIES_PATH } from "@/lib/site-nav";
@@ -71,7 +72,7 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 				<section className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
 					<h2 className="type-heading lg:col-span-5">{action}</h2>
 					<div className="lg:col-span-6 lg:col-start-7">
-						<EnquiryForm key={child} offers={offers} product={child} />
+						<EnquiryForm key={child} offers={offers} test={isTestMode("enquiry")} product={child} />
 					</div>
 				</section>
 			</div>

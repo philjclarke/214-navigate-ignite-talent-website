@@ -1,11 +1,12 @@
 import "server-only";
+import { getMailer } from "@/lib/mailer";
 import type { PartnerField } from "@/lib/partner/options";
 
 /*
- * Where partner applications go. The reviewer isn't agreed yet, so the only
- * adapter is the sandbox: it accepts an application, sends nothing, and never
- * logs an answer. Nothing here accepts a partner. A person decides, and counts
- * accepted organisations towards the limit.
+ * Where partner applications go: an email to the team (lib/mailer.ts), or the
+ * sandbox until that's set up. The sandbox sends nothing and never logs an
+ * answer. Nothing here accepts a partner. A person decides, and counts accepted
+ * organisations towards the limit.
  */
 
 export type PartnerApplication = {
@@ -32,5 +33,24 @@ const sandbox: PartnerAdapter = {
 };
 
 export function getPartnerAdapter(): PartnerAdapter {
-	return sandbox;
+	const mail = getMailer("partner");
+	if (!mail) return sandbox;
+	return {
+		test: false,
+		send: ({ id, answers, receivedAt }) =>
+			mail({
+				id,
+				subject: `Partner application from ${answers.organisation}`,
+				replyTo: answers.email,
+				lines: [
+					["Organisation", answers.organisation],
+					["Sector", answers.sector],
+					["Name", answers.name],
+					["Work email", answers.email],
+					["How students would benefit", answers.benefit],
+					["What they would contribute", answers.contribution],
+					["Received", receivedAt],
+				],
+			}),
+	};
 }

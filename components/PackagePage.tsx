@@ -8,6 +8,7 @@ import { PackagePanel } from "@/components/PackagePanel";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
 import { section, textLink } from "@/components/styles";
+import { isTestMode } from "@/lib/mailer";
 
 /** A package: what it is and costs, how it compares, then the enquiry form. */
 export function PackagePage({ item, offers }: { item: PackageDocument; offers: Offer[] }) {
@@ -49,7 +50,7 @@ export function PackagePage({ item, offers }: { item: PackageDocument; offers: O
 				<section className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
 					<h2 className="type-heading lg:col-span-5">Talk to Us</h2>
 					<div className="lg:col-span-6 lg:col-start-7">
-						<EnquiryForm offers={offers} product={item.uid} />
+						<EnquiryForm offers={offers} test={isTestMode("enquiry")} product={item.uid} />
 					</div>
 				</section>
 			</div>

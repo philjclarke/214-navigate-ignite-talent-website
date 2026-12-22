@@ -7,7 +7,7 @@ import { applyToPartner } from "@/lib/partner/actions";
 import { PARTNER_FIELDS, type PartnerField, type PartnerState } from "@/lib/partner/options";
 
 /** Apply to become a strategic partner. A person reviews it: the form never promises a place. */
-export function PartnerForm() {
+export function PartnerForm({ test }: { test: boolean }) {
 	const [state, action, pending] = useActionState<PartnerState, FormData>(applyToPartner, { status: "idle" });
 	const errors = state.status === "invalid" ? state.errors : {};
 
@@ -81,7 +81,7 @@ export function PartnerForm() {
 				<textarea {...field("contribution")} rows={4} />
 			</Field>
 
-			<p className="type-caption">Test mode: this form doesn’t send anything yet.</p>
+			{test && <p className="type-caption">Test mode: this form doesn’t send anything yet.</p>}
 
 			<button type="submit" aria-disabled={pending} className={`${buttonPrimary} aria-disabled:opacity-60 max-md:w-full`}>
 				{pending ? "Sending…" : "Send application"}

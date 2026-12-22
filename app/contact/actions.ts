@@ -52,6 +52,7 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 				id,
 				market: market.value,
 				product: offer?.id ?? null,
+				productName: offer?.name ?? null,
 				queue: market.queue,
 				contact: { name: values.name, email: values.email, organisation: values.organisation },
 				answer: values.answer || undefined,

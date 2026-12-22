@@ -11,9 +11,11 @@ type Props = {
 	checks: string[];
 	enquiryHeading: string | null;
 	offers: Offer[];
+	/** The enquiry form is in test mode. */
+	test: boolean;
 };
 
-export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, offers }: Props) {
+export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, offers, test }: Props) {
 	const [chosen, setChosen] = useState<string[]>([]);
 	// In the page's order, whatever order they were ticked in.
 	const plan = groups.flatMap((group) => group.components).filter((name) => chosen.includes(name));
@@ -97,7 +99,7 @@ export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, 
 						)}
 					</div>
 					<div className="lg:col-span-6 lg:col-start-7">
-						<EnquiryForm offers={offers} plan={plan.join("; ")} />
+						<EnquiryForm offers={offers} test={test} plan={plan.join("; ")} />
 					</div>
 				</section>
 			</div>

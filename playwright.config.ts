@@ -24,6 +24,8 @@ export default defineConfig({
 		: {
 				command: `npm run build && npx next start --port ${port}`,
 				url: baseURL,
+				// Never send real email from a test, whatever .env.local says.
+				env: { FORMS_ADAPTER: "sandbox" },
 				reuseExistingServer: !process.env.CI,
 				timeout: 240_000,
 			},

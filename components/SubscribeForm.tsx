@@ -7,7 +7,7 @@ import { subscribe } from "@/lib/subscribe/actions";
 import { SUBSCRIBE_WORDING, TOPICS, type SubscribeState } from "@/lib/subscribe/options";
 
 /** Sign up to hear about chosen topics. Separate from an enquiry and its marketing permission. */
-export function SubscribeForm() {
+export function SubscribeForm({ test }: { test: boolean }) {
 	const [state, action, pending] = useActionState<SubscribeState, FormData>(subscribe, { status: "idle" });
 	const errors = state.status === "invalid" ? state.errors : {};
 
@@ -88,7 +88,7 @@ export function SubscribeForm() {
 			</fieldset>
 
 			<p className="border-t border-ink/15 pt-6">{SUBSCRIBE_WORDING.text}</p>
-			<p className="type-caption">Test mode: this form doesn’t send anything yet.</p>
+			{test && <p className="type-caption">Test mode: this form doesn’t send anything yet.</p>}
 
 			<button type="submit" aria-disabled={pending} className={`${buttonPrimary} aria-disabled:opacity-60 max-md:w-full`}>
 				{pending ? "Subscribing…" : "Subscribe"}

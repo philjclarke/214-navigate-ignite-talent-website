@@ -5,8 +5,8 @@ import { headers } from "next/headers";
  * What every form's server action shares: a limit on how often one address
  * can send each form, and a record of ids, so a double click or a retry counts once.
  *
- * Both are in this server's memory: enough for test mode, but they need a
- * shared store before anything is really sent.
+ * Both are in this server's memory: enough while the site is private, but they
+ * need a shared store before launch.
  */
 
 const sending = new Map<string, Promise<unknown>>();
