@@ -6,11 +6,12 @@ import { getHeadline } from "@/lib/get-headline";
 /*
  * The image shown when someone shares a page: its headline, the gradient line
  * and the logo. /social-card is the home page's, /social-card/employers that
- * page's. Colours and typeface follow app/globals.css, which images can't read.
+ * page's. Colours follow app/globals.css, which images can't read.
+ * The typeface is Figtree, because Adobe's licence doesn't cover using Area here.
  */
 
 const asset = (...path: string[]) => readFile(join(process.cwd(), ...path));
-const font = asset("assets", "Inter-ExtraBold.ttf");
+const font = asset("assets", "Figtree-ExtraBold.ttf");
 const logo = asset("public", "logo-white.svg").then((svg) => `data:image/svg+xml;base64,${svg.toString("base64")}`);
 
 export async function GET(_request: Request, { params }: RouteContext<"/social-card/[[...path]]">) {
@@ -45,7 +46,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/social-c
 		{
 			width: 1200,
 			height: 630,
-			fonts: [{ name: "Inter", data: await font, weight: 800 }],
+			fonts: [{ name: "Figtree", data: await font, weight: 800 }],
 			headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" },
 		},
 	);

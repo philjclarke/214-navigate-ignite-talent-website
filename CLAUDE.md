@@ -38,7 +38,8 @@ Run lint, type-check and build before every commit that touches code. Run the br
 
 ## Design rules
 
-- Tokens are in `app/globals.css`. The gradient comes from the logo. The navy and the Inter typeface are placeholders until the brand typeface and colours are confirmed; don't treat them as final.
+- Tokens are in `app/globals.css`. The gradient comes from the logo. The navy is a placeholder until the brand colours are confirmed; don't treat it as final.
+- Headings are in Area (`font-heading`, set by the `type-*` styles) and everything else is in Figtree. Area loads from Navigate's Adobe Fonts project in `app/layout.tsx`. Never copy its files into the repository: Adobe's licence doesn't allow it. Area looks lighter than its weight numbers suggest, so headings use 900 and subheadings 800.
 - The logo is `public/logo.svg`, and `public/logo-white.svg` on ink, shown through `components/SiteName.tsx`. It already says "Powered by Navigate". The dart alone is the favicon (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`).
 - Direction from the brief: oversized grotesk type, deep ink navy, white space, high-contrast monochrome photography.
 - The pink, orange and violet gradient is for one purposeful line, a progress marker or an active selection. Never a background or a button.

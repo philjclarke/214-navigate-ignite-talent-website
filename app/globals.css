@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. The colours and typeface are placeholders, taken from
- * Jason's brief and the Sept 2026 brochure draft. Replace the values here
- * when the approved brand originals arrive; nothing else should need to change.
+ * Design tokens. The navy is a placeholder until the exact brand colours
+ * are confirmed. Replace the values here; nothing else should need to change.
  * See them all in use at /brand.
  */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  /* The typefaces are loaded in app/layout.tsx. */
+  --font-heading: "area-normal", var(--font-sans);
 
   --color-ink: #10152b; /* 17.3:1 on paper */
   --color-ink-soft: #30385c; /* a dark button while hovered; white on it is 11:1 */
@@ -48,30 +49,34 @@
  *   type-caption     14px     labels, sources and notes
  */
 @utility type-display {
+  font-family: var(--font-heading);
   font-size: clamp(2.625rem, 1.66rem + 4.82vw, 6rem);
   line-height: 1;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 @utility type-title {
+  font-family: var(--font-heading);
   font-size: clamp(2.125rem, 1.446rem + 3.39vw, 4.5rem);
   line-height: 1;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 @utility type-heading {
+  font-family: var(--font-heading);
   font-size: clamp(1.875rem, 1.554rem + 1.61vw, 3rem);
   line-height: 1.05;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: -0.028em;
   text-wrap: balance;
 }
 @utility type-subheading {
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 1.339rem + 0.18vw, 1.5rem);
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
