@@ -36,6 +36,9 @@ export const MARKETS: NavLink[] = [
 	{ href: "/corporate-social-value", label: "Corporate Social Value" },
 ];
 
+/** The four clickable stories. ?product= opens the story for that product. */
+export const STORIES_PATH = "/network/student-experience";
+
 /** A link's path, without its query, hash or trailing slash. */
 export function pathOf(href: string) {
 	return href.split(/[?#]/)[0].replace(/\/$/, "") || "/";

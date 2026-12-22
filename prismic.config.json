@@ -8,6 +8,16 @@
     },
     {
       "type": "page",
+      "uid": "campaigns",
+      "path": "/how-it-works/campaigns"
+    },
+    {
+      "type": "page",
+      "uid": "student-experience",
+      "path": "/network/student-experience"
+    },
+    {
+      "type": "page",
       "path": "/:uid"
     },
     {

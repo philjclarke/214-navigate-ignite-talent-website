@@ -71,6 +71,7 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 		queue: market.queue,
 		contact: { name: values.name, email: values.email, organisation: values.organisation },
 		answer: values.answer || undefined,
+		plan: text("plan", 1000) || undefined,
 		timing: values.timing || undefined,
 		marketing: { agreed: values.marketing === "yes", wordingVersion: MARKETING_WORDING.version },
 		page: text("page", 300) || undefined,

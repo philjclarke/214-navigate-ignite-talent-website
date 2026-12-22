@@ -25,6 +25,12 @@ export async function getPage(uid: string, ref?: string) {
 	}
 }
 
+/** A page by its full address, or null: a nested page isn't served at its UID alone. */
+export async function getPageAt(path: string, ref?: string) {
+	const page = await getPage(path.split("/").at(-1)!, ref);
+	return page?.url === path ? page : null;
+}
+
 /**
  * True when the document doesn't exist. That includes a type with no
  * published documents yet: Prismic's API doesn't know its fields until then,

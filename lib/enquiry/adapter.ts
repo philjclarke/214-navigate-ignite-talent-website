@@ -15,6 +15,8 @@ export type Enquiry = {
 	queue: string;
 	contact: { name: string; email: string; organisation: string };
 	answer?: string;
+	/** The campaign components chosen on /how-it-works/campaigns. */
+	plan?: string;
 	timing?: string;
 	marketing: { agreed: boolean; wordingVersion: string };
 	/** The page the form was on, and the page or site before it. */

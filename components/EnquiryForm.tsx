@@ -17,9 +17,15 @@ const control =
 const select = `${control} select-arrow`;
 const ORDER = ["market", "product", "name", "email", "organisation"];
 
-type Props = { offers: Offer[]; market?: string; product?: string };
+type Props = {
+	offers: Offer[];
+	market?: string;
+	product?: string;
+	/** Campaign components to send with the enquiry. */
+	plan?: string;
+};
 
-export function EnquiryForm({ offers, market: startMarket, product: startProduct }: Props) {
+export function EnquiryForm({ offers, market: startMarket, product: startProduct, plan }: Props) {
 	const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, { status: "idle" });
 	const values: Record<string, string> = "values" in state ? state.values : {};
 	const errors = state.status === "invalid" ? state.errors : {};
@@ -103,6 +109,8 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 					<input type="text" name="website" tabIndex={-1} autoComplete="off" />
 				</label>
 			</div>
+
+			{plan && <input type="hidden" name="plan" value={plan} />}
 
 			<Field name="market" label="Market" error={errors.market}>
 				<select
