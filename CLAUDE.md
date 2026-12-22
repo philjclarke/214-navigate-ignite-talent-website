@@ -52,7 +52,7 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - The student stories are `story` documents, one for each market. A step can be limited to certain products. Choices are fictional, and nothing is sent.
 - Markets and products are Prismic documents (`market`, `product`), drawn by `components/MarketPage.tsx` and `app/[uid]/[child]/page.tsx`. Every product ends with the enquiry form. A new page built in code must be added to `CODE_PAGES` in `lib/get-site-nav.ts`, or links to it stay hidden.
 - On `/mission/milburn`, keep the review's recommendations, the government's decisions and our own proposals in separate, labelled sections. Each needs an official source and the date it was last checked.
-- Every form uses `components/FormParts.tsx` and `lib/form-guard.ts`, sends through an adapter, and says so while it's in test mode. The Observatory sign-up is separate from enquiries and their marketing permission.
+- Every form uses `components/FormParts.tsx` and `lib/form-guard.ts`, sends through an adapter, and says so while it's in test mode. The Observatory sign-up is separate from enquiries and their marketing permission. The partner application never promises a place: a person reviews it.
 - The Youth Index has no results yet. Say so, and show no figures until there are real ones with their question, base, dates and method.
 - The site is light-only. Design for 390 and 1440, and test down to 320.
 - Target WCAG 2.2 AA. One H1 per page, visible focus, keyboard support, reduced motion respected, no video intro.

@@ -398,7 +398,7 @@ interface PackageDocumentData {
  */
 export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice | PointsSlice | StudentQuestionSlice | SubscribeSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice | PointsSlice | StudentQuestionSlice | SubscribeSlice | PartnerApplicationSlice
 
 /**
  * Content for Page documents
@@ -1885,6 +1885,44 @@ type MissionSliceVariation = MissionSliceDefault | MissionSliceStatement
 export type MissionSlice = prismic.SharedSlice<"mission", MissionSliceVariation>;
 
 /**
+ * Primary content in *PartnerApplication → Default → Primary*
+ */
+export interface PartnerApplicationSliceDefaultPrimary {
+	/**
+	 * Heading field in *PartnerApplication → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: partner_application.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for PartnerApplication Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: The strategic partner application form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PartnerApplicationSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PartnerApplicationSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *PartnerApplication*
+ */
+type PartnerApplicationSliceVariation = PartnerApplicationSliceDefault
+
+/**
+ * PartnerApplication Shared Slice
+ *
+ * - **API ID**: `partner_application`
+ * - **Description**: The strategic partner application form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PartnerApplicationSlice = prismic.SharedSlice<"partner_application", PartnerApplicationSliceVariation>;
+
+/**
  * Item in *Points → Default → Primary → Points*
  */
 export interface PointsSliceDefaultPrimaryPointsItem {
@@ -2573,6 +2611,10 @@ declare module "@prismicio/client" {
 			MissionSliceVariation,
 			MissionSliceDefault,
 			MissionSliceStatement,
+			PartnerApplicationSlice,
+			PartnerApplicationSliceDefaultPrimary,
+			PartnerApplicationSliceVariation,
+			PartnerApplicationSliceDefault,
 			PointsSlice,
 			PointsSliceDefaultPrimaryPointsItem,
 			PointsSliceDefaultPrimary,

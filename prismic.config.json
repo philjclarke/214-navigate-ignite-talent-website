@@ -38,6 +38,16 @@
     },
     {
       "type": "page",
+      "uid": "colleges",
+      "path": "/network/colleges"
+    },
+    {
+      "type": "page",
+      "uid": "apply",
+      "path": "/strategic-partners/apply"
+    },
+    {
+      "type": "page",
       "path": "/:uid"
     },
     {
