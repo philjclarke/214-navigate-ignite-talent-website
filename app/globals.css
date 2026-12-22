@@ -1,19 +1,31 @@
 @import "tailwindcss";
 
 /*
- * Placeholder brand tokens, taken from Jason's brief and the Sept 2026 brochure draft.
- * Replace with values from the approved brand originals when supplied.
+ * Design tokens. The colours and typeface are placeholders, taken from
+ * Jason's brief and the Sept 2026 brochure draft. Replace the values here
+ * when the approved brand originals arrive; nothing else should need to change.
+ * See them all in use at /brand.
  */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #10152b;
+  --color-ink: #10152b; /* 17.3:1 on paper */
+  --color-ink-soft: #30385c; /* a dark button while hovered; white on it is 11:1 */
   --color-paper: #fbfaf8;
+  /* A band one step darker than paper, for sections that hold white cards. */
+  --color-mist: #eeeff3;
+
+  /* The gradient's three stops. Orange is 2.3:1 on paper and pink 3.4:1, so
+     never use them, or the gradient, for text. */
   --color-brand-violet: #9648ff;
   --color-brand-pink: #ff336e;
   --color-brand-orange: #ff8833;
 }
 
+/*
+ * The gradient is for one purposeful line, a progress marker or an active
+ * selection. Never a background, a button or text.
+ */
 @utility bg-brand-gradient {
   background-image: linear-gradient(
     90deg,
@@ -21,6 +33,55 @@
     var(--color-brand-pink),
     var(--color-brand-orange)
   );
+}
+
+/*
+ * The type scale. Size, weight and spacing are set here only. Each size grows
+ * smoothly from a 320px screen to a 1440px one, and is small enough at 320px
+ * for "Apprenticeship" to fit on a line.
+ *   type-display     42–96px  the home page and campaign-style openings
+ *   type-title       34–72px  every other page's H1
+ *   type-heading     30–48px  section headings (H2)
+ *   type-subheading  22–24px  card titles and H3
+ *   type-lead        20–24px  the introduction under an H1
+ *   type-caption     14px     labels, sources and notes
+ */
+@utility type-display {
+  font-size: clamp(2.625rem, 1.66rem + 4.82vw, 6rem);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility type-title {
+  font-size: clamp(2.125rem, 1.446rem + 3.39vw, 4.5rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility type-heading {
+  font-size: clamp(1.875rem, 1.554rem + 1.61vw, 3rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+@utility type-subheading {
+  font-size: clamp(1.375rem, 1.339rem + 0.18vw, 1.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility type-lead {
+  font-size: clamp(1.25rem, 1.179rem + 0.36vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+@utility type-caption {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 @layer base {
@@ -31,14 +92,18 @@
     color: var(--color-ink);
     background: var(--color-paper);
   }
+  body {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
 }
 
 @layer components {
   .prose-ignite h2 {
-    @apply text-3xl font-extrabold tracking-tight;
+    @apply type-heading;
   }
   .prose-ignite h3 {
-    @apply text-2xl font-bold tracking-tight;
+    @apply type-subheading;
   }
   .prose-ignite a {
     @apply underline decoration-2 underline-offset-4;
