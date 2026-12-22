@@ -45,6 +45,8 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - Headings, cards, buttons, spacing and image shapes are set once and shown at `/brand`: type sizes (`type-display`, `type-title`, `type-heading`, `type-subheading`, `type-lead`, `type-caption`) in `app/globals.css`, everything else in `components/styles.ts`, images through `components/Photo.tsx`. Use these; don't restyle them page by page.
 - Corners are square. The home page's H1 is `type-display`; every other H1 is `type-title`.
 - Never set text in the gradient or its colours: they fail contrast.
+- Menus, the two main actions and the footer come from the Settings document in Prismic. Links to unpublished pages are hidden until the page is published, and previews show them as "page not published". `/brand/frame` shows the full set, from `lib/example-nav.ts`.
+- Every page except home and forms starts with `components/Breadcrumbs.tsx`.
 - The site is light-only. Design for 390 and 1440, and test down to 320.
 - Target WCAG 2.2 AA. One H1 per page, visible focus, keyboard support, reduced motion respected, no video intro.
 

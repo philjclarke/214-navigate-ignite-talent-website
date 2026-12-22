@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { getPage } from "@/lib/get-page";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { components } from "@/slices";
 
 export default async function Page({ params }: PageProps<"/[uid]">) {
@@ -13,7 +15,20 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 	const page = await getPage(uid, await getPreviewRef());
 	if (!page) notFound();
 
-	return <SliceZone slices={page.data.slices} components={components} />;
+	return (
+		<>
+			<Breadcrumbs current={page.data.nav_label || page.uid} />
+			<SliceZone slices={page.data.slices} components={components} />
+		</>
+	);
+}
+
+export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise<Metadata> {
+	const page = await getPage((await params).uid);
+	return {
+		title: page?.data.meta_title || undefined,
+		description: page?.data.meta_description || undefined,
+	};
 }
 
 export async function generateStaticParams() {
