@@ -32,7 +32,7 @@ export default function BrandPage() {
 				<span aria-hidden className={`mt-7 ${gradientLine}`} />
 				<p className="mt-7 max-w-[48ch] type-lead">
 					The headings, cards, buttons and images every Ignite Talent page is built from. The gradient comes from the
-					logo. The typeface and navy are placeholders until the brand’s own are confirmed.
+					logo. Headings are in Area, the logo’s typeface, and everything else is in Figtree. The navy is a placeholder until the brand’s own is confirmed.
 				</p>
 			</header>
 

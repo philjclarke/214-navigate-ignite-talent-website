@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Figtree } from "next/font/google";
 import { getPreviewRef, PrismicPreview } from "@prismicio/next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -8,9 +8,13 @@ import { siteUrl } from "@/lib/site-url";
 import { repositoryName } from "@/prismicio";
 import "./globals.css";
 
-// Placeholder typeface until the approved brand fonts are supplied. The optical
-// size axis gives large headings Inter's tighter display shapes.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", axes: ["opsz"] });
+// Everything but headings, and headings too if Adobe can't be reached.
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+
+// Headings: Area, the logo's typeface, from Navigate's Adobe Fonts web project.
+// Adobe's licence doesn't allow the files to be hosted here. The font stops
+// showing if that Creative Cloud subscription ends.
+const AREA = "https://use.typekit.net/uau7ykg.css";
 
 // The site is designed in light colours only. Saying so stops browsers that
 // darken pages automatically (Safari's Adaptive Dark Mode, Chrome's auto dark
@@ -31,7 +35,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nav = await getSiteNav(await getPreviewRef());
 
   return (
-    <html lang="en-GB" className={inter.variable}>
+    <html lang="en-GB" className={figtree.variable}>
+      <head>
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
+        <link rel="stylesheet" href={AREA} precedence="default" />
+      </head>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <a
           href="#main"
