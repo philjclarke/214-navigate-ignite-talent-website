@@ -1,0 +1,63 @@
+{
+  "id": "example_journey",
+  "name": "ExampleJourney",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "An illustrative student journey, one frame per stage",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Who the example follows",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "frames": {
+          "type": "Group",
+          "config": {
+            "label": "Frames",
+            "repeat": true,
+            "fields": {
+              "stage": {
+                "type": "Text",
+                "config": {
+                  "label": "Stage"
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "What the student does"
+                }
+              },
+              "question": {
+                "type": "Text",
+                "config": {
+                  "label": "A question they answer (makes this the largest frame)"
+                }
+              },
+              "feedback": {
+                "type": "Text",
+                "config": {
+                  "label": "Sample feedback"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

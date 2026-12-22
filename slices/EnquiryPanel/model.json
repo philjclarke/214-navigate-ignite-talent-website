@@ -1,0 +1,23 @@
+{
+  "id": "enquiry_panel",
+  "name": "EnquiryPanel",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "The enquiry form",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        }
+      }
+    }
+  ]
+}

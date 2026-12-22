@@ -398,7 +398,7 @@ interface PackageDocumentData {
  */
 export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice
 
 /**
  * Content for Page documents
@@ -931,6 +931,172 @@ type BuyingOptionsSliceVariation = BuyingOptionsSliceDefault
 export type BuyingOptionsSlice = prismic.SharedSlice<"buying_options", BuyingOptionsSliceVariation>;
 
 /**
+ * Primary content in *EnquiryPanel → Default → Primary*
+ */
+export interface EnquiryPanelSliceDefaultPrimary {
+	/**
+	 * Heading field in *EnquiryPanel → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: enquiry_panel.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for EnquiryPanel Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: The enquiry form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnquiryPanelSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EnquiryPanelSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *EnquiryPanel*
+ */
+type EnquiryPanelSliceVariation = EnquiryPanelSliceDefault
+
+/**
+ * EnquiryPanel Shared Slice
+ *
+ * - **API ID**: `enquiry_panel`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EnquiryPanelSlice = prismic.SharedSlice<"enquiry_panel", EnquiryPanelSliceVariation>;
+
+/**
+ * Item in *ExampleJourney → Default → Primary → Frames*
+ */
+export interface ExampleJourneySliceDefaultPrimaryFramesItem {
+	/**
+	 * Stage field in *ExampleJourney → Default → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.frames[].stage
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	stage: prismic.KeyTextField;
+	
+	/**
+	 * What the student does field in *ExampleJourney → Default → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.frames[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+	
+	/**
+	 * A question they answer (makes this the largest frame) field in *ExampleJourney → Default → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.frames[].question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Sample feedback field in *ExampleJourney → Default → Primary → Frames*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.frames[].feedback
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	feedback: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *ExampleJourney → Default → Primary*
+ */
+export interface ExampleJourneySliceDefaultPrimary {
+	/**
+	 * Heading field in *ExampleJourney → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Who the example follows field in *ExampleJourney → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Frames field in *ExampleJourney → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.default.primary.frames[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	frames: prismic.GroupField<Simplify<ExampleJourneySliceDefaultPrimaryFramesItem>>;
+}
+
+/**
+ * Default variation for ExampleJourney Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: An illustrative student journey, one frame per stage
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleJourneySliceDefault = prismic.SharedSliceVariation<"default", Simplify<ExampleJourneySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *ExampleJourney*
+ */
+type ExampleJourneySliceVariation = ExampleJourneySliceDefault
+
+/**
+ * ExampleJourney Shared Slice
+ *
+ * - **API ID**: `example_journey`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleJourneySlice = prismic.SharedSlice<"example_journey", ExampleJourneySliceVariation>;
+
+/**
+ * Item in *Hero → Default → Primary → Choices (each is hidden until its page is published)*
+ */
+export interface HeroSliceDefaultPrimaryChoicesItem {
+	/**
+	 * Page field in *Hero → Default → Primary → Choices (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.choices[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Text field in *Hero → Default → Primary → Choices (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.choices[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *Hero → Default → Primary*
  */
 export interface HeroSliceDefaultPrimary {
@@ -983,13 +1149,63 @@ export interface HeroSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	secondary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Portrait (shown in black and white) field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+	
+	/**
+	 * Describe the photo needed (shown until one is added) field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.image_brief
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	image_brief: prismic.KeyTextField;
+	
+	/**
+	 * Heading above the choices field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.choices_heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	choices_heading: prismic.KeyTextField;
+	
+	/**
+	 * Text beside that heading field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.choices_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	choices_text: prismic.RichTextField;
+	
+	/**
+	 * Choices (each is hidden until its page is published) field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.choices[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	choices: prismic.GroupField<Simplify<HeroSliceDefaultPrimaryChoicesItem>>;
 }
 
 /**
  * Default variation for Hero Slice
  *
  * - **API ID**: `default`
- * - **Description**: Default
+ * - **Description**: The home page opening: the promise, the buyer choices and a portrait
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<HeroSliceDefaultPrimary>, never>;
@@ -1041,6 +1257,109 @@ type HeroSliceVariation = HeroSliceDefault | HeroSlicePage
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
+
+/**
+ * Item in *Mission → Default → Primary → Links (each is hidden until its page is published)*
+ */
+export interface MissionSliceDefaultPrimaryLinksItem {
+	/**
+	 * Page field in *Mission → Default → Primary → Links (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *Mission → Default → Primary*
+ */
+export interface MissionSliceDefaultPrimary {
+	/**
+	 * Heading field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Sentence with a dated figure (hidden until an expiry date is set) field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.figure_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	figure_text: prismic.RichTextField;
+	
+	/**
+	 * Expires: the last day the figure may show. Set it once it has been checked field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.figure_expires
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	figure_expires: prismic.DateField;
+	
+	/**
+	 * Source of the figure field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.figure_source
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	figure_source: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Links (each is hidden until its page is published) field in *Mission → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.default.primary.links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.GroupField<Simplify<MissionSliceDefaultPrimaryLinksItem>>;
+}
+
+/**
+ * Default variation for Mission Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: A question from the mission, with a dated figure
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MissionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<MissionSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Mission*
+ */
+type MissionSliceVariation = MissionSliceDefault
+
+/**
+ * Mission Shared Slice
+ *
+ * - **API ID**: `mission`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MissionSlice = prismic.SharedSlice<"mission", MissionSliceVariation>;
 
 /**
  * Primary content in *ProductCatalogue → Default → Primary*
@@ -1157,12 +1476,27 @@ declare module "@prismicio/client" {
 			BuyingOptionsSliceDefaultPrimary,
 			BuyingOptionsSliceVariation,
 			BuyingOptionsSliceDefault,
+			EnquiryPanelSlice,
+			EnquiryPanelSliceDefaultPrimary,
+			EnquiryPanelSliceVariation,
+			EnquiryPanelSliceDefault,
+			ExampleJourneySlice,
+			ExampleJourneySliceDefaultPrimaryFramesItem,
+			ExampleJourneySliceDefaultPrimary,
+			ExampleJourneySliceVariation,
+			ExampleJourneySliceDefault,
 			HeroSlice,
+			HeroSliceDefaultPrimaryChoicesItem,
 			HeroSliceDefaultPrimary,
 			HeroSlicePagePrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
 			HeroSlicePage,
+			MissionSlice,
+			MissionSliceDefaultPrimaryLinksItem,
+			MissionSliceDefaultPrimary,
+			MissionSliceVariation,
+			MissionSliceDefault,
 			ProductCatalogueSlice,
 			ProductCatalogueSliceDefaultPrimary,
 			ProductCatalogueSliceVariation,

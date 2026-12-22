@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
@@ -9,4 +10,13 @@ export default async function Home() {
 	if (!page) notFound();
 
 	return <SliceZone slices={page.data.slices} components={components} />;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+	const page = await getPage("home", await getPreviewRef());
+	return {
+		title: page?.data.meta_title || undefined,
+		description: page?.data.meta_description || undefined,
+		alternates: { canonical: "/" },
+	};
 }

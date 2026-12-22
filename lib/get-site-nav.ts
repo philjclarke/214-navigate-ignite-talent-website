@@ -68,6 +68,12 @@ export async function getLiveMarkets(): Promise<NavLink[]> {
 /** Pages that live in code. Add each new one, or links to it stay hidden. */
 const CODE_PAGES = ["/contact"];
 
+/** True for a filled link that leads somewhere: another site, or a page in `live`. */
+export function isLive(field: LinkField, live: string[]): boolean {
+	const href = asLink(field);
+	return Boolean(href && (!href.startsWith("/") || live.includes(pathOf(href))));
+}
+
 /** The address of every published page. */
 export async function getLivePaths(ref?: string): Promise<string[]> {
 	"use cache";
