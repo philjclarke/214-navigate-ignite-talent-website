@@ -59,6 +59,9 @@
             },
             "subscribe": {
               "type": "SharedSlice"
+            },
+            "partner_application": {
+              "type": "SharedSlice"
             }
           }
         },

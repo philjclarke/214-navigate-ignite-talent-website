@@ -7,6 +7,7 @@ import ExampleJourney from "./ExampleJourney";
 import ExampleLibrary from "./ExampleLibrary";
 import Hero from "./Hero";
 import Mission from "./Mission";
+import PartnerApplication from "./PartnerApplication";
 import Points from "./Points";
 import ProductCatalogue from "./ProductCatalogue";
 import SampleReport from "./SampleReport";
@@ -23,6 +24,7 @@ export const components = {
 	example_library: ExampleLibrary,
 	hero: Hero,
 	mission: Mission,
+	partner_application: PartnerApplication,
 	points: Points,
 	product_catalogue: ProductCatalogue,
 	sample_report: SampleReport,

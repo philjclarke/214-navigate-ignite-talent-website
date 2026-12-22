@@ -1,0 +1,24 @@
+{
+  "id": "partner_application",
+  "name": "PartnerApplication",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "The strategic partner application form",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        }
+      }
+    }
+  ],
+  "description": "The strategic partner application form"
+}
