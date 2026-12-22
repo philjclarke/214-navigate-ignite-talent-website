@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { NotFoundError } from "@prismicio/client";
+import { NotFoundError, ParsingError } from "@prismicio/client";
 import { cacheTagPrismicPages } from "@prismicio/next";
 import { createClient, PRISMIC_CACHE_TAG } from "@/prismicio";
 
@@ -20,7 +20,18 @@ export async function getPage(uid: string, ref?: string) {
 		cacheTagPrismicPages([page]);
 		return page;
 	} catch (error) {
-		if (error instanceof NotFoundError) return null;
+		if (isMissing(error)) return null;
 		throw error;
 	}
+}
+
+/**
+ * True when the document doesn't exist. That includes a type with no
+ * published documents yet: Prismic's API doesn't know its fields until then,
+ * and rejects a UID query with "unexpected field". Any other parsing error is
+ * a real fault and still throws.
+ */
+export function isMissing(error: unknown): boolean {
+	if (error instanceof NotFoundError) return true;
+	return error instanceof ParsingError && error.message.includes("unexpected field");
 }
