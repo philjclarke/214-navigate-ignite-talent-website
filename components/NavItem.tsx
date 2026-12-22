@@ -9,7 +9,10 @@ export function NavItem({ link, className = "", current, onNavigate }: { link: N
 	if (link.pending) {
 		return (
 			<span className={className}>
-				{link.label} <span className="font-normal opacity-75">(page not published)</span>
+				{/* One element, so the space survives in the flex-laid buttons. */}
+				<span>
+					{link.label} <span className="font-normal opacity-75">(page not published)</span>
+				</span>
 			</span>
 		);
 	}
