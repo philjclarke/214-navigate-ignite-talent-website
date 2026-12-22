@@ -19,6 +19,10 @@ export const repositoryName =
 export const createClient = (config: ClientConfig = {}) => {
 	return baseCreateClient(repositoryName, {
 		routes: prismicConfig.routes,
+		// Next saves fetches for 15 minutes, across builds too, including the one
+		// that says which version is published. A build soon after publishing would
+		// then use old content. Lookups are cached by "use cache" instead.
+		fetchOptions: { cache: "no-store" },
 		...config,
 	});
 };
