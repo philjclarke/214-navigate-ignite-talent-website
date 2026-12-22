@@ -63,6 +63,46 @@
           }
         }
       }
+    },
+    {
+      "id": "statement",
+      "name": "Statement",
+      "description": "The ambition in large type, with the commitment under it",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "statement": {
+          "type": "Text",
+          "config": {
+            "label": "Statement"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Text",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

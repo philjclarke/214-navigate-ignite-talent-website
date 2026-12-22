@@ -398,7 +398,7 @@ interface PackageDocumentData {
  */
 export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice | PointsSlice | StudentQuestionSlice
 
 /**
  * Content for Page documents
@@ -1738,6 +1738,21 @@ export interface MissionSliceDefaultPrimaryLinksItem {
 }
 
 /**
+ * Item in *Mission → Statement → Primary → Links (each is hidden until its page is published)*
+ */
+export interface MissionSliceStatementPrimaryLinksItem {
+	/**
+	 * Page field in *Mission → Statement → Primary → Links (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.statement.primary.links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *Mission → Default → Primary*
  */
 export interface MissionSliceDefaultPrimary {
@@ -1812,9 +1827,53 @@ export interface MissionSliceDefaultPrimary {
 export type MissionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<MissionSliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *Mission → Statement → Primary*
+ */
+export interface MissionSliceStatementPrimary {
+	/**
+	 * Statement field in *Mission → Statement → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.statement.primary.statement
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	statement: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Mission → Statement → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.statement.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Links (each is hidden until its page is published) field in *Mission → Statement → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: mission.statement.primary.links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.GroupField<Simplify<MissionSliceStatementPrimaryLinksItem>>;
+}
+
+/**
+ * Statement variation for Mission Slice
+ *
+ * - **API ID**: `statement`
+ * - **Description**: The ambition in large type, with the commitment under it
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type MissionSliceStatement = prismic.SharedSliceVariation<"statement", Simplify<MissionSliceStatementPrimary>, never>;
+
+/**
  * Slice variation for *Mission*
  */
-type MissionSliceVariation = MissionSliceDefault
+type MissionSliceVariation = MissionSliceDefault | MissionSliceStatement
 
 /**
  * Mission Shared Slice
@@ -1824,6 +1883,218 @@ type MissionSliceVariation = MissionSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type MissionSlice = prismic.SharedSlice<"mission", MissionSliceVariation>;
+
+/**
+ * Item in *Points → Default → Primary → Points*
+ */
+export interface PointsSliceDefaultPrimaryPointsItem {
+	/**
+	 * Heading field in *Points → Default → Primary → Points*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.points[].heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Points → Default → Primary → Points*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.points[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Link (hidden until its page is published) field in *Points → Default → Primary → Points*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.points[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Points → Timeline → Primary → Events, oldest first*
+ */
+export interface PointsSliceTimelinePrimaryEventsItem {
+	/**
+	 * Date field in *Points → Timeline → Primary → Events, oldest first*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.events[].date
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	date: prismic.DateField;
+	
+	/**
+	 * Whose step it was field in *Points → Timeline → Primary → Events, oldest first*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.events[].by
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	by: prismic.SelectField<"The review" | "The government">;
+	
+	/**
+	 * What happened field in *Points → Timeline → Primary → Events, oldest first*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.events[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+	
+	/**
+	 * Source field in *Points → Timeline → Primary → Events, oldest first*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.events[].source
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	source: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *Points → Default → Primary*
+ */
+export interface PointsSliceDefaultPrimary {
+	/**
+	 * Heading: say whose points these are field in *Points → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Points → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Points field in *Points → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.points[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	points: prismic.GroupField<Simplify<PointsSliceDefaultPrimaryPointsItem>>;
+	
+	/**
+	 * Source field in *Points → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.source
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	source: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Date last checked against the source field in *Points → Default → Primary*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.default.primary.checked
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	checked: prismic.DateField;
+}
+
+/**
+ * Default variation for Points Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: A heading over two to four short points
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PointsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PointsSliceDefaultPrimary>, never>;
+
+/**
+ * Primary content in *Points → Timeline → Primary*
+ */
+export interface PointsSliceTimelinePrimary {
+	/**
+	 * Heading field in *Points → Timeline → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *Points → Timeline → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Events, oldest first field in *Points → Timeline → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.events[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	events: prismic.GroupField<Simplify<PointsSliceTimelinePrimaryEventsItem>>;
+	
+	/**
+	 * Date last checked against the sources field in *Points → Timeline → Primary*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: points.timeline.primary.checked
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	checked: prismic.DateField;
+}
+
+/**
+ * Timeline variation for Points Slice
+ *
+ * - **API ID**: `timeline`
+ * - **Description**: Dated events, each with its source
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PointsSliceTimeline = prismic.SharedSliceVariation<"timeline", Simplify<PointsSliceTimelinePrimary>, never>;
+
+/**
+ * Slice variation for *Points*
+ */
+type PointsSliceVariation = PointsSliceDefault | PointsSliceTimeline
+
+/**
+ * Points Shared Slice
+ *
+ * - **API ID**: `points`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PointsSlice = prismic.SharedSlice<"points", PointsSliceVariation>;
 
 /**
  * Primary content in *ProductCatalogue → Default → Primary*
@@ -1935,6 +2206,174 @@ type SampleReportSliceVariation = SampleReportSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type SampleReportSlice = prismic.SharedSlice<"sample_report", SampleReportSliceVariation>;
+
+/**
+ * Item in *StudentQuestion → Default → Primary → Answer*
+ */
+export interface StudentQuestionSliceDefaultPrimaryAnswerItem {
+	/**
+	 * Label field in *StudentQuestion → Default → Primary → Answer*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.answer[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *StudentQuestion → Default → Primary → Answer*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.answer[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Item in *StudentQuestion → Default → Primary → Links (each is hidden until its page is published)*
+ */
+export interface StudentQuestionSliceDefaultPrimaryLinksItem {
+	/**
+	 * Page field in *StudentQuestion → Default → Primary → Links (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *StudentQuestion → Default → Primary*
+ */
+export interface StudentQuestionSliceDefaultPrimary {
+	/**
+	 * Text with a dated figure (hidden until an expiry date is set) field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.figure_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	figure_text: prismic.RichTextField;
+	
+	/**
+	 * Expires: the last day the figure may show. Set it once it has been checked field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.figure_expires
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	figure_expires: prismic.DateField;
+	
+	/**
+	 * Source of the figure field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.figure_source
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	figure_source: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Text to show without the figure field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.fallback
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	fallback: prismic.RichTextField;
+	
+	/**
+	 * The student's question field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Label of the button that opens the answer field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.prompt
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	prompt: prismic.KeyTextField;
+	
+	/**
+	 * Heading of the answer field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.answer_heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	answer_heading: prismic.KeyTextField;
+	
+	/**
+	 * Answer field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.answer[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	answer: prismic.GroupField<Simplify<StudentQuestionSliceDefaultPrimaryAnswerItem>>;
+	
+	/**
+	 * What this lets the student do field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.answer_note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	answer_note: prismic.KeyTextField;
+	
+	/**
+	 * Links (each is hidden until its page is published) field in *StudentQuestion → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: student_question.default.primary.links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.GroupField<Simplify<StudentQuestionSliceDefaultPrimaryLinksItem>>;
+}
+
+/**
+ * Default variation for StudentQuestion Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: A dated figure beside a student's question, which opens to show what helps
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StudentQuestionSliceDefault = prismic.SharedSliceVariation<"default", Simplify<StudentQuestionSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *StudentQuestion*
+ */
+type StudentQuestionSliceVariation = StudentQuestionSliceDefault
+
+/**
+ * StudentQuestion Shared Slice
+ *
+ * - **API ID**: `student_question`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type StudentQuestionSlice = prismic.SharedSlice<"student_question", StudentQuestionSliceVariation>;
 
 /**
  * Primary content in *StudentStories → Default → Primary*
@@ -2091,8 +2530,19 @@ declare module "@prismicio/client" {
 			MissionSlice,
 			MissionSliceDefaultPrimaryLinksItem,
 			MissionSliceDefaultPrimary,
+			MissionSliceStatementPrimaryLinksItem,
+			MissionSliceStatementPrimary,
 			MissionSliceVariation,
 			MissionSliceDefault,
+			MissionSliceStatement,
+			PointsSlice,
+			PointsSliceDefaultPrimaryPointsItem,
+			PointsSliceDefaultPrimary,
+			PointsSliceTimelinePrimaryEventsItem,
+			PointsSliceTimelinePrimary,
+			PointsSliceVariation,
+			PointsSliceDefault,
+			PointsSliceTimeline,
 			ProductCatalogueSlice,
 			ProductCatalogueSliceDefaultPrimary,
 			ProductCatalogueSliceVariation,
@@ -2102,6 +2552,12 @@ declare module "@prismicio/client" {
 			SampleReportSliceDefaultPrimary,
 			SampleReportSliceVariation,
 			SampleReportSliceDefault,
+			StudentQuestionSlice,
+			StudentQuestionSliceDefaultPrimaryAnswerItem,
+			StudentQuestionSliceDefaultPrimaryLinksItem,
+			StudentQuestionSliceDefaultPrimary,
+			StudentQuestionSliceVariation,
+			StudentQuestionSliceDefault,
 			StudentStoriesSlice,
 			StudentStoriesSliceDefaultPrimary,
 			StudentStoriesSliceVariation,

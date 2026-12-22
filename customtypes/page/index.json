@@ -50,6 +50,12 @@
             },
             "student_stories": {
               "type": "SharedSlice"
+            },
+            "points": {
+              "type": "SharedSlice"
+            },
+            "student_question": {
+              "type": "SharedSlice"
             }
           }
         },

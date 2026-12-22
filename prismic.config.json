@@ -18,6 +18,21 @@
     },
     {
       "type": "page",
+      "uid": "neet",
+      "path": "/mission/neet"
+    },
+    {
+      "type": "page",
+      "uid": "milburn",
+      "path": "/mission/milburn"
+    },
+    {
+      "type": "page",
+      "uid": "impact",
+      "path": "/mission/impact"
+    },
+    {
+      "type": "page",
       "path": "/:uid"
     },
     {

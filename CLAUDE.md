@@ -51,6 +51,7 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - A page inside another, such as `/how-it-works/campaigns`, is an ordinary `page` document with a fixed route in `prismic.config.json`. Add its route there before creating it.
 - The student stories are `story` documents, one for each market. A step can be limited to certain products. Choices are fictional, and nothing is sent.
 - Markets and products are Prismic documents (`market`, `product`), drawn by `components/MarketPage.tsx` and `app/[uid]/[child]/page.tsx`. Every product ends with the enquiry form. A new page built in code must be added to `CODE_PAGES` in `lib/get-site-nav.ts`, or links to it stay hidden.
+- On `/mission/milburn`, keep the review's recommendations, the government's decisions and our own proposals in separate, labelled sections. Each needs an official source and the date it was last checked.
 - The site is light-only. Design for 390 and 1440, and test down to 320.
 - Target WCAG 2.2 AA. One H1 per page, visible focus, keyboard support, reduced motion respected, no video intro.
 
