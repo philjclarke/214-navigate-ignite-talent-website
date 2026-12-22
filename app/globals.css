@@ -16,11 +16,11 @@
   --color-mist: #eeeff3;
   --color-error: #b3142b; /* form errors: 6:1 on mist */
 
-  /* The gradient's three stops. Orange is 2.3:1 on paper and pink 3.4:1, so
+  /* The gradient's three stops, taken from the logo. Orange is 2.7:1 on paper and pink 3.3:1, so
      never use them, or the gradient, for text. */
-  --color-brand-violet: #9648ff;
-  --color-brand-pink: #ff336e;
-  --color-brand-orange: #ff8833;
+  --color-brand-violet: #aa26f6;
+  --color-brand-pink: #fd11c7;
+  --color-brand-orange: #f17718;
 }
 
 /*

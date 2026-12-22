@@ -31,8 +31,8 @@ export default function BrandPage() {
 				<h1 className="type-title">Design basics</h1>
 				<span aria-hidden className={`mt-7 ${gradientLine}`} />
 				<p className="mt-7 max-w-[48ch] type-lead">
-					The headings, cards, buttons and images every Ignite Talent page is built from. The typeface and colours are
-					placeholders until the brand originals arrive.
+					The headings, cards, buttons and images every Ignite Talent page is built from. The gradient comes from the
+					logo. The typeface and navy are placeholders until the brand’s own are confirmed.
 				</p>
 			</header>
 
