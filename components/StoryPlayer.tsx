@@ -41,11 +41,16 @@ export function StoryPlayer({ stories, product }: Props) {
 	const answer = answers[index];
 	const isLast = index === steps.length - 1;
 
-	function go(to: number, from = href) {
+	function go(to: number) {
 		moved.current = true;
-		if (to === 0) setAnswers({});
-		setHref(from);
 		setIndex(to);
+	}
+
+	function start(from: string) {
+		moved.current = from !== href || index !== 0;
+		setAnswers({});
+		setHref(from);
+		setIndex(0);
 	}
 
 	return (
@@ -58,7 +63,7 @@ export function StoryPlayer({ stories, product }: Props) {
 							<button
 								type="button"
 								aria-pressed={item.href === href}
-								onClick={() => go(0, item.href)}
+								onClick={() => start(item.href)}
 								className="cursor-pointer text-left decoration-2 underline-offset-4 group-hover:underline before:absolute before:inset-0 focus-visible:outline-none focus-visible:before:outline-3 focus-visible:before:outline-offset-3 focus-visible:before:outline-ink"
 							>
 								{item.title}
@@ -134,7 +139,7 @@ export function StoryPlayer({ stories, product }: Props) {
 									</button>
 								)}
 								{index > 0 && (
-									<button type="button" onClick={() => go(0)} className={`${textLink} min-h-11 cursor-pointer px-2`}>
+									<button type="button" onClick={() => start(href)} className={`${textLink} min-h-11 cursor-pointer px-2`}>
 										Restart
 									</button>
 								)}
