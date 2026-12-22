@@ -128,6 +128,8 @@ Pages call `const page = await getPage(uid, await getPreviewRef()); if (!page) n
 - **An image with no alt text in Prismic renders with no `alt` attribute,** which fails accessibility checks. Pass `fallbackAlt=""` to `PrismicNextImage`, or `alt=""` when the image is decorative.
 - **To hand a repository to a client, transfer ownership** in Settings → Users. The repository name stays the same, so the code doesn't change. The plan and the card on file stay with the repository. Ask the new owner to keep you as an Administrator.
 
+- **Release edits can miss the preview.** The MCP's older `update_document` saves an edit without refreshing the release preview. Use `update_documents`, which does both.
+
 ## Before building templates
 
 Navigate did most of these partway through, and had to go back over finished pages.

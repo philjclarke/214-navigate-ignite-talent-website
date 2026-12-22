@@ -9,6 +9,17 @@
     {
       "type": "page",
       "path": "/:uid"
+    },
+    {
+      "type": "market",
+      "path": "/:uid"
+    },
+    {
+      "type": "product",
+      "resolvers": {
+        "market": "market"
+      },
+      "path": "/:market/:uid"
     }
   ]
 }

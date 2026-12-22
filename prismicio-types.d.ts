@@ -46,6 +46,101 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
+/**
+ * Item in *Market → Products (in the order shown; hidden until published)*
+ */
+export interface MarketDocumentDataProductsItem {
+	/**
+	 * Product field in *Market → Products (in the order shown; hidden until published)*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.products[].product
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	product: ContentRelationshipFieldWithData<[{"id":"product","fields":["name","headline","summary"]}]>;
+}
+
+/**
+ * Content for Market documents
+ */
+interface MarketDocumentData {
+	/**
+	 * Name field in *Market*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Headline field in *Market*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.headline
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline: prismic.KeyTextField;
+	
+	/**
+	 * Introduction field in *Market*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Products (in the order shown; hidden until published) field in *Market*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.products[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	products: prismic.GroupField<Simplify<MarketDocumentDataProductsItem>>;/**
+	 * Title in search results field in *Market*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.meta_title
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description in search results field in *Market*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.meta_description
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+}
+
+/**
+ * Market document from Prismic
+ *
+ * - **API ID**: `market`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type MarketDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<MarketDocumentData>, "market", Lang>;
+
 type PageDocumentDataSlicesSlice = HeroSlice | TextSlice
 
 /**
@@ -116,6 +211,199 @@ interface PageDocumentData {
  * @typeParam Lang - Language API ID of the document.
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
+
+/**
+ * Item in *Product → Items to tick or choose from*
+ */
+export interface ProductDocumentDataExampleItemsItem {
+	/**
+	 * Item field in *Product → Items to tick or choose from*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.example_items[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Content for Product documents
+ */
+interface ProductDocumentData {
+	/**
+	 * Market field in *Product*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.market
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	market: ContentRelationshipFieldWithData<[{"id":"market","fields":["name"]}]>;
+	
+	/**
+	 * Name field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Headline field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.headline
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline: prismic.KeyTextField;
+	
+	/**
+	 * Introduction (also used on cards) field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.summary
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	summary: prismic.KeyTextField;
+	
+	/**
+	 * Button wording field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.action
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	action: prismic.KeyTextField;
+	
+	/**
+	 * What you buy field in *Product*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.scope
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	scope: prismic.RichTextField;
+	
+	/**
+	 * How we measure it field in *Product*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.measurement
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	measurement: prismic.RichTextField;
+	
+	/**
+	 * The question we ask buyers (shown in the enquiry form) field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.question
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;/**
+	 * What the student does field in *Product*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.example
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	example: prismic.RichTextField;
+	
+	/**
+	 * Type field in *Product*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Checklist
+	 * - **API ID Path**: product.example_kind
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	example_kind: prismic.SelectField<"Checklist" | "Choice", "filled">;
+	
+	/**
+	 * Title on the example field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.example_title
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	example_title: prismic.KeyTextField;
+	
+	/**
+	 * Items to tick or choose from field in *Product*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.example_items[]
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	example_items: prismic.GroupField<Simplify<ProductDocumentDataExampleItemsItem>>;
+	
+	/**
+	 * Approved screenshot (replaces the list) field in *Product*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.example_image
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	example_image: prismic.ImageField<never>;/**
+	 * Title in search results field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.meta_title
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Description in search results field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.meta_description
+	 * - **Tab**: Search
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+}
+
+/**
+ * Product document from Prismic
+ *
+ * - **API ID**: `product`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ProductDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProductDocumentData>, "product", Lang>;
 
 /**
  * Item in *Settings → Menus (in the order shown) → Links (hidden until their page is published)*
@@ -300,7 +588,7 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = PageDocument | SettingsDocument;
+export type AllDocumentTypes = MarketDocument | PageDocument | ProductDocument | SettingsDocument;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -433,9 +721,15 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			MarketDocument,
+			MarketDocumentData,
+			MarketDocumentDataProductsItem,
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
+			ProductDocument,
+			ProductDocumentData,
+			ProductDocumentDataExampleItemsItem,
 			SettingsDocument,
 			SettingsDocumentData,
 			SettingsDocumentDataMenusLinksItem,

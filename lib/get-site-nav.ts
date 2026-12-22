@@ -65,7 +65,10 @@ export async function getLiveMarkets(): Promise<NavLink[]> {
 	return MARKETS.filter((market) => live.includes(market.href));
 }
 
-/** The address of every published page in Prismic. */
+/** Pages that live in code. Add each new one, or links to it stay hidden. */
+const CODE_PAGES = ["/contact"];
+
+/** The address of every published page. */
 async function getLivePaths(ref?: string): Promise<string[]> {
 	"use cache";
 	cacheLife("max");
@@ -73,5 +76,5 @@ async function getLivePaths(ref?: string): Promise<string[]> {
 
 	// `fetch` keeps the response to addresses, without each page's content.
 	const documents = await createClient().dangerouslyGetAll({ ref, fetch: "page.uid" });
-	return documents.flatMap((document) => (document.url ? [pathOf(document.url)] : []));
+	return [...CODE_PAGES, ...documents.flatMap((document) => (document.url ? [pathOf(document.url)] : []))];
 }
