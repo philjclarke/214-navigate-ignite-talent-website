@@ -148,6 +148,15 @@ Navigate did most of these partway through, and had to go back over finished pag
 
 Put sending behind an adapter, as in Navigate's `lib/enquiry/`. The default sends nothing and logs no personal details. A second adapter emails the team through Resend, on local and preview deployments only. Resend's test sender delivers only to the account owner's address, so sending to anyone else needs a verified domain.
 
+## Launching
+
+The site tells search engines not to list it until you turn that off. On launch day:
+
+1. Connect the domain in Vercel and make it the production domain. Canonical links, the sitemap and social cards follow it.
+2. Set `SITE_LAUNCHED` to `true` in Vercel, for Production only.
+3. Turn off deployment protection for production, then redeploy. The setting is read during the build.
+4. Check that the home page no longer sends an `X-Robots-Tag` header and that `/robots.txt` lists the sitemap, then submit the sitemap to Google Search Console.
+
 ## Shared between sites, and kept separate
 
 | Shared conventions | Separate per site |

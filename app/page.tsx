@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SliceZone } from "@prismicio/react";
 import { getPreviewRef } from "@prismicio/next";
 import { getPage } from "@/lib/get-page";
+import { pageMetadata } from "@/lib/page-metadata";
 import { components } from "@/slices";
 
 export default async function Home() {
@@ -14,9 +15,10 @@ export default async function Home() {
 
 export async function generateMetadata(): Promise<Metadata> {
 	const page = await getPage("home", await getPreviewRef());
-	return {
+	return pageMetadata({
+		path: "/",
 		title: page?.data.meta_title || "Ignite Talent | Powered by Navigate",
-		description: page?.data.meta_description || undefined,
-		alternates: { canonical: "/" },
-	};
+		description: page?.data.meta_description,
+		image: page?.data.meta_image,
+	});
 }
