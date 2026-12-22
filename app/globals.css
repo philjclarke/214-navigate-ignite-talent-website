@@ -49,7 +49,7 @@
  */
 @utility type-display {
   font-size: clamp(2.625rem, 1.66rem + 4.82vw, 6rem);
-  line-height: 0.95;
+  line-height: 1;
   font-weight: 800;
   letter-spacing: -0.035em;
   text-wrap: balance;

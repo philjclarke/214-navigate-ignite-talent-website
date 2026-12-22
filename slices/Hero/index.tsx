@@ -45,27 +45,28 @@ async function HomeHero({ slice }: Variation<"default">) {
 		slice.primary;
 	const live = await getLivePaths(await getPreviewRef());
 	const actions = [primary_action, secondary_action].filter((action) => isLive(action, live));
-	const choices = slice.primary.choices.filter(({ link }) => isLive(link, live));
+	// A home page last saved before this field existed has no `choices` at all.
+	const choices = (slice.primary.choices ?? []).filter(({ link }) => isLive(link, live));
 
 	return (
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className={`${container} grid gap-x-6 gap-y-12 pt-10 pb-14 md:pb-20 lg:grid-cols-12 lg:pt-12`}
+			className={`${container} grid gap-x-6 gap-y-12 pt-10 pb-14 md:pb-20 lg:grid-cols-12 lg:gap-y-8 lg:pt-8`}
 		>
 			<div className="lg:col-span-7">
 				{isFilled.keyText(eyebrow) && <p className="mb-5 font-semibold">{eyebrow}</p>}
 				<h1 className="type-display">
 					<PrismicText field={heading} />
 				</h1>
-				<span aria-hidden className={`mt-8 ${gradientLine}`} />
+				<span aria-hidden className={`mt-6 ${gradientLine}`} />
 				{isFilled.richText(text) && (
 					<p className="mt-6 max-w-[40ch] type-lead">
 						<PrismicText field={text} />
 					</p>
 				)}
 				{actions.length > 0 && (
-					<div className="mt-8 flex flex-wrap gap-4">
+					<div className="mt-6 flex flex-wrap gap-4">
 						{actions.map((action, index) => (
 							<PrismicNextLink
 								key={action.text}
@@ -96,7 +97,7 @@ async function HomeHero({ slice }: Variation<"default">) {
 							<PrismicRichText field={choices_text} />
 						</div>
 					</div>
-					<ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+					<ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
 						{choices.map(({ link, text: description }) => (
 							<li key={link.text} className={card}>
 								<h3 className="type-subheading">

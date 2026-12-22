@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise
 	const offer = market ?? item;
 	const data = offer?.data ?? page?.data;
 	return {
-		title: data?.meta_title || (offer ? `${offer.data.name} | Ignite Talent` : undefined),
+		title: data?.meta_title || `${offer?.data.name ?? page?.data.nav_label ?? uid} | Ignite Talent`,
 		description: data?.meta_description || offer?.data.headline || undefined,
 		alternates: { canonical: `/${uid}` },
 	};
