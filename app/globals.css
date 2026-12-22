@@ -24,6 +24,9 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: only light;
+  }
   html {
     color: var(--color-ink);
     background: var(--color-paper);

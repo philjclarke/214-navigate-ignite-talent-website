@@ -15,7 +15,11 @@ What we learned setting up this site and the Navigate website (`213-navigate-202
 - **Projects start with `cacheComponents: true`, so every `generateStaticParams` must return at least one entry.** The `[uid]` page that `prismic init` generates fails the build when the repository has no published pages. Fix, as in `app/[uid]/page.tsx`: return `[{ uid: "home" }]` as a fallback, and redirect `/home` to `/` with `permanentRedirect`.
 - **`prismic init` removes `app/page.tsx`.** Recreate it to fetch the page with UID `home`, and add `{ "type": "page", "uid": "home", "path": "/" }` as the first route in `prismic.config.json`.
 - **A cached 404 can outlive a page's first publish.** The generated pages throw `notFound()` inside a `"use cache"` function with `cacheLife("max")`, and tag the entry only with the IDs of documents they found. A "not found" result therefore has no tag, and the publish webhook can't clear it: a page requested, or built, before it was published keeps returning 404 until the next deploy. Navigate's production home page did exactly this. Fix, in `lib/get-page.ts`: tag every lookup with a shared `prismic` tag (`PRISMIC_CACHE_TAG` in `prismicio.ts`), return `null` on `NotFoundError` (rethrow anything else, so an outage isn't cached as a missing page), call `notFound()` outside the cache, and have the webhook expire the shared tag.
-- **Missing pages return 200, not 404 (unresolved).** With Partial Prerendering the status is sent before the route finds out the page is missing, so Next serves the not-found page with status 200 and `<meta name="robots" content="noindex">`. Fix before launch if the brief asks for real 404s.
+- **Missing pages return 200 under a local `next start`, but 404 on Vercel.** With Partial Prerendering, the local server sends the status before the route finds out the page is missing. Navigate's production site returns real 404s (checked 22 December 2026). Check status codes on a deployment, not locally.
+- **A content type with nothing published throws, rather than "not found".** Prismic's API doesn't know the type's fields until something is published, and rejects a UID query with a `ParsingError` ("unexpected field"). Treat that as missing too: see `isMissing` in `lib/get-page.ts` below.
+- **Declare a light-only design from the start.** Safari's Adaptive Dark Mode darkens sites that have no dark appearance of their own. Set `colorScheme: "only light"` in the layout's `viewport` export and `color-scheme: only light` on `:root`.
+- **Reading the query string needs a Suspense boundary.** To keep a page static, read it in a small Client Component inside `<Suspense>`.
+- **Client Components can't import modules that use `next/cache`.** Keep shared types and constants in a separate file.
 - **A stray `package-lock.json` in the home folder makes Turbopack guess the wrong root.** Set `turbopack.root: __dirname` in `next.config.ts`.
 - If TypeScript rejects `PageProps<"/[uid]">` after adding routes, run `npx next typegen` (or `npm run build`, which generates the route types).
 
@@ -78,7 +82,7 @@ function isAuthorised(secret: unknown): boolean {
 
 ```ts
 import { cacheLife, cacheTag } from "next/cache";
-import { NotFoundError } from "@prismicio/client";
+import { NotFoundError, ParsingError } from "@prismicio/client";
 import { cacheTagPrismicPages } from "@prismicio/next";
 import { createClient, PRISMIC_CACHE_TAG } from "@/prismicio";
 
@@ -92,9 +96,20 @@ export async function getPage(uid: string, ref?: string) {
 		cacheTagPrismicPages([page]);
 		return page;
 	} catch (error) {
-		if (error instanceof NotFoundError) return null;
+		if (isMissing(error)) return null;
 		throw error;
 	}
+}
+
+/**
+ * True when the document doesn't exist. That includes a type with no
+ * published documents yet: Prismic's API doesn't know its fields until then,
+ * and rejects a UID query with "unexpected field". Any other parsing error is
+ * a real fault and still throws.
+ */
+export function isMissing(error: unknown): boolean {
+	if (error instanceof NotFoundError) return true;
+	return error instanceof ParsingError && error.message.includes("unexpected field");
 }
 ```
 
@@ -107,7 +122,27 @@ Pages call `const page = await getPage(uid, await getPreviewRef()); if (!page) n
 - Write content changes into a release and publish only after a person has reviewed it.
 - Add two previews: localhost on the site's port plus `/api/preview`, and the Vercel URL plus `/api/preview`. Set the slice simulator to localhost plus `/slice-simulator`.
 - Web links accept relative paths such as `/colleges`, so internal links don't need a domain.
-- A new slice that's only on a feature branch won't show in the Production preview. Preview it on localhost, or merge first.
+- **Merge code before publishing content that depends on it.** Production shows slices it has no code for as missing. This happened on Navigate. For the same reason, preview a new slice on localhost until its branch is merged.
+- **Release preview links are snapshots.** They don't show edits made after the link was created. Get a new link after each change.
+- **A relationship field used in a route can point to only one content type.** Prismic's route resolver rejects a field that allows several. Navigate uses separate `hub` and `parent` fields for `/:hub?/:parent?/:uid`.
+- **An image with no alt text in Prismic renders with no `alt` attribute,** which fails accessibility checks. Pass `fallbackAlt=""` to `PrismicNextImage`, or `alt=""` when the image is decorative.
+- **To hand a repository to a client, transfer ownership** in Settings → Users. The repository name stays the same, so the code doesn't change. The plan and the card on file stay with the repository. Ask the new owner to keep you as an Administrator.
+
+## Before building templates
+
+Navigate did most of these partway through, and had to go back over finished pages.
+
+- **Write a `CLAUDE.md`** with the project's rules: source of truth for copy, design rules, commands and how to publish.
+- **Protect `main`** and require a pull request with passing checks. Navigate's `.github/workflows` runs lint, type-check, build and browser tests.
+- **Add Playwright and axe tests early** (Navigate's `e2e/`): layout at several widths, WCAG 2.1 AA checks and one H1 per page.
+- **The tests read published content, so publishing can break them.** On Navigate, an accessibility failure appeared only once the photos were published. Run the tests again after each release.
+- **Agree the basics first:** one set of heading sizes, one card style, one button colour and three image shapes. Keep them as tokens and shared classes.
+- **Build a slice gallery** (Navigate's `/brand/slices`). It shows every slice with real content, gives the tests something to check, and produces the thumbnails for Prismic's slice picker (`scripts/slice-screenshots.mjs`).
+- **Build breadcrumbs as one shared component,** with `BreadcrumbList` structured data.
+
+## Forms before the CRM is confirmed
+
+Put sending behind an adapter, as in Navigate's `lib/enquiry/`. The default sends nothing and logs no personal details. A second adapter emails the team through Resend, on local and preview deployments only. Resend's test sender delivers only to the account owner's address, so sending to anyone else needs a verified domain.
 
 ## Shared between sites, and kept separate
 

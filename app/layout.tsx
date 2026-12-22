@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
@@ -6,6 +6,13 @@ import "./globals.css";
 
 // Placeholder typeface until the approved brand fonts are supplied.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+// The site is designed in light colours only. Saying so stops browsers that
+// darken pages automatically (Safari's Adaptive Dark Mode, Chrome's auto dark
+// theme) from repainting it.
+export const viewport: Viewport = {
+  colorScheme: "only light",
+};
 
 export const metadata: Metadata = {
   title: "Ignite Talent | Powered by Navigate",
