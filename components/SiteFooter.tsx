@@ -10,7 +10,7 @@ export function SiteFooter({ nav }: { nav: SiteNav }) {
 	return (
 		<footer className="bg-ink text-white">
 			<div className={`${container} flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between md:py-16`}>
-				<SiteName />
+				<SiteName onInk />
 				{nav.footer.length > 0 && (
 					<nav aria-label="Policies and contact">
 						<ul className="flex flex-wrap gap-x-8 gap-y-3 text-base">
