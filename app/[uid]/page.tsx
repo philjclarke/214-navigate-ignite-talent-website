@@ -5,6 +5,7 @@ import { getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { getMarket, getOffers, getPackage, getPackages } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
+import { pageMetadata } from "@/lib/page-metadata";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MarketPage } from "@/components/MarketPage";
 import { PackagePage } from "@/components/PackagePage";
@@ -35,11 +36,12 @@ export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise
 	const [page, market, item] = await Promise.all([getPageAt(`/${uid}`, ref), getMarket(uid, ref), getPackage(uid, ref)]);
 	const offer = market ?? item;
 	const data = offer?.data ?? page?.data;
-	return {
+	return pageMetadata({
+		path: `/${uid}`,
 		title: data?.meta_title || `${offer?.data.name ?? page?.data.nav_label ?? uid} | Ignite Talent`,
-		description: data?.meta_description || offer?.data.headline || undefined,
-		alternates: { canonical: `/${uid}` },
-	};
+		description: data?.meta_description || offer?.data.headline,
+		image: page?.data.meta_image,
+	});
 }
 
 export async function generateStaticParams() {

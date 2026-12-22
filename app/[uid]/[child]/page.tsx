@@ -12,6 +12,7 @@ import { StudentExample } from "@/components/StudentExample";
 import { buttonPrimary, section, textLink } from "@/components/styles";
 import { getOffers, getProduct } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getLivePaths } from "@/lib/get-site-nav";
 import { STORIES_PATH } from "@/lib/site-nav";
 import { components } from "@/slices";
@@ -101,18 +102,19 @@ export async function generateMetadata({ params }: PageProps<"/[uid]/[child]">):
 	if (!product) {
 		const page = await getPageAt(`/${uid}/${child}`, ref);
 		if (!page) return {};
-		return {
+		return pageMetadata({
+			path: `/${uid}/${child}`,
 			title: page.data.meta_title || `${page.data.nav_label || child} | Ignite Talent`,
-			description: page.data.meta_description || undefined,
-			alternates: { canonical: page.url },
-		};
+			description: page.data.meta_description,
+			image: page.data.meta_image,
+		});
 	}
 	const { meta_title, meta_description, name, summary } = product.data;
-	return {
+	return pageMetadata({
+		path: `/${uid}/${child}`,
 		title: meta_title || `${name} | Ignite Talent`,
 		description: meta_description || summary,
-		alternates: { canonical: product.url },
-	};
+	});
 }
 
 export async function generateStaticParams() {

@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getPreviewRef } from "@prismicio/next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { gradientLine, section } from "@/components/styles";
 import { getOffers } from "@/lib/get-catalogue";
+import { pageMetadata } from "@/lib/page-metadata";
 
 /*
  * The enquiry page, with the brief's copy. A link can choose the product or
  * the market: /contact?product=clearing-recruitment, /contact?market=employers.
  */
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+	path: "/contact",
 	title: "Contact | Ignite Talent",
-	alternates: { canonical: "/contact" },
-};
+	description: "Tell us what you’d like to achieve with college students and request a proposal for a campaign.",
+});
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 	return (
