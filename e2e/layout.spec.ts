@@ -51,7 +51,7 @@ test("an unknown address shows the not-found page, kept out of search", async ({
 	// With Partial Prerendering, `next start` sends the status before the route
 	// knows the page is missing, so it answers 200. Vercel answers 404, so only
 	// check the status against a deployed site.
-	if (process.env.BASE_URL) expect(response?.status()).toBe(404);
+	if (process.env.BASE_URL && !process.env.BASE_URL.includes("localhost")) expect(response?.status()).toBe(404);
 });
 
 /*

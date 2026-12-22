@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { getPreviewRef } from "@prismicio/next";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { gradientLine, section } from "@/components/styles";
+import { getOffers } from "@/lib/get-catalogue";
+
+/*
+ * The enquiry page, with the brief's copy. A link can choose the product or
+ * the market: /contact?product=clearing-recruitment, /contact?market=employers.
+ */
+
+export const metadata: Metadata = {
+	title: "Contact | Ignite Talent",
+	alternates: { canonical: "/contact" },
+};
+
+export default function ContactPage({ searchParams }: PageProps<"/contact">) {
+	return (
+		<div className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
+			<div className="lg:col-span-5">
+				<h1 className="type-title">What would you like to achieve?</h1>
+				<span aria-hidden className={`mt-7 ${gradientLine}`} />
+			</div>
+			<div className="min-h-[60rem] lg:col-span-6 lg:col-start-7">
+				<Suspense>
+					<PreselectedForm searchParams={searchParams} />
+				</Suspense>
+			</div>
+		</div>
+	);
+}
+
+async function PreselectedForm({ searchParams }: Pick<PageProps<"/contact">, "searchParams">) {
+	const { product, market } = await searchParams;
+	const offers = await getOffers(await getPreviewRef());
+	const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
+	// Keyed, so following another product's link starts the form afresh.
+	return <EnquiryForm key={`${product}:${market}`} offers={offers} product={one(product)} market={one(market)} />;
+}

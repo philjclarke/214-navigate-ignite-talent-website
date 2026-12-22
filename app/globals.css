@@ -14,6 +14,7 @@
   --color-paper: #fbfaf8;
   /* A band one step darker than paper, for sections that hold white cards. */
   --color-mist: #eeeff3;
+  --color-error: #b3142b; /* form errors: 6:1 on mist */
 
   /* The gradient's three stops. Orange is 2.3:1 on paper and pink 3.4:1, so
      never use them, or the gradient, for text. */
@@ -82,6 +83,15 @@
 @utility type-caption {
   font-size: 0.875rem;
   line-height: 1.25rem;
+}
+
+/* A dropdown's arrow. The browser's own sits tight against the edge. */
+@utility select-arrow {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2310152b' stroke-width='2'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
 }
 
 /* Menus open with a short fade and drop; reduced motion shows them at once. */

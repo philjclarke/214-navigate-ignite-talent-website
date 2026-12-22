@@ -46,6 +46,11 @@ export function SiteHeader({ nav }: { nav: SiteNav }) {
 	};
 
 	const { menus, primary, secondary, login } = nav;
+	// The menu holding this page. One that links straight to it wins over one
+	// that links to a page above it.
+	const current =
+		menus.find((menu) => menu.links.some((link) => pathOf(link.href) === pathname)) ??
+		menus.find((menu) => menu.links.some((link) => isWithin(pathname, link.href)));
 
 	return (
 		<header ref={headerRef} onKeyDown={onKeyDown} className="relative z-40 border-b border-ink/15 bg-white text-ink">
@@ -86,6 +91,7 @@ export function SiteHeader({ nav }: { nav: SiteNav }) {
 								key={menu.label}
 								menu={menu}
 								pathname={pathname}
+								here={menu === current}
 								open={openMenu === menu.label}
 								onToggle={(open) => setOpenMenu(open ? menu.label : null)}
 							/>
@@ -98,7 +104,7 @@ export function SiteHeader({ nav }: { nav: SiteNav }) {
 				<nav id={mobileId} aria-label="Main" className="border-t border-ink/15 lg:hidden">
 					<ul className="mx-auto max-w-7xl divide-y divide-ink/15 px-5 pb-4 md:px-6">
 						{menus.map((menu) => (
-							<MobileMenu key={menu.label} menu={menu} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+							<MobileMenu key={menu.label} menu={menu} pathname={pathname} here={menu === current} onNavigate={() => setMobileOpen(false)} />
 						))}
 						{login && (
 							<li>
@@ -112,12 +118,11 @@ export function SiteHeader({ nav }: { nav: SiteNav }) {
 	);
 }
 
-type MenuProps = { menu: NavMenu; pathname: string };
+type MenuProps = { menu: NavMenu; pathname: string; /** Holds the current page. */ here: boolean };
 
-function DesktopMenu({ menu, pathname, open, onToggle }: MenuProps & { open: boolean; onToggle: (open: boolean) => void }) {
+function DesktopMenu({ menu, pathname, here, open, onToggle }: MenuProps & { open: boolean; onToggle: (open: boolean) => void }) {
 	const panelId = useId();
 	const buttonRef = useRef<HTMLButtonElement>(null);
-	const here = menu.links.some((link) => isWithin(pathname, link.href));
 
 	const onKeyDown = (event: KeyboardEvent) => {
 		if (event.key !== "Escape" || !open) return;
@@ -192,8 +197,8 @@ function DesktopMenu({ menu, pathname, open, onToggle }: MenuProps & { open: boo
 }
 
 /** A menu in the mobile accordion. Opens by itself when it holds the current page. */
-function MobileMenu({ menu, pathname, onNavigate }: MenuProps & { onNavigate: () => void }) {
-	const [open, setOpen] = useState(() => menu.links.some((link) => isWithin(pathname, link.href)));
+function MobileMenu({ menu, pathname, here, onNavigate }: MenuProps & { onNavigate: () => void }) {
+	const [open, setOpen] = useState(here);
 	const listId = useId();
 
 	return (
