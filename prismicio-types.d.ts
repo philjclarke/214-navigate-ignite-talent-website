@@ -398,7 +398,7 @@ interface PackageDocumentData {
  */
 export type PackageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PackageDocumentData>, "package", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice | PointsSlice | StudentQuestionSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextSlice | BuyingOptionsSlice | ProductCatalogueSlice | MissionSlice | ExampleJourneySlice | EnquiryPanelSlice | SampleReportSlice | ExampleLibrarySlice | CampaignPlannerSlice | StudentStoriesSlice | PointsSlice | StudentQuestionSlice | SubscribeSlice
 
 /**
  * Content for Page documents
@@ -2414,6 +2414,44 @@ type StudentStoriesSliceVariation = StudentStoriesSliceDefault
 export type StudentStoriesSlice = prismic.SharedSlice<"student_stories", StudentStoriesSliceVariation>;
 
 /**
+ * Primary content in *Subscribe → Default → Primary*
+ */
+export interface SubscribeSliceDefaultPrimary {
+	/**
+	 * Heading field in *Subscribe → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: subscribe.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Subscribe Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: The Observatory sign-up form
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SubscribeSliceDefault = prismic.SharedSliceVariation<"default", Simplify<SubscribeSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Subscribe*
+ */
+type SubscribeSliceVariation = SubscribeSliceDefault
+
+/**
+ * Subscribe Shared Slice
+ *
+ * - **API ID**: `subscribe`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SubscribeSlice = prismic.SharedSlice<"subscribe", SubscribeSliceVariation>;
+
+/**
  * Primary content in *Text → Default → Primary*
  */
 export interface TextSliceDefaultPrimary {
@@ -2562,6 +2600,10 @@ declare module "@prismicio/client" {
 			StudentStoriesSliceDefaultPrimary,
 			StudentStoriesSliceVariation,
 			StudentStoriesSliceDefault,
+			SubscribeSlice,
+			SubscribeSliceDefaultPrimary,
+			SubscribeSliceVariation,
+			SubscribeSliceDefault,
 			TextSlice,
 			TextSliceDefaultPrimary,
 			TextSliceVariation,

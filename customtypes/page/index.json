@@ -56,6 +56,9 @@
             },
             "student_question": {
               "type": "SharedSlice"
+            },
+            "subscribe": {
+              "type": "SharedSlice"
             }
           }
         },
