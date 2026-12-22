@@ -4,8 +4,9 @@ import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 import "./globals.css";
 
-// Placeholder typeface until the approved brand fonts are supplied.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Placeholder typeface until the approved brand fonts are supplied. The optical
+// size axis gives large headings Inter's tighter display shapes.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", axes: ["opsz"] });
 
 // The site is designed in light colours only. Saying so stops browsers that
 // darken pages automatically (Safari's Adaptive Dark Mode, Chrome's auto dark

@@ -42,7 +42,9 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - Direction from the brief: oversized grotesk type, deep ink navy, white space, high-contrast monochrome photography.
 - The pink, orange and violet gradient is for one purposeful line, a progress marker or an active selection. Never a background or a button.
 - Buttons are dark and solid with a clear focus state.
-- Before building templates, agree one set of heading sizes, one card style and one button style, and keep them as shared classes.
+- Headings, cards, buttons, spacing and image shapes are set once and shown at `/brand`: type sizes (`type-display`, `type-title`, `type-heading`, `type-subheading`, `type-lead`, `type-caption`) in `app/globals.css`, everything else in `components/styles.ts`, images through `components/Photo.tsx`. Use these; don't restyle them page by page.
+- Corners are square. The home page's H1 is `type-display`; every other H1 is `type-title`.
+- Never set text in the gradient or its colours: they fail contrast.
 - The site is light-only. Design for 390 and 1440, and test down to 320.
 - Target WCAG 2.2 AA. One H1 per page, visible focus, keyboard support, reduced motion respected, no video intro.
 
