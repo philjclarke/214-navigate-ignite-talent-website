@@ -24,6 +24,7 @@ export async function subscribe(_previous: SubscribeState, form: FormData): Prom
 
 	const id = text("form_id", 64) || crypto.randomUUID();
 	return sendOnce<SubscribeState>(
+		"subscribe",
 		id,
 		async () => {
 			const subscription = {

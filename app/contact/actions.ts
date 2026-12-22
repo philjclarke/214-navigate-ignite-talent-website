@@ -45,6 +45,7 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 
 	const id = text("enquiry_id", 64) || crypto.randomUUID();
 	return sendOnce<EnquiryState>(
+		"enquiry",
 		id,
 		async () => {
 			const enquiry = {
