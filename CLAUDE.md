@@ -1,0 +1,67 @@
+@AGENTS.md
+
+# Ignite Talent website: working rules
+
+Commercial site for organisations that commission campaigns for college students: universities, employers, apprenticeship providers and corporate social value teams. Next.js 16 (App Router, Cache Components), Prismic, Tailwind 4, Vercel. See [README.md](README.md) for services, and [docs/setup-notes.md](docs/setup-notes.md) for problems already solved: read it before setup, caching, routing or publishing work.
+
+**This repository is public.** Never commit secrets, `.env*` files, unapproved figures, client names, student data or anything from `_reference/`. Don't quote the brief's internal notes in code, commits or pull requests.
+
+## Source of truth
+
+- The brief is `_reference/Claude Brief/Ignite-Talent-Brief.html` (git-ignored). The brochure PDF beside it is a draft.
+- Use the brief's copy word for word. If a section needs copy the brief doesn't have, build it with what exists and list the gap for the owner. Don't write marketing copy to fill it.
+- Paragraphs marked "Internal reference", "Editorial note" or "Commercial note" are instructions, never page copy.
+- The brief's deliverables, examples and reporting arrangements are proposals awaiting commercial sign-off. Say so when building from them.
+
+## Content rules
+
+- Never invent claims, figures, quotes, clients, results, dates or availability. A claim needs a definition, source, reviewer and expiry date, plus fallback copy for when it expires.
+- Don't publish the network size figure until its definition, date and source are approved. Use the brief's fallback line.
+- Label examples and demos "Illustrative" and use fictional details. Never present mock results as a case study.
+- Never imply guaranteed reach, applications or outcomes. Report clicks, applications and starts separately, with who confirmed each.
+- Only describe a service as live once it has been verified. No dead login links; until a live service is ready, send people to an enquiry.
+- Prices: publish only what the brief approves, worded as it is there. Managed campaigns are priced by proposal.
+- Ignite Talent leads, with a quiet "Powered by Navigate". College software sales and student applications stay off this site.
+- Never collect student details in forms, and never require a phone number. Keep marketing permission separate from the enquiry. Keep names, emails and free text out of analytics and logs.
+
+## Commands
+
+```bash
+npm run dev          # http://localhost:3002 (Prismic preview and slice simulator expect this port)
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run test:e2e     # Playwright: layout and accessibility against a production build
+```
+
+Run lint, type-check and build before every commit that touches code. Run the browser tests before asking to merge, and again after content is published, because they read live content. Add every new page or template to `e2e/routes.ts`.
+
+## Design rules
+
+- Tokens are in `app/globals.css`. The colours and the Inter typeface are placeholders until the approved brand originals arrive; don't treat them as final.
+- Direction from the brief: oversized grotesk type, deep ink navy, white space, high-contrast monochrome photography.
+- The pink, orange and violet gradient is for one purposeful line, a progress marker or an active selection. Never a background or a button.
+- Buttons are dark and solid with a clear focus state.
+- Before building templates, agree one set of heading sizes, one card style and one button style, and keep them as shared classes.
+- The site is light-only. Design for 390 and 1440, and test down to 320.
+- Target WCAG 2.2 AA. One H1 per page, visible focus, keyboard support, reduced motion respected, no video intro.
+
+## Prismic
+
+- Every CLI command needs `--task-id` (from `npx prismic task-id`, one per request) and `--user-intent`.
+- After changing a model, run `npx prismic gen types`, commit the model files, then `npx prismic push`. Never use `--force`.
+- Content changes go into a release. Publish only when the user asks, and only after the code it depends on is on `main`.
+- Preview links are snapshots: get a new one after each edit.
+- Prismic holds editorial content only. Payment, live estimates and customer access must never be switched on by a content edit.
+
+## Next.js in this project
+
+- Fetch with `"use cache"`, `cacheLife("max")` and `cacheTag(PRISMIC_CACHE_TAG)`, returning `null` for a missing document (see `lib/get-page.ts`). Call `notFound()` outside the cached function.
+- `generateStaticParams` must return at least one entry.
+
+## Workflow
+
+- Work on a branch and open a pull request. `main` deploys production; merge only when the user says so.
+- Check changes in the browser at 390 and 1440px before calling them done, and say what you checked.
+- Commit messages: imperative subject, a body that says why.
+- The sister site, Navigate (`213-navigate-2027-website`), shares these conventions. Reuse its patterns, but keep brand, content, Prismic, analytics and secrets separate. Record lessons that apply to both in `docs/setup-notes.md`.

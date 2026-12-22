@@ -11,6 +11,16 @@ npm run dev
 
 The dev server runs on [http://localhost:3002](http://localhost:3002), the port the Prismic preview and slice simulator are configured for. Ports 3000 and 3001 are used by other local projects.
 
+## Checks
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run test:e2e
+```
+
+The browser tests build the site, serve it on port 3102 and check the pages listed in `e2e/routes.ts` for layout and accessibility. First run: `npx playwright install chromium`. GitHub runs the same checks on every pull request.
+
 ## Services
 
 - **Prismic:** repository `ignite-talent`, master locale English (UK). Models live in `customtypes/` and `slices/`; push changes with `npx prismic push`.
