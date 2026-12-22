@@ -33,6 +33,11 @@
     },
     {
       "type": "page",
+      "uid": "youth-index",
+      "path": "/observatory/youth-index"
+    },
+    {
+      "type": "page",
       "path": "/:uid"
     },
     {

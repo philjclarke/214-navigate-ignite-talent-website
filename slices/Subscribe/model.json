@@ -1,0 +1,23 @@
+{
+  "id": "subscribe",
+  "name": "Subscribe",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "The Observatory sign-up form",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,27 +1,16 @@
 "use server";
 
-import { headers } from "next/headers";
 import { getPreviewRef } from "@prismicio/next";
-import { getAdapter, sendWithRetry } from "@/lib/enquiry/adapter";
+import { getAdapter } from "@/lib/enquiry/adapter";
 import { HELP, MARKET_OPTIONS, MARKETING_WORDING, type EnquiryState } from "@/lib/enquiry/options";
+import { EMAIL, sendOnce, withRetry } from "@/lib/form-guard";
 import { getOffers } from "@/lib/get-catalogue";
 
 /*
- * Receives the enquiry form. Checks everything on the server, ignores bots
- * that fill the hidden field, limits how often one address can send, and
- * treats a repeated id as the same enquiry, so a double click or a retry
- * makes one enquiry.
- *
- * The limit and the record of ids are in this server's memory: enough for
- * test mode, but they need a shared store before real enquiries.
+ * Receives the enquiry form. Checks everything on the server and ignores bots
+ * that fill the hidden field. lib/form-guard.ts limits how often one address
+ * can send, and makes a double click or a retry one enquiry.
  */
-
-const sending = new Map<string, Promise<EnquiryState>>();
-const recent = new Map<string, number[]>();
-const LIMIT = 8;
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_REMEMBERED = 1000;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function submitEnquiry(_previous: EnquiryState, form: FormData): Promise<EnquiryState> {
 	const text = (name: string, max: number) => String(form.get(name) ?? "").trim().slice(0, max);
@@ -55,46 +44,30 @@ export async function submitEnquiry(_previous: EnquiryState, form: FormData): Pr
 	if (text("website", 10)) return sent;
 
 	const id = text("enquiry_id", 64) || crypto.randomUUID();
-	const earlier = sending.get(id);
-	if (earlier) return earlier;
-
-	const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-	const now = Date.now();
-	const times = (recent.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
-	if (times.length >= LIMIT) return { status: "failed", values };
-	remember(recent, ip, [...times, now]);
-
-	const result = sendWithRetry(adapter, {
+	return sendOnce<EnquiryState>(
+		"enquiry",
 		id,
-		market: market.value,
-		product: offer?.id ?? null,
-		queue: market.queue,
-		contact: { name: values.name, email: values.email, organisation: values.organisation },
-		answer: values.answer || undefined,
-		plan: text("plan", 1000) || undefined,
-		timing: values.timing || undefined,
-		marketing: { agreed: values.marketing === "yes", wordingVersion: MARKETING_WORDING.version },
-		page: text("page", 300) || undefined,
-		referrer: text("referrer", 300) || undefined,
-		tags: Object.fromEntries(
-			[...new URLSearchParams(text("page", 300).split("?")[1])].filter(([name]) => name.startsWith("utm_") || name === "interest"),
-		),
-		receivedAt: new Date(now).toISOString(),
-	}).then(
-		() => sent,
-		(): EnquiryState => {
-			// Forget it, so trying again really sends.
-			sending.delete(id);
-			return { status: "failed", values };
+		async () => {
+			const enquiry = {
+				id,
+				market: market.value,
+				product: offer?.id ?? null,
+				queue: market.queue,
+				contact: { name: values.name, email: values.email, organisation: values.organisation },
+				answer: values.answer || undefined,
+				plan: text("plan", 1000) || undefined,
+				timing: values.timing || undefined,
+				marketing: { agreed: values.marketing === "yes", wordingVersion: MARKETING_WORDING.version },
+				page: text("page", 300) || undefined,
+				referrer: text("referrer", 300) || undefined,
+				tags: Object.fromEntries(
+					[...new URLSearchParams(text("page", 300).split("?")[1])].filter(([name]) => name.startsWith("utm_") || name === "interest"),
+				),
+				receivedAt: new Date().toISOString(),
+			};
+			await withRetry(() => adapter.send(enquiry), "enquiry", id);
+			return sent;
 		},
+		{ status: "failed", values },
 	);
-	remember(sending, id, result);
-	return result;
-}
-
-/** Adds to a map, dropping its oldest entry when full. */
-function remember<T>(map: Map<string, T>, key: string, value: T) {
-	map.delete(key);
-	map.set(key, value);
-	if (map.size > MAX_REMEMBERED) map.delete(map.keys().next().value!);
 }

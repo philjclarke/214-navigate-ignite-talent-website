@@ -1,8 +1,9 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitEnquiry } from "@/app/contact/actions";
-import { buttonPrimary, textLink } from "@/components/styles";
+import { BotCheck, control, ErrorSummary, Field, FormAlert, FormDone } from "@/components/FormParts";
+import { buttonPrimary } from "@/components/styles";
 import { HELP, MARKET_OPTIONS, MARKETING_WORDING, type EnquiryState, type Offer } from "@/lib/enquiry/options";
 
 /*
@@ -12,8 +13,6 @@ import { HELP, MARKET_OPTIONS, MARKETING_WORDING, type EnquiryState, type Offer 
  * stay in place whenever something goes wrong.
  */
 
-const control =
-	"mt-2 block w-full border-2 border-ink/50 bg-white px-4 py-3 text-base leading-6 focus-visible:border-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-error";
 const select = `${control} select-arrow`;
 const ORDER = ["market", "product", "name", "email", "organisation"];
 
@@ -44,17 +43,12 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 
 	if (state.status === "sent") {
 		return (
-			<div ref={message} tabIndex={-1} role="status" className="border-2 border-ink bg-white p-6 focus:outline-none md:p-8">
-				{state.test && (
-					<p className="mb-5 border-b border-ink/15 pb-5">
-						<strong>Test mode: nothing was sent.</strong> Once the form is live, buyers will see this:
-					</p>
-				)}
+			<FormDone ref={message} test={state.test} audience="buyers">
 				<p className="type-subheading">
 					Thanks. We’ve received your enquiry{state.product && ` about ${state.product}`}.
 				</p>
 				<p className="mt-3 wrap-anywhere">A member of the team will contact you at {state.email}.</p>
-			</div>
+			</FormDone>
 		);
 	}
 
@@ -84,32 +78,12 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 			className="space-y-6"
 		>
 			{state.status === "failed" && (
-				<div ref={message} tabIndex={-1} role="alert" className="border-2 border-error bg-white p-5 focus:outline-none">
+				<FormAlert ref={message}>
 					<p className="font-semibold">We couldn’t send your enquiry. Your answers are still here. Please try again.</p>
-				</div>
+				</FormAlert>
 			)}
-			{state.status === "invalid" && (
-				<div ref={message} tabIndex={-1} role="alert" className="border-2 border-error bg-white p-5 focus:outline-none">
-					<p className="type-subheading">There is a problem</p>
-					<ul className="mt-3 space-y-1">
-						{ORDER.filter((name) => errors[name]).map((name) => (
-							<li key={name}>
-								<a href={`#${name}`} className={`${textLink} text-error`}>
-									{errors[name]}
-								</a>
-							</li>
-						))}
-					</ul>
-				</div>
-			)}
-
-			<div aria-hidden className="hidden">
-				<label>
-					Leave this empty
-					<input type="text" name="website" tabIndex={-1} autoComplete="off" />
-				</label>
-			</div>
-
+			{state.status === "invalid" && <ErrorSummary ref={message} errors={errors} order={ORDER} />}
+			<BotCheck />
 			{plan && <input type="hidden" name="plan" value={plan} />}
 
 			<Field name="market" label="Market" error={errors.market}>
@@ -206,29 +180,6 @@ export function EnquiryForm({ offers, market: startMarket, product: startProduct
 				{pending ? "Sending…" : "Request a proposal"}
 			</button>
 		</form>
-	);
-}
-
-type FieldProps = { name: string; label: string; error?: string; optional?: boolean; hint?: string; children: ReactNode };
-
-function Field({ name, label, error, optional, hint, children }: FieldProps) {
-	return (
-		<div>
-			<label htmlFor={name} className="block font-semibold">
-				{label} {optional && <span className="font-normal text-ink/75">(optional)</span>}
-			</label>
-			{hint && (
-				<p id={`${name}-hint`} className="mt-1 text-base leading-6 text-ink/75">
-					{hint}
-				</p>
-			)}
-			{error && (
-				<p id={`${name}-error`} className="mt-1 font-semibold text-error">
-					{error}
-				</p>
-			)}
-			{children}
-		</div>
 	);
 }
 

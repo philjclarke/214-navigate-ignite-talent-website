@@ -12,6 +12,7 @@ import ProductCatalogue from "./ProductCatalogue";
 import SampleReport from "./SampleReport";
 import StudentQuestion from "./StudentQuestion";
 import StudentStories from "./StudentStories";
+import Subscribe from "./Subscribe";
 import Text from "./Text";
 
 export const components = {
@@ -27,5 +28,6 @@ export const components = {
 	sample_report: SampleReport,
 	student_question: StudentQuestion,
 	student_stories: StudentStories,
+	subscribe: Subscribe,
 	text: Text
 };

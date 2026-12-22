@@ -54,18 +54,3 @@ const sandbox: EnquiryAdapter = {
 export function getAdapter(): EnquiryAdapter {
 	return sandbox;
 }
-
-/** Up to three attempts, waiting longer between each. Throws after the last. */
-export async function sendWithRetry(adapter: EnquiryAdapter, enquiry: Enquiry) {
-	for (let attempt = 1; ; attempt++) {
-		try {
-			return await adapter.send(enquiry);
-		} catch (error) {
-			if (attempt >= 3) {
-				console.error("[enquiry] could not be sent", { id: enquiry.id });
-				throw error;
-			}
-			await new Promise((resolve) => setTimeout(resolve, 200 * 2 ** attempt));
-		}
-	}
-}
