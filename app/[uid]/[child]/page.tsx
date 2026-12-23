@@ -5,12 +5,12 @@ import { isFilled } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceZone } from "@prismicio/react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CampaignExample, type CampaignExampleContent } from "@/components/CampaignExample";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
 import { StudentExample } from "@/components/StudentExample";
-import { StudentScreen, type StudentScreenContent } from "@/components/StudentScreen";
-import { buttonPrimary, buttonSecondary, section, textLink } from "@/components/styles";
+import { buttonPrimary, section, textLink } from "@/components/styles";
 import { getOffers, getProduct } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
 import { isTestMode } from "@/lib/mailer";
@@ -21,22 +21,19 @@ import { components } from "@/slices";
 import { createClient } from "@/prismicio";
 
 /**
- * MOCK-UP, for one product, to agree the new panel. The first two activities
- * are the brief's; the other two, the times and the labels are proposals.
- * Once agreed, this content moves to Prismic for all nine products.
+ * MOCK-UP, for one product, to agree the new panel. The steps follow the
+ * product's scope and measurement; the wording is a proposal. Once agreed,
+ * this content moves to Prismic for all nine products.
  */
-const MOCK_SCREENS: Record<string, StudentScreenContent | undefined> = {
+const MOCK_EXAMPLES: Record<string, CampaignExampleContent | undefined> = {
 	"open-day-recruitment": {
-		title: "Saturday nursing open day",
-		prompt: "What would you like to do?",
-		items: [
-			{ time: "10:00", text: "Nursing course talk" },
-			{ time: "11:00", text: "Simulation lab visit" },
-			{ time: "12:30", text: "Conversation with a current student" },
-			{ time: "13:30", text: "Campus tour" },
+		title: "A Saturday nursing open day",
+		steps: [
+			{ title: "Students get your invitation", text: "It shows what they could do there, such as visit the simulation lab or talk to a current student." },
+			{ title: "They plan their visit", text: "They choose the sessions they want and work out how to get there." },
+			{ title: "They book a place", text: "They book on your own page. If they’ve agreed to reminders, they get one before the day." },
 		],
-		planTitle: "Your Saturday",
-		emptyPlan: "Tick an activity to start your plan.",
+		result: "How many students clicked to book. Share your own figures and the report also shows how many registered and came.",
 	},
 };
 
@@ -49,41 +46,21 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 	const hasStories = (await getLivePaths(ref)).includes(STORIES_PATH);
 
 	const { market, name, headline, summary, action, scope, measurement } = product.data;
-	const screen = MOCK_SCREENS[child];
+	const campaign = MOCK_EXAMPLES[child];
 	const marketName = isFilled.contentRelationship(market) ? market.data?.name : null;
 
 	return (
 		<>
 			<Breadcrumbs trail={[{ href: `/${uid}`, label: marketName ?? uid }]} current={name ?? child} />
 			<PageOpening name={name} headline={headline} aside={
-					screen ? (
-						<section aria-labelledby="student-example">
-							<p className="type-caption font-semibold">Illustrative example</p>
-							<h2 id="student-example" className="mt-1 type-subheading">
-								What a student sees
-							</h2>
-							<div className="mt-2 max-w-[48ch] text-base leading-6">
-								<PrismicRichText field={product.data.example} />
-							</div>
-							<div className="mt-6">
-								<StudentScreen {...screen} />
-							</div>
-							{hasStories && (
-								<Link href={`${STORIES_PATH}?product=${child}`} className={`${buttonSecondary} mt-6 w-full max-w-80 print:hidden`}>
-									Try the student version
-								</Link>
-							)}
-						</section>
-					) : (
 					<>
-						<StudentExample product={product} />
+						{campaign ? <CampaignExample {...campaign} /> : <StudentExample product={product} />}
 						{hasStories && (
 							<Link href={`${STORIES_PATH}?product=${child}`} className={`${textLink} mt-5 inline-block print:hidden`}>
 								Experience it as a student
 							</Link>
 						)}
 					</>
-					)
 				}
 			>
 				<p>{summary}</p>
