@@ -5,6 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
  * The home page. Skips until the full page is published, and runs on a
  * release when PREVIEW_URL is set, like universities.spec.ts.
  */
+/** The old heading stays until the new one is published. */
+const CHOICES_HEADING = /^(Who we help|What would you like to do\?)$/;
 const CHOICES = ["Universities", "Employers", "Apprenticeship Providers", "Corporate Social Value"];
 
 test.beforeEach(async ({ page }) => {
@@ -13,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 		await page.waitForURL((url) => !url.pathname.startsWith("/api/"));
 	}
 	await page.goto("/");
-	const ready = await page.getByRole("heading", { name: "What would you like to do?" }).count();
+	const ready = await page.getByRole("heading", { name: CHOICES_HEADING }).count();
 	test.skip(ready === 0, "The full home page isn't published yet");
 });
 
@@ -35,9 +37,21 @@ test("every link in the page leads somewhere", async ({ page, request }) => {
 
 test("on a phone the choices come before the photo", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	const choices = await page.getByRole("heading", { name: "What would you like to do?" }).boundingBox();
+	const choices = await page.getByRole("heading", { name: CHOICES_HEADING }).boundingBox();
 	const photo = await page.locator('main [class*="aspect-square"]').first().boundingBox();
 	expect(choices!.y).toBeLessThan(photo!.y);
+});
+
+test("the example says who the campaign is for and what they see", async ({ page }) => {
+	const section = page.locator('[data-slice-type="example_journey"]');
+	test.skip((await section.getAttribute("data-slice-variation")) !== "campaign", "The new example isn't published yet");
+	await expect(section).toContainText("for an employer");
+	const example = section.getByRole("region");
+	await expect(example).toContainText("Illustrative example");
+	await expect(example.getByRole("listitem")).toHaveCount(3);
+	await expect(example.getByRole("heading", { name: "What you see" })).toBeVisible();
+	await section.getByRole("link", { name: "See the full example" }).click();
+	await expect(page).toHaveURL("/how-it-works");
 });
 
 test("an enquiry can be sent from the home page", async ({ page }) => {
@@ -113,15 +127,21 @@ test("the clip beside the headline plays and can be paused from the keyboard", a
 	await expect(pause).toBeVisible();
 });
 
+/** Long enough for the page to start and ask for a clip. Prismic's preview bar never lets the network go idle. */
+async function settle(page: Page) {
+	await page.waitForLoadState("load");
+	await page.waitForTimeout(1500);
+}
+
 test("the clip is never fetched on a phone or with reduced motion", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	const fetched = await openWithClip(page);
-	await page.waitForLoadState("networkidle");
+	await settle(page);
 	expect(fetched).toEqual([]);
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.reload();
-	await page.waitForLoadState("networkidle");
+	await settle(page);
 	expect(fetched).toEqual([]);
 	await expect(page.locator("main video")).toHaveCount(0);
 });

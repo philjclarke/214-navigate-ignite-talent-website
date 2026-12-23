@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getPreviewRef } from "@prismicio/next";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { EnquiryIntro } from "@/components/EnquiryIntro";
 import { container, gradientLine, openingSpace } from "@/components/styles";
 import { getOffers } from "@/lib/get-catalogue";
 import { isTestMode } from "@/lib/mailer";
@@ -23,6 +24,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 			<div className="lg:col-span-5">
 				<h1 className="type-title">What would you like to achieve?</h1>
 				<span aria-hidden className={`mt-7 ${gradientLine}`} />
+				<EnquiryIntro level={2} lead />
 			</div>
 			<div className="min-h-[60rem] lg:col-span-6 lg:col-start-7">
 				<Suspense>

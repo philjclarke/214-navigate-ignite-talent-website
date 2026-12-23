@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { EnquiryIntro } from "@/components/EnquiryIntro";
 import { buttonPrimary, infoBlock, section } from "@/components/styles";
 import type { Offer } from "@/lib/enquiry/options";
 
@@ -97,6 +98,7 @@ export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, 
 								<strong>Your campaign plan:</strong> {plan.join("; ")}.
 							</p>
 						)}
+						<EnquiryIntro />
 					</div>
 					<div className="lg:col-span-6 lg:col-start-7">
 						<EnquiryForm offers={offers} test={test} plan={plan.join("; ")} />

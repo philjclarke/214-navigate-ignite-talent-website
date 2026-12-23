@@ -39,7 +39,11 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 			<PageOpening name={name} headline={headline} aside={
 					// Missing, not empty, on a product last published before the field existed.
 					product.data.campaign_steps?.length ? (
-						<CampaignExample product={product} />
+						<CampaignExample
+							title={product.data.campaign_title}
+							steps={product.data.campaign_steps}
+							result={product.data.campaign_result}
+						/>
 					) : (
 						<>
 							<StudentExample product={product} />

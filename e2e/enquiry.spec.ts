@@ -62,3 +62,18 @@ test("a product that doesn't exist is ignored in the link", async ({ page }) => 
 	await page.goto("/contact?product=not-a-product");
 	await expect(page.getByLabel("Product")).toHaveValue("");
 });
+
+for (const [route, last] of [
+	["/", "You’ll get a proposal with a price."],
+	["/contact", "You’ll get a proposal with a price."],
+	["/universities", "You’ll get a proposal with a price."],
+	["/universities/clearing-recruitment", "You’ll get a proposal with a price."],
+	["/how-it-works/campaigns", "You’ll get a proposal with a price."],
+	["/network-access", "We’ll confirm the price and what’s included."],
+]) {
+	test(`${route} says what happens after an enquiry`, async ({ page }) => {
+		await page.goto(route);
+		await expect(page.getByRole("heading", { name: "What happens next" })).toHaveCount(1);
+		await expect(page.getByRole("listitem").filter({ hasText: last })).toBeVisible();
+	});
+}
