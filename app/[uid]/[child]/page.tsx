@@ -5,6 +5,7 @@ import { isFilled } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceZone } from "@prismicio/react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CampaignExample, type CampaignExampleContent } from "@/components/CampaignExample";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
@@ -19,6 +20,23 @@ import { STORIES_PATH } from "@/lib/site-nav";
 import { components } from "@/slices";
 import { createClient } from "@/prismicio";
 
+/**
+ * MOCK-UP, for one product, to agree the new panel. The steps follow the
+ * product's scope and measurement; the wording is a proposal. Once agreed,
+ * this content moves to Prismic for all nine products.
+ */
+const MOCK_EXAMPLES: Record<string, CampaignExampleContent | undefined> = {
+	"open-day-recruitment": {
+		title: "A Saturday nursing open day",
+		steps: [
+			{ title: "Students get your invitation", text: "It shows what they could do there, such as visit the simulation lab or talk to a current student." },
+			{ title: "They plan their visit", text: "They choose the sessions they want and work out how to get there." },
+			{ title: "They book a place", text: "They book on your own page. If they’ve agreed to reminders, they get one before the day." },
+		],
+		result: "How many students clicked to book. Share your own figures and the report also shows how many registered and came.",
+	},
+};
+
 /** A product, at /market/product, or a page inside another, such as /how-it-works/campaigns. */
 export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">) {
 	const { uid, child } = await params;
@@ -28,6 +46,7 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 	const hasStories = (await getLivePaths(ref)).includes(STORIES_PATH);
 
 	const { market, name, headline, summary, action, scope, measurement } = product.data;
+	const campaign = MOCK_EXAMPLES[child];
 	const marketName = isFilled.contentRelationship(market) ? market.data?.name : null;
 
 	return (
@@ -35,8 +54,8 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 			<Breadcrumbs trail={[{ href: `/${uid}`, label: marketName ?? uid }]} current={name ?? child} />
 			<PageOpening name={name} headline={headline} aside={
 					<>
-						<StudentExample product={product} />
-						{hasStories && (
+						{campaign ? <CampaignExample {...campaign} /> : <StudentExample product={product} />}
+						{hasStories && !campaign && (
 							<Link href={`${STORIES_PATH}?product=${child}`} className={`${textLink} mt-5 inline-block print:hidden`}>
 								Experience it as a student
 							</Link>
