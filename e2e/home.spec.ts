@@ -5,8 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
  * The home page. Skips until the full page is published, and runs on a
  * release when PREVIEW_URL is set, like universities.spec.ts.
  */
-/** The old heading stays until the new one is published. */
-const CHOICES_HEADING = /^(Who we help|What would you like to do\?)$/;
+const CHOICES_HEADING = "Who we help";
 const CHOICES = ["Universities", "Employers", "Apprenticeship Providers", "Corporate Social Value"];
 
 test.beforeEach(async ({ page }) => {
@@ -44,7 +43,6 @@ test("on a phone the choices come before the photo", async ({ page }) => {
 
 test("the example says who the campaign is for and what they see", async ({ page }) => {
 	const section = page.locator('[data-slice-type="example_journey"]');
-	test.skip((await section.getAttribute("data-slice-variation")) !== "campaign", "The new example isn't published yet");
 	await expect(section).toContainText("for an employer");
 	const example = section.getByRole("region");
 	await expect(example).toContainText("Illustrative example");
