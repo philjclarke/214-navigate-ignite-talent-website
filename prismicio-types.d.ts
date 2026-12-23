@@ -99,6 +99,29 @@ interface MarketDocumentData {
 	intro: prismic.RichTextField;
 	
 	/**
+	 * Photo beside the headline (optional; shown in black and white). Landscape, at least 2000px wide field in *Market*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: market.photo
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	photo: prismic.ImageField<never>;
+	
+	/**
+	 * Part of the photo to keep in view (its sides are cropped on some screens) field in *Market*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Centre
+	 * - **API ID Path**: market.photo_focus
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	photo_focus: prismic.SelectField<"Left" | "Left of centre" | "Centre" | "Right of centre" | "Right", "filled">;
+	
+	/**
 	 * Products (in the order shown; hidden until published) field in *Market*
 	 *
 	 * - **Field Type**: Group
