@@ -18,7 +18,10 @@ export default async function Page({ params }: PageProps<"/[uid]">) {
 
 	const ref = await getPreviewRef();
 	const [page, market, item] = await Promise.all([getPageAt(`/${uid}`, ref), getMarket(uid, ref), getPackage(uid, ref)]);
-	if (market) return <MarketPage market={market} packages={await getPackages(ref)} />;
+	if (market) {
+		const [packages, offers] = await Promise.all([getPackages(ref), getOffers(ref)]);
+		return <MarketPage market={market} packages={packages} offers={offers} />;
+	}
 	if (item) return <PackagePage item={item} offers={await getOffers(ref)} />;
 	if (!page) notFound();
 
@@ -39,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[uid]">): Promise
 	return pageMetadata({
 		path: `/${uid}`,
 		title: data?.meta_title || `${offer?.data.name ?? page?.data.nav_label ?? uid} | Ignite Talent`,
-		description: data?.meta_description || offer?.data.headline,
+		description: data?.meta_description || item?.data.summary || offer?.data.headline,
 		image: page?.data.meta_image,
 	});
 }
