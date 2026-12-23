@@ -2,14 +2,18 @@ import Link from "next/link";
 import { isFilled } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import type { MarketDocument, PackageDocument } from "@/prismicio-types";
+import type { Offer } from "@/lib/enquiry/options";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DatedNote } from "@/components/DatedNote";
 import { PackagePanel } from "@/components/PackagePanel";
 import { PageOpening } from "@/components/PageOpening";
-import { card, cardLink, section } from "@/components/styles";
+import { EnquirySection } from "@/components/EnquirySection";
+import { buttonPrimary, card, cardLink, section } from "@/components/styles";
 
-/** A market: its question, a card for each of its published products, then any package it can buy. */
-export function MarketPage({ market, packages }: { market: MarketDocument; packages: PackageDocument[] }) {
+type Props = { market: MarketDocument; packages: PackageDocument[]; offers: Offer[] };
+
+/** A market: its question, a card for each of its published products, any package it can buy, then an enquiry. */
+export function MarketPage({ market, packages, offers }: Props) {
 	const { name, headline, intro, products } = market.data;
 	const published = products.flatMap(({ product }) =>
 		isFilled.contentRelationship(product) && product.url && product.data ? [{ url: product.url, ...product.data }] : [],
@@ -24,6 +28,9 @@ export function MarketPage({ market, packages }: { market: MarketDocument; packa
 			<Breadcrumbs current={name ?? market.uid} />
 			<PageOpening name={name} headline={headline}>
 				<PrismicRichText field={intro} />
+				<Link href={`/contact?market=${market.uid}`} className={`${buttonPrimary} mt-8 text-lg max-md:w-full print:hidden`}>
+					Request a proposal
+				</Link>
 			</PageOpening>
 			{published.length > 0 && (
 				<div className="bg-mist">
@@ -50,6 +57,7 @@ export function MarketPage({ market, packages }: { market: MarketDocument; packa
 					))}
 				</div>
 			)}
+			<EnquirySection heading="What would you like to achieve?" offers={offers} market={market.uid} />
 		</>
 	);
 }

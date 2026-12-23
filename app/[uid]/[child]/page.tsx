@@ -5,14 +5,13 @@ import { isFilled } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceZone } from "@prismicio/react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { EnquirySection } from "@/components/EnquirySection";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
 import { StudentExample } from "@/components/StudentExample";
-import { buttonPrimary, section, textLink } from "@/components/styles";
-import { getOffers, getProduct } from "@/lib/get-catalogue";
+import { buttonPrimary, card, cardLink, section, textLink } from "@/components/styles";
+import { getCatalogue, getOffers, getProduct } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
-import { isTestMode } from "@/lib/mailer";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getLivePaths } from "@/lib/get-site-nav";
 import { STORIES_PATH } from "@/lib/site-nav";
@@ -25,6 +24,8 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 	const ref = await getPreviewRef();
 	const [product, offers] = await Promise.all([getProduct(uid, child, ref), getOffers(ref)]);
 	if (!product) return <NestedPage uid={uid} child={child} />;
+	const catalogue = await getCatalogue(ref);
+	const others = (catalogue.find(({ href }) => href === `/${uid}`)?.products ?? []).filter((item) => item.id !== product.id);
 	const hasStories = (await getLivePaths(ref)).includes(STORIES_PATH);
 
 	const { market, name, headline, summary, action, scope, measurement } = product.data;
@@ -68,14 +69,25 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 				</div>
 			</div>
 
-			<div className="bg-mist print:hidden">
-				<section className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
-					<h2 className="type-heading lg:col-span-5">{action}</h2>
-					<div className="lg:col-span-6 lg:col-start-7">
-						<EnquiryForm key={child} offers={offers} test={isTestMode("enquiry")} product={child} />
-					</div>
+			<EnquirySection heading={action} offers={offers} product={child} />
+
+			{others.length > 0 && (
+				<section className={`${section} print:hidden`}>
+					<h2 className="type-heading">Other campaigns</h2>
+					<ul className={`mt-8 grid gap-5 md:gap-6 ${others.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+						{others.map(({ id, url, data }) => (
+							<li key={id} className={card}>
+								<h3 className="type-subheading">
+									<Link href={url!} className={cardLink}>
+										{data.name}
+									</Link>
+								</h3>
+								<p className="mt-3">{data.headline}</p>
+							</li>
+						))}
+					</ul>
 				</section>
-			</div>
+			)}
 		</>
 	);
 }
