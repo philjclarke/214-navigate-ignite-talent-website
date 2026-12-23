@@ -1339,51 +1339,6 @@ type EnquiryPanelSliceVariation = EnquiryPanelSliceDefault
 export type EnquiryPanelSlice = prismic.SharedSlice<"enquiry_panel", EnquiryPanelSliceVariation>;
 
 /**
- * Item in *ExampleJourney → Default → Primary → Frames*
- */
-export interface ExampleJourneySliceDefaultPrimaryFramesItem {
-	/**
-	 * Stage field in *ExampleJourney → Default → Primary → Frames*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.frames[].stage
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	stage: prismic.KeyTextField;
-	
-	/**
-	 * What the student does field in *ExampleJourney → Default → Primary → Frames*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.frames[].text
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	text: prismic.KeyTextField;
-	
-	/**
-	 * A question they answer (makes this the largest frame) field in *ExampleJourney → Default → Primary → Frames*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.frames[].question
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	question: prismic.KeyTextField;
-	
-	/**
-	 * Sample feedback field in *ExampleJourney → Default → Primary → Frames*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.frames[].feedback
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	feedback: prismic.KeyTextField;
-}
-
-/**
  * Item in *ExampleJourney → Walkthrough → Primary → Frames*
  */
 export interface ExampleJourneySliceWalkthroughPrimaryFramesItem {
@@ -1492,50 +1447,6 @@ export interface ExampleJourneySliceCampaignPrimaryStepsItem {
 	 */
 	text: prismic.KeyTextField;
 }
-
-/**
- * Primary content in *ExampleJourney → Default → Primary*
- */
-export interface ExampleJourneySliceDefaultPrimary {
-	/**
-	 * Heading field in *ExampleJourney → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.heading
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	heading: prismic.KeyTextField;
-	
-	/**
-	 * Who the example follows field in *ExampleJourney → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-	
-	/**
-	 * Frames field in *ExampleJourney → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: example_journey.default.primary.frames[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	frames: prismic.GroupField<Simplify<ExampleJourneySliceDefaultPrimaryFramesItem>>;
-}
-
-/**
- * Default variation for ExampleJourney Slice
- *
- * - **API ID**: `default`
- * - **Description**: An illustrative student journey, one frame per stage
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type ExampleJourneySliceDefault = prismic.SharedSliceVariation<"default", Simplify<ExampleJourneySliceDefaultPrimary>, never>;
 
 /**
  * Primary content in *ExampleJourney → Walkthrough → Primary*
@@ -1658,7 +1569,7 @@ export type ExampleJourneySliceCampaign = prismic.SharedSliceVariation<"campaign
 /**
  * Slice variation for *ExampleJourney*
  */
-type ExampleJourneySliceVariation = ExampleJourneySliceDefault | ExampleJourneySliceWalkthrough | ExampleJourneySliceCampaign
+type ExampleJourneySliceVariation = ExampleJourneySliceWalkthrough | ExampleJourneySliceCampaign
 
 /**
  * ExampleJourney Shared Slice
@@ -2767,8 +2678,6 @@ declare module "@prismicio/client" {
 			EnquiryPanelSliceVariation,
 			EnquiryPanelSliceDefault,
 			ExampleJourneySlice,
-			ExampleJourneySliceDefaultPrimaryFramesItem,
-			ExampleJourneySliceDefaultPrimary,
 			ExampleJourneySliceWalkthroughPrimaryFramesItem,
 			ExampleJourneySliceWalkthroughPrimaryLinksItem,
 			ExampleJourneySliceWalkthroughPrimary,
@@ -2776,7 +2685,6 @@ declare module "@prismicio/client" {
 			ExampleJourneySliceCampaignPrimaryStepsItem,
 			ExampleJourneySliceCampaignPrimary,
 			ExampleJourneySliceVariation,
-			ExampleJourneySliceDefault,
 			ExampleJourneySliceWalkthrough,
 			ExampleJourneySliceCampaign,
 			ExampleLibrarySlice,
