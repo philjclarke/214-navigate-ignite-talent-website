@@ -131,6 +131,79 @@
           }
         }
       }
+    },
+    {
+      "id": "campaign",
+      "name": "Campaign",
+      "description": "What a campaign does, beside an example in a few steps",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "What a campaign does, and who the example is for",
+            "multi": "paragraph,hyperlink"
+          }
+        },
+        "links": {
+          "type": "Group",
+          "config": {
+            "label": "Links (each is hidden until its page is published)",
+            "repeat": true,
+            "fields": {
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Page",
+                  "allowText": true,
+                  "allowTargetBlank": true
+                }
+              }
+            }
+          }
+        },
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Example title"
+          }
+        },
+        "steps": {
+          "type": "Group",
+          "config": {
+            "label": "Steps",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Step"
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "What happens"
+                }
+              }
+            }
+          }
+        },
+        "result": {
+          "type": "Text",
+          "config": {
+            "label": "What the buyer sees"
+          }
+        }
+      }
     }
   ]
 }

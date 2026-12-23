@@ -2,14 +2,17 @@ import type { FC } from "react";
 import type { Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
+import { CampaignExample } from "@/components/CampaignExample";
 import { infoBlock, section, textLink } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
 
 export type ExampleJourneyProps = SliceComponentProps<Content.ExampleJourneySlice>;
 type Variation<Name> = { slice: Extract<ExampleJourneyProps["slice"], { variation: Name }> };
 
-const ExampleJourney: FC<ExampleJourneyProps> = ({ slice }) =>
-	slice.variation === "walkthrough" ? <Walkthrough slice={slice} /> : <Frames slice={slice} />;
+const ExampleJourney: FC<ExampleJourneyProps> = ({ slice }) => {
+	if (slice.variation === "campaign") return <Campaign slice={slice} />;
+	return slice.variation === "walkthrough" ? <Walkthrough slice={slice} /> : <Frames slice={slice} />;
+};
 
 export default ExampleJourney;
 
@@ -48,6 +51,34 @@ function Frames({ slice }: Variation<"default">) {
 					</li>
 				))}
 			</ol>
+		</section>
+	);
+}
+
+/** What a campaign does, beside an example of one from start to finish. */
+async function Campaign({ slice }: Variation<"campaign">) {
+	const { heading, text, title, steps, result } = slice.primary;
+	const live = await getLivePaths(await getPreviewRef());
+	const links = slice.primary.links.filter(({ link }) => isLive(link, live));
+
+	return (
+		<section
+			data-slice-type={slice.slice_type}
+			data-slice-variation={slice.variation}
+			className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}
+		>
+			<div className="lg:col-span-5">
+				<h2 className="type-heading">{heading}</h2>
+				<div className="mt-6 max-w-[44ch] space-y-4 type-lead">
+					<PrismicRichText field={text} />
+				</div>
+				{links.map(({ link }) => (
+					<PrismicNextLink key={link.text} field={link} className={`${textLink} mt-6 inline-block`} />
+				))}
+			</div>
+			<div className="lg:col-span-6 lg:col-start-7">
+				<CampaignExample title={title} steps={steps} result={result} />
+			</div>
 		</section>
 	);
 }

@@ -45,7 +45,7 @@ export function PackagePage({ item, offers }: { item: PackageDocument; offers: O
 				</div>
 			)}
 
-			<EnquirySection heading="Talk to Us" offers={offers} product={item.uid} />
+			<EnquirySection heading="Talk to Us" offers={offers} product={item.uid} priced />
 		</>
 	);
 }

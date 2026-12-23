@@ -1454,6 +1454,46 @@ export interface ExampleJourneySliceWalkthroughPrimaryLinksItem {
 }
 
 /**
+ * Item in *ExampleJourney → Campaign → Primary → Links (each is hidden until its page is published)*
+ */
+export interface ExampleJourneySliceCampaignPrimaryLinksItem {
+	/**
+	 * Page field in *ExampleJourney → Campaign → Primary → Links (each is hidden until its page is published)*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *ExampleJourney → Campaign → Primary → Steps*
+ */
+export interface ExampleJourneySliceCampaignPrimaryStepsItem {
+	/**
+	 * Step field in *ExampleJourney → Campaign → Primary → Steps*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.steps[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * What happens field in *ExampleJourney → Campaign → Primary → Steps*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.steps[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
  * Primary content in *ExampleJourney → Default → Primary*
  */
 export interface ExampleJourneySliceDefaultPrimary {
@@ -1542,9 +1582,83 @@ export interface ExampleJourneySliceWalkthroughPrimary {
 export type ExampleJourneySliceWalkthrough = prismic.SharedSliceVariation<"walkthrough", Simplify<ExampleJourneySliceWalkthroughPrimary>, never>;
 
 /**
+ * Primary content in *ExampleJourney → Campaign → Primary*
+ */
+export interface ExampleJourneySliceCampaignPrimary {
+	/**
+	 * Heading field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * What a campaign does, and who the example is for field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+	
+	/**
+	 * Links (each is hidden until its page is published) field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.GroupField<Simplify<ExampleJourneySliceCampaignPrimaryLinksItem>>;
+	
+	/**
+	 * Example title field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Steps field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.steps[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	steps: prismic.GroupField<Simplify<ExampleJourneySliceCampaignPrimaryStepsItem>>;
+	
+	/**
+	 * What the buyer sees field in *ExampleJourney → Campaign → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: example_journey.campaign.primary.result
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	result: prismic.KeyTextField;
+}
+
+/**
+ * Campaign variation for ExampleJourney Slice
+ *
+ * - **API ID**: `campaign`
+ * - **Description**: What a campaign does, beside an example in a few steps
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExampleJourneySliceCampaign = prismic.SharedSliceVariation<"campaign", Simplify<ExampleJourneySliceCampaignPrimary>, never>;
+
+/**
  * Slice variation for *ExampleJourney*
  */
-type ExampleJourneySliceVariation = ExampleJourneySliceDefault | ExampleJourneySliceWalkthrough
+type ExampleJourneySliceVariation = ExampleJourneySliceDefault | ExampleJourneySliceWalkthrough | ExampleJourneySliceCampaign
 
 /**
  * ExampleJourney Shared Slice
@@ -2658,9 +2772,13 @@ declare module "@prismicio/client" {
 			ExampleJourneySliceWalkthroughPrimaryFramesItem,
 			ExampleJourneySliceWalkthroughPrimaryLinksItem,
 			ExampleJourneySliceWalkthroughPrimary,
+			ExampleJourneySliceCampaignPrimaryLinksItem,
+			ExampleJourneySliceCampaignPrimaryStepsItem,
+			ExampleJourneySliceCampaignPrimary,
 			ExampleJourneySliceVariation,
 			ExampleJourneySliceDefault,
 			ExampleJourneySliceWalkthrough,
+			ExampleJourneySliceCampaign,
 			ExampleLibrarySlice,
 			ExampleLibrarySliceDefaultPrimary,
 			ExampleLibrarySliceVariation,

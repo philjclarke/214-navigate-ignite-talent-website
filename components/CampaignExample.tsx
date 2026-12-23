@@ -1,12 +1,14 @@
-import type { ProductDocument } from "@/prismicio-types";
+type Props = {
+	title: string | null;
+	steps: readonly { title: string | null; text: string | null }[];
+	result: string | null;
+};
 
 /**
- * One campaign from start to finish, beside a product's opening: what the
- * student does at each step, then what the buyer gets.
+ * One campaign from start to finish, beside the words that introduce it:
+ * what the student does at each step, then what the buyer gets.
  */
-export function CampaignExample({ product }: { product: ProductDocument }) {
-	const { campaign_title: title, campaign_steps: steps, campaign_result: result } = product.data;
-
+export function CampaignExample({ title, steps, result }: Props) {
 	return (
 		<section aria-labelledby="campaign-example" className="border-2 border-ink bg-white">
 			<div className="p-6 md:p-8">
