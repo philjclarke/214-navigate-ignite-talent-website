@@ -9,7 +9,8 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
 import { StudentExample } from "@/components/StudentExample";
-import { buttonPrimary, section, textLink } from "@/components/styles";
+import { StudentScreen, type StudentScreenContent } from "@/components/StudentScreen";
+import { buttonPrimary, buttonSecondary, section, textLink } from "@/components/styles";
 import { getOffers, getProduct } from "@/lib/get-catalogue";
 import { getPageAt } from "@/lib/get-page";
 import { isTestMode } from "@/lib/mailer";
@@ -18,6 +19,26 @@ import { getLivePaths } from "@/lib/get-site-nav";
 import { STORIES_PATH } from "@/lib/site-nav";
 import { components } from "@/slices";
 import { createClient } from "@/prismicio";
+
+/**
+ * MOCK-UP, for one product, to agree the new panel. The first two activities
+ * are the brief's; the other two, the times and the labels are proposals.
+ * Once agreed, this content moves to Prismic for all nine products.
+ */
+const MOCK_SCREENS: Record<string, StudentScreenContent | undefined> = {
+	"open-day-recruitment": {
+		title: "Saturday nursing open day",
+		prompt: "What would you like to do?",
+		items: [
+			{ time: "10:00", text: "Nursing course talk" },
+			{ time: "11:00", text: "Simulation lab visit" },
+			{ time: "12:30", text: "Conversation with a current student" },
+			{ time: "13:30", text: "Campus tour" },
+		],
+		planTitle: "Your Saturday",
+		emptyPlan: "Tick an activity to start your plan.",
+	},
+};
 
 /** A product, at /market/product, or a page inside another, such as /how-it-works/campaigns. */
 export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">) {
@@ -28,12 +49,32 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 	const hasStories = (await getLivePaths(ref)).includes(STORIES_PATH);
 
 	const { market, name, headline, summary, action, scope, measurement } = product.data;
+	const screen = MOCK_SCREENS[child];
 	const marketName = isFilled.contentRelationship(market) ? market.data?.name : null;
 
 	return (
 		<>
 			<Breadcrumbs trail={[{ href: `/${uid}`, label: marketName ?? uid }]} current={name ?? child} />
 			<PageOpening name={name} headline={headline} aside={
+					screen ? (
+						<section aria-labelledby="student-example">
+							<p className="type-caption font-semibold">Illustrative example</p>
+							<h2 id="student-example" className="mt-1 type-subheading">
+								What a student sees
+							</h2>
+							<div className="mt-2 max-w-[48ch] text-base leading-6">
+								<PrismicRichText field={product.data.example} />
+							</div>
+							<div className="mt-6">
+								<StudentScreen {...screen} />
+							</div>
+							{hasStories && (
+								<Link href={`${STORIES_PATH}?product=${child}`} className={`${buttonSecondary} mt-6 w-full max-w-80 print:hidden`}>
+									Try the student version
+								</Link>
+							)}
+						</section>
+					) : (
 					<>
 						<StudentExample product={product} />
 						{hasStories && (
@@ -42,6 +83,7 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 							</Link>
 						)}
 					</>
+					)
 				}
 			>
 				<p>{summary}</p>
