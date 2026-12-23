@@ -127,15 +127,21 @@ test("the clip beside the headline plays and can be paused from the keyboard", a
 	await expect(pause).toBeVisible();
 });
 
+/** Long enough for the page to start and ask for a clip. Prismic's preview bar never lets the network go idle. */
+async function settle(page: Page) {
+	await page.waitForLoadState("load");
+	await page.waitForTimeout(1500);
+}
+
 test("the clip is never fetched on a phone or with reduced motion", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	const fetched = await openWithClip(page);
-	await page.waitForLoadState("networkidle");
+	await settle(page);
 	expect(fetched).toEqual([]);
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.reload();
-	await page.waitForLoadState("networkidle");
+	await settle(page);
 	expect(fetched).toEqual([]);
 	await expect(page.locator("main video")).toHaveCount(0);
 });
