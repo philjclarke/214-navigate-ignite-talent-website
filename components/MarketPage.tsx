@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DatedNote } from "@/components/DatedNote";
 import { PackagePanel } from "@/components/PackagePanel";
 import { PageOpening } from "@/components/PageOpening";
+import { PhotoOpening } from "@/components/PhotoOpening";
 import { EnquirySection } from "@/components/EnquirySection";
 import { buttonPrimary, card, cardLink, divider, section } from "@/components/styles";
 
@@ -15,7 +16,7 @@ type Props = { market: MarketDocument; packages: PackageDocument[]; offers: Offe
 
 /** A market: its question, a card for each of its published products, any package it can buy, then an enquiry. */
 export function MarketPage({ market, packages, offers }: Props) {
-	const { name, headline, intro, products } = market.data;
+	const { name, headline, intro, photo, photo_focus, products } = market.data;
 	const published = products.flatMap(({ product }) =>
 		isFilled.contentRelationship(product) && product.url && product.data ? [{ url: product.url, ...product.data }] : [],
 	);
@@ -24,15 +25,27 @@ export function MarketPage({ market, packages, offers }: Props) {
 		item.data.markets.some((row) => isFilled.contentRelationship(row.market) && row.market.id === market.id),
 	);
 
+	const words = (
+		<>
+			<PrismicRichText field={intro} />
+			<Link href={`/contact?market=${market.uid}`} className={`${buttonPrimary} mt-8 text-lg max-md:w-full print:hidden`}>
+				Request a proposal
+			</Link>
+		</>
+	);
+
 	return (
 		<>
 			<Breadcrumbs current={name ?? market.uid} />
-			<PageOpening name={name} headline={headline}>
-				<PrismicRichText field={intro} />
-				<Link href={`/contact?market=${market.uid}`} className={`${buttonPrimary} mt-8 text-lg max-md:w-full print:hidden`}>
-					Request a proposal
-				</Link>
-			</PageOpening>
+			{isFilled.image(photo) ? (
+				<PhotoOpening name={name} headline={headline} photo={photo} keep={photo_focus}>
+					{words}
+				</PhotoOpening>
+			) : (
+				<PageOpening name={name} headline={headline}>
+					{words}
+				</PageOpening>
+			)}
 			{published.length > 0 && (
 				<div className="bg-mist">
 					<ul className={`${section} grid gap-5 md:grid-cols-2 md:gap-6`}>
