@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /*
  * The home page. Skips until the full page is published, and runs on a
@@ -33,11 +33,11 @@ test("every link in the page leads somewhere", async ({ page, request }) => {
 	}
 });
 
-test("on a phone the choices come before the portrait", async ({ page }) => {
+test("on a phone the choices come before the photo", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	const choices = await page.getByRole("heading", { name: "What would you like to do?" }).boundingBox();
-	const portrait = await page.locator('main [class*="aspect-[4/5]"]').first().boundingBox();
-	expect(choices!.y).toBeLessThan(portrait!.y);
+	const photo = await page.locator('main [class*="aspect-square"]').first().boundingBox();
+	expect(choices!.y).toBeLessThan(photo!.y);
 });
 
 test("an enquiry can be sent from the home page", async ({ page }) => {
@@ -70,4 +70,58 @@ test("each buyer choice says it leads somewhere, and that row is clickable", asy
 	const box = (await actions.first().boundingBox())!;
 	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 	await expect(page).toHaveURL(/\/universities$/);
+});
+
+/** Loads the home page as if a clip had been added in Prismic, and counts how often it's fetched. */
+async function openWithClip(page: Page) {
+	const fetched: string[] = [];
+	await page.route("**/test-clip.webm", (route) => {
+		fetched.push(route.request().url());
+		return route.fulfill({ path: "e2e/fixtures/clip.webm", contentType: "video/webm" });
+	});
+	await page.route(
+		(url) => url.pathname === "/",
+		async (route) => {
+			// Next.js also fetches the page in the background, in another format.
+			if (route.request().resourceType() !== "document") return route.continue();
+			const response = await route.fetch();
+			const html = await response.text();
+			// The clip's address, or null, as the server hands it to the browser.
+			const body = html.replace(/\{\\"src\\":(null|\\"[^"]*\\")\}/, '{\\"src\\":\\"/test-clip.webm\\"}');
+			expect(body).toContain("/test-clip.webm");
+			return route.fulfill({ response, body });
+		},
+	);
+	await page.goto("/");
+	return fetched;
+}
+
+test("the clip beside the headline plays and can be paused from the keyboard", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await openWithClip(page);
+	const pause = page.getByRole("button", { name: "Pause the video" });
+	await expect(pause).toBeVisible();
+	const video = page.locator("main video");
+	expect(await video.evaluate((clip: HTMLVideoElement) => [clip.muted, clip.loop, clip.paused])).toEqual([true, true, false]);
+	await pause.press("Enter");
+	const play = page.getByRole("button", { name: "Play the video" });
+	await expect(play).toBeFocused();
+	expect(await video.evaluate((clip: HTMLVideoElement) => clip.paused)).toBe(true);
+	const { violations } = await new AxeBuilder({ page }).include("main section").analyze();
+	expect(violations.map(({ id }) => id)).toEqual([]);
+	await play.press("Enter");
+	await expect(pause).toBeVisible();
+});
+
+test("the clip is never fetched on a phone or with reduced motion", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	const fetched = await openWithClip(page);
+	await page.waitForLoadState("networkidle");
+	expect(fetched).toEqual([]);
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.reload();
+	await page.waitForLoadState("networkidle");
+	expect(fetched).toEqual([]);
+	await expect(page.locator("main video")).toHaveCount(0);
 });

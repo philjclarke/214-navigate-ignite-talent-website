@@ -3,6 +3,7 @@ import { isFilled, type Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, PrismicText, type SliceComponentProps } from "@prismicio/react";
 import { CardAction } from "@/components/CardAction";
+import { HeroVideo } from "@/components/HeroVideo";
 import { Photo } from "@/components/Photo";
 import { buttonPrimary, buttonSecondary, card, cardLink, container, gradientLine, openingSpace, section } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
@@ -37,12 +38,12 @@ function PageHero({ slice }: Variation<"page">) {
 }
 
 /**
- * The home page: the promise beside a portrait, then the buyer choices. On a
- * phone the choices come before the portrait. Anything that links to an
+ * The home page: the promise beside a photo or silent clip, then the buyer
+ * choices. On a phone the choices come before the photo, and the clip stays off. Anything that links to an
  * unpublished page is left out, and the second action then leads.
  */
 async function HomeHero({ slice }: Variation<"default">) {
-	const { eyebrow, heading, text, primary_action, secondary_action, image, image_brief, choices_heading, choices_text } =
+	const { eyebrow, heading, text, primary_action, secondary_action, image, image_brief, video, choices_heading, choices_text } =
 		slice.primary;
 	const live = await getLivePaths(await getPreviewRef());
 	const actions = [primary_action, secondary_action].filter((action) => isLive(action, live));
@@ -51,41 +52,38 @@ async function HomeHero({ slice }: Variation<"default">) {
 
 	return (
 		<div data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className="flex flex-col">
-			{/* On a phone this box dissolves, so the portrait can follow the choices. */}
-			<section className="contents lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-12 lg:gap-x-6 lg:px-6 lg:pt-8 lg:pb-28">
-				<div className="px-5 pt-10 pb-16 md:px-6 md:pb-28 lg:col-span-7 lg:p-0">
-					{isFilled.keyText(eyebrow) && <p className="mb-5 font-semibold">{eyebrow}</p>}
-					<h1 className="type-display">
-						<PrismicText field={heading} />
-					</h1>
-					<span aria-hidden className={`mt-6 ${gradientLine}`} />
-					{isFilled.richText(text) && (
-						<p className="mt-6 max-w-[40ch] type-lead">
-							<PrismicText field={text} />
-						</p>
-					)}
-					{actions.length > 0 && (
-						<div className="mt-8 flex flex-wrap gap-4">
-							{actions.map((action, index) => (
-								<PrismicNextLink
-									key={action.text}
-									field={action}
-									className={`${index === 0 ? buttonPrimary : buttonSecondary} max-md:w-full`}
-								/>
-							))}
-						</div>
-					)}
+			{/* On a phone this box dissolves, so the photo can follow the choices. On a wide screen
+			    the photo fills the right half, out to the edge, and the words keep to the page's grid. */}
+			<section className="contents lg:relative lg:block">
+				<div className="px-5 pt-10 pb-16 md:px-6 md:pb-28 lg:mx-auto lg:w-full lg:max-w-7xl lg:py-14">
+					<div className="lg:w-1/2 lg:pr-3">
+						{isFilled.keyText(eyebrow) && <p className="mb-5 font-semibold">{eyebrow}</p>}
+						<h1 className="type-display">
+							<PrismicText field={heading} />
+						</h1>
+						<span aria-hidden className={`mt-6 ${gradientLine}`} />
+						{isFilled.richText(text) && (
+							<p className="mt-6 max-w-[40ch] type-lead">
+								<PrismicText field={text} />
+							</p>
+						)}
+						{actions.length > 0 && (
+							<div className="mt-8 flex flex-wrap gap-4">
+								{actions.map((action, index) => (
+									<PrismicNextLink
+										key={action.text}
+										field={action}
+										className={`${index === 0 ? buttonPrimary : buttonSecondary} max-md:w-full`}
+									/>
+								))}
+							</div>
+						)}
+					</div>
 				</div>
 
-				<div className="px-5 py-16 max-lg:order-last md:px-6 md:py-28 lg:col-span-5 lg:p-0">
-					<Photo
-						field={image}
-						brief={image_brief}
-						shape="portrait"
-						priority
-						sizes="(min-width: 1024px) 32rem, 100vw"
-						className="lg:aspect-auto lg:h-full lg:min-h-96"
-					/>
+				<div className="relative max-lg:order-last lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+					<Photo field={image} brief={image_brief} shape="opening" priority sizes="(min-width: 1024px) 50vw, 100vw" />
+					<HeroVideo src={isFilled.linkToMedia(video) ? video.url : null} />
 				</div>
 			</section>
 

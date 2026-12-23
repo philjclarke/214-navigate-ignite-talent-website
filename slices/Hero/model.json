@@ -49,7 +49,7 @@
         "image": {
           "type": "Image",
           "config": {
-            "label": "Portrait (shown in black and white)",
+            "label": "Photo beside the headline (shown in black and white)",
             "constraint": {},
             "thumbnails": []
           }
@@ -58,6 +58,13 @@
           "type": "Text",
           "config": {
             "label": "Describe the photo needed (shown until one is added)"
+          }
+        },
+        "video": {
+          "type": "Link",
+          "config": {
+            "label": "Silent looping clip, MP4 under 5 MB (optional; phones show the photo)",
+            "select": "media"
           }
         },
         "choices_heading": {

@@ -6,17 +6,20 @@ import { PrismicNextImage } from "@prismicio/next";
  *   portrait   4:5  a student, beside a page's opening
  *   landscape  3:2  people and places, within a page
  *   artefact   4:3  something a student uses: a planner, activity or payslip
+ * The home page's opening is the exception: its photo fills half the screen,
+ * so its crop changes with the window. Keep the people near the middle.
  * Photographs are shown in black and white whatever is uploaded, so they
  * match. Artefacts keep their colour. Until an image is added, a labelled
  * placeholder holds its space and shows what is needed.
  */
 
-export type Shape = "portrait" | "landscape" | "artefact";
+export type Shape = "portrait" | "landscape" | "artefact" | "opening";
 
-const shapes: Record<Shape, { aspect: string; ratio: `${number}:${number}`; label: string }> = {
+const shapes: Record<Shape, { aspect: string; ratio?: `${number}:${number}`; label: string }> = {
 	portrait: { aspect: "aspect-[4/5]", ratio: "4:5", label: "Portrait to come" },
 	landscape: { aspect: "aspect-[3/2]", ratio: "3:2", label: "Photo to come" },
 	artefact: { aspect: "aspect-[4/3]", ratio: "4:3", label: "Student example to come" },
+	opening: { aspect: "aspect-square md:aspect-[3/2] lg:aspect-auto lg:h-full", label: "Photo to come" },
 };
 
 type Props = {
@@ -42,7 +45,7 @@ export function Photo({ field, shape = "landscape", brief, priority = false, dec
 					field={field}
 					// Without alt text in Prismic the image would have no alt attribute.
 					{...(decorative ? { alt: "" as const } : { fallbackAlt: "" as const })}
-					imgixParams={{ ar: ratio, fit: "crop", ...(shape === "artefact" ? {} : { sat: -100 }) }}
+					imgixParams={{ ...(ratio ? { ar: ratio, fit: "crop" } : {}), ...(shape === "artefact" ? {} : { sat: -100 }) }}
 					fill
 					sizes={sizes}
 					priority={priority}
@@ -53,11 +56,11 @@ export function Photo({ field, shape = "landscape", brief, priority = false, dec
 	}
 
 	return (
-		<div className={`flex flex-col justify-between gap-4 bg-mist p-5 type-caption ${aspect} ${className}`}>
+		<div className={`flex flex-col justify-between gap-4 p-5 type-caption ${shape === "opening" ? "bg-ink text-white" : "bg-mist"} ${aspect} ${className}`}>
 			<p className="flex flex-wrap justify-between gap-x-3 font-semibold">
-				{label} <span className="font-normal text-ink/75">{ratio}</span>
+				{label} {ratio && <span className="font-normal text-ink/75">{ratio}</span>}
 			</p>
-			{brief && <p className="max-w-[40ch] text-ink/75">{brief}</p>}
+			{brief && <p className="max-w-[40ch] opacity-75">{brief}</p>}
 		</div>
 	);
 }
