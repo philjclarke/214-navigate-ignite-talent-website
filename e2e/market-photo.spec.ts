@@ -1,10 +1,19 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-/* A market page with a photo in Prismic opens with it, cut at the arrow's angle. */
+/*
+ * A market page with a photo in Prismic opens with it, cut at the
+ * arrow's angle. Runs on a release when PREVIEW_URL is set, like
+ * universities.spec.ts.
+ */
 
 const MARKETS = ["/universities", "/employers", "/apprenticeship-providers", "/corporate-social-value"];
 
 test("a market's photo loads and stays clear of the words", async ({ page }) => {
+	if (process.env.PREVIEW_URL) {
+		await page.goto(process.env.PREVIEW_URL);
+		await page.waitForURL((url) => !url.pathname.startsWith("/api/"));
+	}
 	let found = 0;
 	for (const route of MARKETS) {
 		await page.goto(route);
@@ -34,8 +43,11 @@ test("a market's photo loads and stays clear of the words", async ({ page }) => 
 					),
 				);
 			});
+			expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${route} at ${width}px`).toBeLessThanOrEqual(0);
 			expect(gap, `${route} at ${width}px`).toBeGreaterThan(8);
 		}
+		const { violations } = await new AxeBuilder({ page }).include("main").analyze();
+		expect(violations.map((violation) => violation.id)).toEqual([]);
 	}
 	test.skip(found === 0, "No market has a photo published yet");
 });

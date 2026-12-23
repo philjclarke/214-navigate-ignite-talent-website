@@ -21,6 +21,8 @@ type Props = {
 	headline: string | null;
 	photo: ImageFieldImage;
 	keep: MarketDocumentData["photo_focus"];
+	/** Sits inside, so the photo can run right up to the menu. */
+	breadcrumbs: ReactNode;
 	children: ReactNode;
 };
 
@@ -29,13 +31,14 @@ type Props = {
  * runs to the edge of the screen, cut at the angle of the logo's arrow, with a
  * shard of the gradient beside it. On a phone it sits under the words.
  */
-export function PhotoOpening({ name, headline, photo, keep, children }: Props) {
+export function PhotoOpening({ name, headline, photo, keep, breadcrumbs, children }: Props) {
 	return (
-		<div data-photo-opening className="relative overflow-hidden lg:min-h-[40rem]">
+		<div data-photo-opening className="relative overflow-hidden lg:min-h-[42rem]">
+			<div className="relative z-10">{breadcrumbs}</div>
 			<div className={`${container} relative z-10 pt-10 pb-10 md:pt-14 lg:pb-28`}>
 				<div data-words className="lg:max-w-[26rem] xl:max-w-[36rem]">
 					<h1 className="type-title">{name}</h1>
-					<p className="mt-6 max-w-[20ch] type-heading font-medium!">{headline}</p>
+					<p className="mt-6 max-w-[24ch] type-heading font-medium!">{headline}</p>
 					<div className="mt-5 max-w-[40ch] type-lead">{children}</div>
 				</div>
 			</div>

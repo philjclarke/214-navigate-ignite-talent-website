@@ -25,6 +25,7 @@ export function MarketPage({ market, packages, offers }: Props) {
 		item.data.markets.some((row) => isFilled.contentRelationship(row.market) && row.market.id === market.id),
 	);
 
+	const breadcrumbs = <Breadcrumbs current={name ?? market.uid} />;
 	const words = (
 		<>
 			<PrismicRichText field={intro} />
@@ -36,15 +37,17 @@ export function MarketPage({ market, packages, offers }: Props) {
 
 	return (
 		<>
-			<Breadcrumbs current={name ?? market.uid} />
 			{isFilled.image(photo) ? (
-				<PhotoOpening name={name} headline={headline} photo={photo} keep={photo_focus}>
+				<PhotoOpening name={name} headline={headline} photo={photo} keep={photo_focus} breadcrumbs={breadcrumbs}>
 					{words}
 				</PhotoOpening>
 			) : (
-				<PageOpening name={name} headline={headline}>
-					{words}
-				</PageOpening>
+				<>
+					{breadcrumbs}
+					<PageOpening name={name} headline={headline}>
+						{words}
+					</PageOpening>
+				</>
 			)}
 			{published.length > 0 && (
 				<div className="bg-mist">
