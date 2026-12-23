@@ -61,3 +61,13 @@ for (const width of [320, 390, 768, 1440]) {
 		expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
 	});
 }
+
+test("each buyer choice says it leads somewhere, and that row is clickable", async ({ page }) => {
+	await page.goto("/");
+	const actions = page.getByRole("main").getByText("See campaigns", { exact: true });
+	await expect(actions).toHaveCount(4);
+	await actions.first().scrollIntoViewIfNeeded();
+	const box = (await actions.first().boundingBox())!;
+	await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+	await expect(page).toHaveURL(/\/universities$/);
+});

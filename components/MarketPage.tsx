@@ -3,6 +3,7 @@ import { isFilled } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import type { MarketDocument, PackageDocument } from "@/prismicio-types";
 import type { Offer } from "@/lib/enquiry/options";
+import { CardAction } from "@/components/CardAction";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DatedNote } from "@/components/DatedNote";
 import { PackagePanel } from "@/components/PackagePanel";
@@ -44,6 +45,7 @@ export function MarketPage({ market, packages, offers }: Props) {
 								</h2>
 								<p className="mt-4 font-semibold">{product.headline}</p>
 								<p className="mt-2 max-w-[56ch]">{product.summary}</p>
+								<CardAction>View campaign</CardAction>
 							</li>
 						))}
 					</ul>

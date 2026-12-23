@@ -2,6 +2,7 @@ import type { FC } from "react";
 import { isFilled, type Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, PrismicText, type SliceComponentProps } from "@prismicio/react";
+import { CardAction } from "@/components/CardAction";
 import { Photo } from "@/components/Photo";
 import { buttonPrimary, buttonSecondary, card, cardLink, container, gradientLine, openingSpace, section } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
@@ -104,6 +105,7 @@ async function HomeHero({ slice }: Variation<"default">) {
 										<PrismicNextLink field={link} className={cardLink} />
 									</h3>
 									<p className="mt-3">{description}</p>
+									<CardAction>See campaigns</CardAction>
 								</li>
 							))}
 						</ul>

@@ -46,6 +46,7 @@ Run lint, type-check and build before every commit that touches code. Run the br
 - Buttons are dark and solid with a clear focus state.
 - Headings, cards, buttons, spacing and image shapes are set once and shown at `/brand`: type sizes (`type-display`, `type-title`, `type-heading`, `type-subheading`, `type-lead`, `type-caption`) in `app/globals.css`, everything else in `components/styles.ts`, images through `components/Photo.tsx`. Use these; don't restyle them page by page.
 - Space between sections comes from `section` (64px above and below on a phone, 112px on a desktop). Each section must read as its own: put it on a different background from its neighbours (`bg-mist`, `bg-ink`), or give it the `divider` line. Only a section without a heading may carry straight on from a page's opening.
+- `card` is only for things that link or can be chosen, and ends with a `CardAction` saying what happens next. Information that isn't a link uses `infoBlock`, which is plain so nobody tries to click it.
 - Corners are square. The home page's H1 is `type-display`; every other H1 is `type-title`.
 - Never set text in the gradient or its colours: they fail contrast.
 - Menus, the two main actions and the footer come from the Settings document in Prismic. Links to unpublished pages are hidden until the page is published, and previews show them as "page not published". `/brand/frame` shows the full set, from `lib/example-nav.ts`.

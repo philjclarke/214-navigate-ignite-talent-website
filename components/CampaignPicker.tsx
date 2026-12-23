@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { buttonPrimary, section } from "@/components/styles";
+import { buttonPrimary, infoBlock, section } from "@/components/styles";
 import type { Offer } from "@/lib/enquiry/options";
 
 type Props = {
@@ -26,7 +26,7 @@ export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, 
 				<div className="space-y-12 lg:col-span-7">
 					{groups.map((group) =>
 						group.components.length > 0 ? (
-							<fieldset key={group.name} className="border-t-4 border-ink pt-5">
+							<fieldset key={group.name} className={infoBlock}>
 								<legend className="sr-only">{group.name}</legend>
 								<h2 aria-hidden className="type-subheading">
 									{group.name}
@@ -49,7 +49,7 @@ export function CampaignPicker({ groups, checksHeading, checks, enquiryHeading, 
 								</div>
 							</fieldset>
 						) : (
-							<div key={group.name} className="border-t-4 border-ink pt-5">
+							<div key={group.name} className={infoBlock}>
 								<h2 className="type-subheading">{group.name}</h2>
 								{group.note && <p className="mt-2">{group.note}</p>}
 							</div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { CardAction } from "@/components/CardAction";
 import { Photo } from "@/components/Photo";
 import {
 	buttonOnInk,
@@ -70,7 +71,7 @@ export default function BrandPage() {
 			<Section
 				id="cards"
 				title="Cards"
-				intro="One card for markets, products and examples. The whole card is the link. The gradient runs along the top when a card is hovered, focused or chosen (the second card here)."
+				intro="One card for markets, products and examples. The whole card is the link, and its last line says where it goes. Information that isn’t a link never uses this style. The gradient runs along the top when a card is hovered, focused or chosen (the second card here)."
 				band
 			>
 				<ul className="grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
@@ -82,10 +83,11 @@ export default function BrandPage() {
 								</a>
 							</h3>
 							<p className="mt-3">{item.outcome}</p>
-							<div className="mt-auto pt-6">
+							<div className="mt-6">
 								<p className="type-caption font-semibold">Illustrative example</p>
 								<p className="mt-1 type-caption">{item.example}</p>
 							</div>
+							<CardAction>View campaign</CardAction>
 						</li>
 					))}
 				</ul>

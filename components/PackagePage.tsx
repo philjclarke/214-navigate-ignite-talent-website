@@ -7,7 +7,7 @@ import { EnquirySection } from "@/components/EnquirySection";
 import { PackagePanel } from "@/components/PackagePanel";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
-import { section, textLink } from "@/components/styles";
+import { infoBlock, section, textLink } from "@/components/styles";
 
 /** A package: what it is and costs, how it compares, then the enquiry form. */
 export function PackagePage({ item, offers }: { item: PackageDocument; offers: Offer[] }) {
@@ -33,7 +33,7 @@ export function PackagePage({ item, offers }: { item: PackageDocument; offers: O
 						<h2 className="type-heading">{comparison_heading}</h2>
 						<div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
 							{compared.map((option) => (
-								<div key={option.name} className="border-t-4 border-ink pt-5">
+								<div key={option.name} className={infoBlock}>
 									<h3 className="type-subheading">{option.name}</h3>
 									<div className="mt-4 prose-ignite max-w-[52ch]">
 										<PrismicRichText field={option.text} />

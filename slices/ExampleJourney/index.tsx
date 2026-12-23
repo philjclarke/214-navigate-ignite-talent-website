@@ -2,7 +2,7 @@ import type { FC } from "react";
 import type { Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
-import { section, textLink } from "@/components/styles";
+import { infoBlock, section, textLink } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
 
 export type ExampleJourneyProps = SliceComponentProps<Content.ExampleJourneySlice>;
@@ -31,7 +31,7 @@ function Frames({ slice }: Variation<"default">) {
 			<ol className="mt-8 grid gap-x-6 gap-y-8 lg:flex">
 				{frames.map(({ stage, text: action, question, feedback }) => (
 					<li key={stage} className={question ? "lg:flex-[2.6]" : "lg:flex-1"}>
-						<span aria-hidden className={`block h-1 ${question ? "bg-brand-gradient" : "bg-ink"}`} />
+						<span aria-hidden className={`block h-1 ${question ? "bg-brand-gradient" : "bg-ink/15"}`} />
 						<h3 className="mt-4 type-subheading">{stage}</h3>
 						<p className="mt-2 text-base leading-6">{action}</p>
 						{question && (
@@ -66,7 +66,7 @@ async function Walkthrough({ slice }: Variation<"walkthrough">) {
 			</div>
 			<ol className="mt-10 space-y-12 md:space-y-16">
 				{frames.map(({ stage, text: action, question, feedback, decision }) => (
-					<li key={stage} className="border-t-4 border-ink pt-5">
+					<li key={stage} className={infoBlock}>
 						<h2 className="type-heading">{stage}</h2>
 						<div className="mt-6 grid gap-x-6 gap-y-8 lg:grid-cols-12">
 							<div className="border-2 border-ink bg-white p-6 md:p-8 lg:col-span-7">

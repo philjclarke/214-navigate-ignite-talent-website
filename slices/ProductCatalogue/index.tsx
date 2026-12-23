@@ -3,6 +3,7 @@ import Link from "next/link";
 import { asText, type Content } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import type { SliceComponentProps } from "@prismicio/react";
+import { CardAction } from "@/components/CardAction";
 import { card, cardLink, section } from "@/components/styles";
 import { getCatalogue } from "@/lib/get-catalogue";
 
@@ -36,6 +37,7 @@ const ProductCatalogue: FC<ProductCatalogueProps> = async ({ slice }) => {
 									<p className="mt-4 max-w-[56ch] font-semibold">{data.headline}</p>
 									<p className="mt-5 type-caption font-semibold">Illustrative example</p>
 									<p className="mt-1 max-w-[60ch] text-base leading-6">{asText(data.example)}</p>
+									<CardAction>View campaign</CardAction>
 								</li>
 							))}
 						</ul>

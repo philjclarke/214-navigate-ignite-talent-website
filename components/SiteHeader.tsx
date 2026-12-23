@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
+import { CardAction } from "@/components/CardAction";
 import { NavItem } from "@/components/NavItem";
 import { Photo } from "@/components/Photo";
 import { SiteName } from "@/components/SiteName";
@@ -186,6 +187,7 @@ function DesktopMenu({ menu, pathname, here, open, onToggle }: MenuProps & { ope
 										<NavItem link={menu.feature} onNavigate={() => onToggle(false)} className={menu.feature.pending ? "" : cardLink} />
 									</p>
 									{menu.feature.text && <p className="mt-3">{menu.feature.text}</p>}
+									{!menu.feature.pending && <CardAction>Find out more</CardAction>}
 								</div>
 							</div>
 						)}
