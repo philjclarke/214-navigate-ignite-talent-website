@@ -61,11 +61,8 @@ test("examples can be filtered by market and lead to the product", async ({ page
 	await expect(page).toHaveURL("/universities/clearing-recruitment");
 });
 
-test("a product opens its own story, which returns to it", async ({ page }) => {
-	await open(page, STORIES);
-	await page.goto("/universities/clearing-recruitment");
-	await page.getByRole("link", { name: "Experience it as a student" }).last().click();
-	await expect(page).toHaveURL(`${STORIES}?product=clearing-recruitment`);
+test("a product's own story returns to it", async ({ page }) => {
+	await open(page, `${STORIES}?product=clearing-recruitment`);
 	await expect(page.getByRole("heading", { name: "Does the course still have places?" })).toBeVisible();
 	await page.getByRole("link", { name: "Return to Clearing Recruitment" }).click();
 	await expect(page).toHaveURL("/universities/clearing-recruitment");

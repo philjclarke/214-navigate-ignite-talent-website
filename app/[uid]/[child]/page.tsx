@@ -5,6 +5,7 @@ import { isFilled } from "@prismicio/client";
 import { getPreviewRef } from "@prismicio/next";
 import { PrismicRichText, SliceZone } from "@prismicio/react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CampaignExample } from "@/components/CampaignExample";
 import { EnquirySection } from "@/components/EnquirySection";
 import { PageOpening } from "@/components/PageOpening";
 import { ShareActions } from "@/components/ShareActions";
@@ -35,14 +36,19 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 		<>
 			<Breadcrumbs trail={[{ href: `/${uid}`, label: marketName ?? uid }]} current={name ?? child} />
 			<PageOpening name={name} headline={headline} aside={
-					<>
-						<StudentExample product={product} />
-						{hasStories && (
-							<Link href={`${STORIES_PATH}?product=${child}`} className={`${textLink} mt-5 inline-block print:hidden`}>
-								Experience it as a student
-							</Link>
-						)}
-					</>
+					// Missing, not empty, on a product last published before the field existed.
+					product.data.campaign_steps?.length ? (
+						<CampaignExample product={product} />
+					) : (
+						<>
+							<StudentExample product={product} />
+							{hasStories && (
+								<Link href={`${STORIES_PATH}?product=${child}`} className={`${textLink} mt-5 inline-block print:hidden`}>
+									Experience it as a student
+								</Link>
+							)}
+						</>
+					)
 				}
 			>
 				<p>{summary}</p>

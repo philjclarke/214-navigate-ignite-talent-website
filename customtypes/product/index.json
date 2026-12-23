@@ -73,6 +73,39 @@
       }
     },
     "Student example": {
+      "campaign_title": {
+        "type": "Text",
+        "config": {
+          "label": "Campaign example: title"
+        }
+      },
+      "campaign_steps": {
+        "type": "Group",
+        "config": {
+          "label": "Campaign example: what the student does, step by step",
+          "repeat": true,
+          "fields": {
+            "title": {
+              "type": "Text",
+              "config": {
+                "label": "Step"
+              }
+            },
+            "text": {
+              "type": "Text",
+              "config": {
+                "label": "What happens"
+              }
+            }
+          }
+        }
+      },
+      "campaign_result": {
+        "type": "Text",
+        "config": {
+          "label": "Campaign example: what the buyer sees"
+        }
+      },
       "example": {
         "type": "StructuredText",
         "config": {

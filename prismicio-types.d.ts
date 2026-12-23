@@ -470,6 +470,31 @@ interface PageDocumentData {
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
 /**
+ * Item in *Product → Campaign example: what the student does, step by step*
+ */
+export interface ProductDocumentDataCampaignStepsItem {
+	/**
+	 * Step field in *Product → Campaign example: what the student does, step by step*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.campaign_steps[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * What happens field in *Product → Campaign example: what the student does, step by step*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.campaign_steps[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
  * Item in *Product → Items to tick or choose from*
  */
 export interface ProductDocumentDataExampleItemsItem {
@@ -575,6 +600,39 @@ interface ProductDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	question: prismic.KeyTextField;/**
+	 * Campaign example: title field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.campaign_title
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	campaign_title: prismic.KeyTextField;
+	
+	/**
+	 * Campaign example: what the student does, step by step field in *Product*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.campaign_steps[]
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	campaign_steps: prismic.GroupField<Simplify<ProductDocumentDataCampaignStepsItem>>;
+	
+	/**
+	 * Campaign example: what the buyer sees field in *Product*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product.campaign_result
+	 * - **Tab**: Student example
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	campaign_result: prismic.KeyTextField;
+	
+	/**
 	 * What the student does field in *Product*
 	 *
 	 * - **Field Type**: Rich Text
@@ -2554,6 +2612,7 @@ declare module "@prismicio/client" {
 			PageDocumentDataSlicesSlice,
 			ProductDocument,
 			ProductDocumentData,
+			ProductDocumentDataCampaignStepsItem,
 			ProductDocumentDataExampleItemsItem,
 			SettingsDocument,
 			SettingsDocumentData,
