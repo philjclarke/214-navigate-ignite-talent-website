@@ -16,7 +16,7 @@ const ProductCatalogue: FC<ProductCatalogueProps> = async ({ slice }) => {
 
 	return (
 		<div data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className="bg-mist">
-			<section className={`${section} space-y-14 md:space-y-20`}>
+			<section className={`${section} space-y-16 md:space-y-28`}>
 				{heading && <h2 className="type-heading">{heading}</h2>}
 				{groups.map((group) => (
 					<div key={group.href}>
@@ -25,7 +25,7 @@ const ProductCatalogue: FC<ProductCatalogueProps> = async ({ slice }) => {
 								{group.name}
 							</Link>
 						</Group>
-						<ul className="mt-6 grid gap-5 md:grid-cols-2 md:gap-6">
+						<ul className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-6">
 							{group.products.map(({ id, url, data }) => (
 								<li key={id} className={`${card} only:md:col-span-2`}>
 									<Name className="type-subheading">

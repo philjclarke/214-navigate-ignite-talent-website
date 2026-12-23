@@ -39,5 +39,11 @@ export const gradientLine = "block h-1 w-24 bg-brand-gradient";
 /** The 1280px container and its side margins. */
 export const container = "mx-auto max-w-7xl px-5 md:px-6";
 
+/** The space under a page's opening, the same as under any section. */
+export const openingSpace = "pt-10 pb-16 md:pt-14 md:pb-28";
+
 /** A page section: the container with the standard space above and below. */
-export const section = `${container} py-14 md:py-20`;
+export const section = `${container} py-16 md:py-28`;
+
+/** Between two sections on the same background, so each reads as its own. */
+export const divider = "border-t border-ink/15";

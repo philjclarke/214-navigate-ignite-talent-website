@@ -134,6 +134,14 @@
   .prose-ignite h3 {
     @apply type-subheading;
   }
+  /* More space above a heading than below it, so it belongs to the text it introduces.
+     Important, to win over the even spacing utilities. */
+  .prose-ignite * + h2 {
+    margin-top: 4rem !important;
+  }
+  .prose-ignite * + h3 {
+    margin-top: 2.5rem !important;
+  }
   .prose-ignite a {
     @apply underline decoration-2 underline-offset-4;
   }

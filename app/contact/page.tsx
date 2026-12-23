@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getPreviewRef } from "@prismicio/next";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { gradientLine, section } from "@/components/styles";
+import { container, gradientLine, openingSpace } from "@/components/styles";
 import { getOffers } from "@/lib/get-catalogue";
 import { isTestMode } from "@/lib/mailer";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 	return (
-		<div className={`${section} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
+		<div className={`${container} ${openingSpace} grid gap-10 lg:grid-cols-12 lg:gap-6`}>
 			<div className="lg:col-span-5">
 				<h1 className="type-title">What would you like to achieve?</h1>
 				<span aria-hidden className={`mt-7 ${gradientLine}`} />

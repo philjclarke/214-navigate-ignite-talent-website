@@ -3,7 +3,7 @@ import { isFilled, type Content } from "@prismicio/client";
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, PrismicText, type SliceComponentProps } from "@prismicio/react";
 import { Photo } from "@/components/Photo";
-import { buttonPrimary, buttonSecondary, card, cardLink, container, gradientLine } from "@/components/styles";
+import { buttonPrimary, buttonSecondary, card, cardLink, container, gradientLine, openingSpace, section } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
 
 export type HeroProps = SliceComponentProps<Content.HeroSlice>;
@@ -20,7 +20,7 @@ function PageHero({ slice }: Variation<"page">) {
 		<section
 			data-slice-type={slice.slice_type}
 			data-slice-variation={slice.variation}
-			className={`${container} pt-10 pb-14 md:pt-14 md:pb-20`}
+			className={`${container} ${openingSpace}`}
 		>
 			<h1 className="max-w-[18ch] type-title">
 				<PrismicText field={slice.primary.heading} />
@@ -49,66 +49,67 @@ async function HomeHero({ slice }: Variation<"default">) {
 	const choices = (slice.primary.choices ?? []).filter(({ link }) => isLive(link, live));
 
 	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-			className={`${container} grid gap-x-6 gap-y-12 pt-10 pb-14 md:pb-20 lg:grid-cols-12 lg:gap-y-8 lg:pt-8`}
-		>
-			<div className="lg:col-span-7">
-				{isFilled.keyText(eyebrow) && <p className="mb-5 font-semibold">{eyebrow}</p>}
-				<h1 className="type-display">
-					<PrismicText field={heading} />
-				</h1>
-				<span aria-hidden className={`mt-6 ${gradientLine}`} />
-				{isFilled.richText(text) && (
-					<p className="mt-6 max-w-[40ch] type-lead">
-						<PrismicText field={text} />
-					</p>
-				)}
-				{actions.length > 0 && (
-					<div className="mt-6 flex flex-wrap gap-4">
-						{actions.map((action, index) => (
-							<PrismicNextLink
-								key={action.text}
-								field={action}
-								className={`${index === 0 ? buttonPrimary : buttonSecondary} max-md:w-full`}
-							/>
-						))}
-					</div>
-				)}
-			</div>
+		<div data-slice-type={slice.slice_type} data-slice-variation={slice.variation} className="flex flex-col">
+			{/* On a phone this box dissolves, so the portrait can follow the choices. */}
+			<section className="contents lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-12 lg:gap-x-6 lg:px-6 lg:pt-8 lg:pb-28">
+				<div className="px-5 pt-10 pb-16 md:px-6 md:pb-28 lg:col-span-7 lg:p-0">
+					{isFilled.keyText(eyebrow) && <p className="mb-5 font-semibold">{eyebrow}</p>}
+					<h1 className="type-display">
+						<PrismicText field={heading} />
+					</h1>
+					<span aria-hidden className={`mt-6 ${gradientLine}`} />
+					{isFilled.richText(text) && (
+						<p className="mt-6 max-w-[40ch] type-lead">
+							<PrismicText field={text} />
+						</p>
+					)}
+					{actions.length > 0 && (
+						<div className="mt-8 flex flex-wrap gap-4">
+							{actions.map((action, index) => (
+								<PrismicNextLink
+									key={action.text}
+									field={action}
+									className={`${index === 0 ? buttonPrimary : buttonSecondary} max-md:w-full`}
+								/>
+							))}
+						</div>
+					)}
+				</div>
 
-			<div className="max-lg:order-last lg:col-span-5">
-				<Photo
-					field={image}
-					brief={image_brief}
-					shape="portrait"
-					priority
-					sizes="(min-width: 1024px) 32rem, 100vw"
-					className="lg:aspect-auto lg:h-full lg:min-h-96"
-				/>
-			</div>
+				<div className="px-5 py-16 max-lg:order-last md:px-6 md:py-28 lg:col-span-5 lg:p-0">
+					<Photo
+						field={image}
+						brief={image_brief}
+						shape="portrait"
+						priority
+						sizes="(min-width: 1024px) 32rem, 100vw"
+						className="lg:aspect-auto lg:h-full lg:min-h-96"
+					/>
+				</div>
+			</section>
 
 			{choices.length > 0 && (
-				<div className="lg:col-span-12">
-					<div className="grid gap-x-6 gap-y-4 lg:grid-cols-12 lg:items-end">
-						<h2 className="type-heading lg:col-span-5">{choices_heading}</h2>
-						<div className="max-w-[64ch] lg:col-span-7">
-							<PrismicRichText field={choices_text} />
+				<div className="bg-mist">
+					<section className={section}>
+						<div className="grid gap-x-6 gap-y-4 lg:grid-cols-12 lg:items-end">
+							<h2 className="type-heading lg:col-span-5">{choices_heading}</h2>
+							<div className="max-w-[64ch] lg:col-span-7">
+								<PrismicRichText field={choices_text} />
+							</div>
 						</div>
-					</div>
-					<ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-						{choices.map(({ link, text: description }) => (
-							<li key={link.text} className={card}>
-								<h3 className="type-subheading">
-									<PrismicNextLink field={link} className={cardLink} />
-								</h3>
-								<p className="mt-3">{description}</p>
-							</li>
-						))}
-					</ul>
+						<ul className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4 lg:gap-6">
+							{choices.map(({ link, text: description }) => (
+								<li key={link.text} className={card}>
+									<h3 className="type-subheading">
+										<PrismicNextLink field={link} className={cardLink} />
+									</h3>
+									<p className="mt-3">{description}</p>
+								</li>
+							))}
+						</ul>
+					</section>
 				</div>
 			)}
-		</section>
+		</div>
 	);
 }

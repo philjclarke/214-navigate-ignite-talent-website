@@ -30,7 +30,7 @@ async function PointList({ slice }: Variation<"default">) {
 						<PrismicRichText field={text} />
 					</div>
 				)}
-				<ul className={`grid gap-x-6 gap-y-10 ${heading ? "mt-10" : ""} ${COLUMNS[points.length] ?? "lg:grid-cols-3"}`}>
+				<ul className={`grid gap-x-6 gap-y-10 ${heading ? "mt-10 md:mt-12" : ""} ${COLUMNS[points.length] ?? "lg:grid-cols-3"}`}>
 					{points.map((point) => {
 						const Heading = heading ? "h3" : "h2";
 						return (
@@ -65,7 +65,7 @@ function Timeline({ slice }: Variation<"timeline">) {
 						<PrismicRichText field={text} />
 					</div>
 				)}
-				<ol className="mt-10 border-b border-ink/15">
+				<ol className="mt-10 md:mt-12 border-b border-ink/15">
 					{events.map(({ date, by, text: event, source }) => (
 						<li key={event} className="grid gap-x-6 gap-y-1 border-t border-ink/15 py-5 lg:grid-cols-12">
 							<p className="lg:col-span-4">

@@ -80,7 +80,7 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 			{others.length > 0 && (
 				<section className={`${section} print:hidden`}>
 					<h2 className="type-heading">Other campaigns</h2>
-					<ul className={`mt-8 grid gap-5 md:gap-6 ${others.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+					<ul className={`mt-10 grid md:mt-12 gap-5 md:gap-6 ${others.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
 						{others.map(({ id, url, data }) => (
 							<li key={id} className={card}>
 								<h3 className="type-subheading">
