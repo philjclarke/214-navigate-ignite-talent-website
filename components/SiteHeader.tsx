@@ -147,7 +147,7 @@ function DesktopMenu({ menu, pathname, here, open, onToggle }: MenuProps & { ope
 				aria-controls={panelId}
 				onClick={() => onToggle(!open)}
 				className={`relative flex items-center gap-1.5 py-3.5 text-base font-semibold decoration-2 underline-offset-4 ${focusRing} after:absolute after:inset-x-0 after:bottom-0 after:h-1 ${
-					open ? "after:bg-brand-gradient" : `hover:underline ${here ? "after:bg-ink" : ""}`
+					open ? "after:bg-brand-gradient" : here ? "after:bg-ink" : "hover:underline"
 				}`}
 			>
 				{menu.label}
