@@ -36,7 +36,8 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 		<>
 			<Breadcrumbs trail={[{ href: `/${uid}`, label: marketName ?? uid }]} current={name ?? child} />
 			<PageOpening name={name} headline={headline} aside={
-					product.data.campaign_steps.length > 0 ? (
+					// Missing, not empty, on a product last published before the field existed.
+					product.data.campaign_steps?.length ? (
 						<CampaignExample product={product} />
 					) : (
 						<>

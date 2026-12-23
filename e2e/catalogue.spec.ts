@@ -28,6 +28,23 @@ async function open(page: Page, route: string) {
 	test.skip(missing > 0, `${route} isn't published yet`);
 }
 
+for (const route of [
+	"/universities/student-decision-research",
+	"/universities/open-day-recruitment",
+	"/universities/clearing-recruitment",
+	"/universities/course-department-recruitment",
+	...PRODUCTS.map(([product]) => product),
+]) {
+	test(`${route} shows a campaign in three steps and what the buyer sees`, async ({ page }) => {
+		await open(page, route);
+		const campaign = page.getByRole("region").filter({ hasText: "Illustrative example" });
+		test.skip((await campaign.count()) === 0, "Its campaign example isn't published yet");
+		await expect(campaign.getByRole("listitem")).toHaveCount(3);
+		await expect(campaign.getByRole("heading", { name: "What you see" })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Experience it as a student" }).and(page.locator("main a"))).toHaveCount(0);
+	});
+}
+
 for (const [route, action] of PRODUCTS) {
 	test(`${route} leads to an enquiry about it`, async ({ page }) => {
 		await open(page, route);

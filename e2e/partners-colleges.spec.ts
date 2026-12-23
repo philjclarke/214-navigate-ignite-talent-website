@@ -32,12 +32,15 @@ async function fill(page: Page, email: string) {
 }
 const send = (page: Page) => page.getByRole("button", { name: "Send application" });
 
-test("the homepage leads to an application", async ({ page }) => {
-	await open(page, APPLY);
-	await page.goto("/");
-	await page.getByRole("main").getByRole("link", { name: "Apply", exact: true }).click();
-	await expect(page).toHaveURL(APPLY);
-});
+for (const start of ["/", "/products"]) {
+	test(`${start} leads to the partner offer before the application`, async ({ page }) => {
+		await page.goto(start);
+		const offer = page.getByRole("main").getByRole("link", { name: "See what partners get" });
+		test.skip((await offer.count()) === 0, "The link to the offer isn't published yet");
+		await offer.click();
+		await expect(page).toHaveURL(PARTNERS);
+	});
+}
 
 test("the partners page leads to an application, and keeps campaigns open to everyone", async ({ page }) => {
 	await open(page, PARTNERS);
