@@ -55,7 +55,7 @@ export default async function ChildPage({ params }: PageProps<"/[uid]/[child]">)
 			<PageOpening name={name} headline={headline} aside={
 					<>
 						{campaign ? <CampaignExample {...campaign} /> : <StudentExample product={product} />}
-						{hasStories && (
+						{hasStories && !campaign && (
 							<Link href={`${STORIES_PATH}?product=${child}`} className={`${textLink} mt-5 inline-block print:hidden`}>
 								Experience it as a student
 							</Link>
