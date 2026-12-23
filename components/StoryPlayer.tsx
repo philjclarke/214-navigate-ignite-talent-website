@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { PrismicRichText } from "@prismicio/react";
+import { CardAction } from "@/components/CardAction";
 import { buttonPrimary, buttonSecondary, card, textLink } from "@/components/styles";
 import type { Story } from "@/lib/story";
 
@@ -69,6 +70,7 @@ export function StoryPlayer({ stories, product }: Props) {
 								{item.title}
 							</button>
 						</h2>
+						<CardAction down>{item.href === href ? "Showing below" : "Try this story"}</CardAction>
 					</li>
 				))}
 			</ul>

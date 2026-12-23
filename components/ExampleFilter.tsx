@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CardAction } from "@/components/CardAction";
 import { card, cardLink } from "@/components/styles";
 
 type Example = { href: string; market: string; product: string; text: string };
@@ -39,6 +40,7 @@ export function ExampleFilter({ examples, markets }: { examples: Example[]; mark
 							</Link>
 						</h3>
 						<p className="mt-4 text-base leading-6">{example.text}</p>
+						<CardAction>View campaign</CardAction>
 					</li>
 				))}
 			</ul>

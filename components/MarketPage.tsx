@@ -3,12 +3,13 @@ import { isFilled } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import type { MarketDocument, PackageDocument } from "@/prismicio-types";
 import type { Offer } from "@/lib/enquiry/options";
+import { CardAction } from "@/components/CardAction";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DatedNote } from "@/components/DatedNote";
 import { PackagePanel } from "@/components/PackagePanel";
 import { PageOpening } from "@/components/PageOpening";
 import { EnquirySection } from "@/components/EnquirySection";
-import { buttonPrimary, card, cardLink, section } from "@/components/styles";
+import { buttonPrimary, card, cardLink, divider, section } from "@/components/styles";
 
 type Props = { market: MarketDocument; packages: PackageDocument[]; offers: Offer[] };
 
@@ -44,6 +45,7 @@ export function MarketPage({ market, packages, offers }: Props) {
 								</h2>
 								<p className="mt-4 font-semibold">{product.headline}</p>
 								<p className="mt-2 max-w-[56ch]">{product.summary}</p>
+								<CardAction>View campaign</CardAction>
 							</li>
 						))}
 					</ul>
@@ -51,10 +53,12 @@ export function MarketPage({ market, packages, offers }: Props) {
 			)}
 			<DatedNote market={market} />
 			{offered.length > 0 && (
-				<div className={`${section} space-y-6 ${market.data.note_heading ? "pt-0! md:pt-0!" : ""}`}>
-					{offered.map((item) => (
-						<PackagePanel key={item.id} item={item} market={market.uid} />
-					))}
+				<div className={market.data.note_heading ? divider : undefined}>
+					<div className={`${section} space-y-6`}>
+						{offered.map((item) => (
+							<PackagePanel key={item.id} item={item} market={market.uid} />
+						))}
+					</div>
 				</div>
 			)}
 			<EnquirySection heading="What would you like to achieve?" offers={offers} market={market.uid} />

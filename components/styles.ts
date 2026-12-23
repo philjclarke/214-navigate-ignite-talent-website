@@ -19,7 +19,8 @@ export const textLink =
 	"font-semibold underline decoration-2 underline-offset-4 hover:decoration-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-current";
 
 /**
- * The one card: a white panel under a solid ink rule. The gradient runs along
+ * The one card, only for things that link or can be chosen. It ends with a
+ * CardAction saying what happens next. A white panel under a solid ink rule. The gradient runs along
  * the rule while the card is hovered, focused or marked data-selected, which
  * is the brief's "active selection". A card that links is one link, made by
  * stretching the title's link over it (cardLink), so its title names it.
@@ -33,11 +34,20 @@ export const card =
 export const cardLink =
 	"decoration-2 underline-offset-4 group-hover:underline before:absolute before:inset-0 focus-visible:outline-none focus-visible:before:outline-3 focus-visible:before:outline-offset-3 focus-visible:before:outline-ink";
 
+/** A block of information that isn't a link. Plain on purpose, so it can't be mistaken for a card. */
+export const infoBlock = "border-t border-ink/30 pt-5";
+
 /** The gradient line: once on a page, under its main heading. */
 export const gradientLine = "block h-1 w-24 bg-brand-gradient";
 
 /** The 1280px container and its side margins. */
 export const container = "mx-auto max-w-7xl px-5 md:px-6";
 
+/** The space under a page's opening, the same as under any section. */
+export const openingSpace = "pt-10 pb-16 md:pt-14 md:pb-28";
+
 /** A page section: the container with the standard space above and below. */
-export const section = `${container} py-14 md:py-20`;
+export const section = `${container} py-16 md:py-28`;
+
+/** Between two sections on the same background, so each reads as its own. */
+export const divider = "border-t border-ink/15";

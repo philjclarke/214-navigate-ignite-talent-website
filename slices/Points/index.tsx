@@ -3,7 +3,7 @@ import { isFilled, type Content, type DateField, type LinkField } from "@prismic
 import { getPreviewRef, PrismicNextLink } from "@prismicio/next";
 import { PrismicRichText, type SliceComponentProps } from "@prismicio/react";
 import { ShortDate } from "@/components/ShortDate";
-import { section, textLink } from "@/components/styles";
+import { infoBlock, section, textLink } from "@/components/styles";
 import { getLivePaths, isLive } from "@/lib/get-site-nav";
 
 export type PointsProps = SliceComponentProps<Content.PointsSlice>;
@@ -30,11 +30,11 @@ async function PointList({ slice }: Variation<"default">) {
 						<PrismicRichText field={text} />
 					</div>
 				)}
-				<ul className={`grid gap-x-6 gap-y-10 ${heading ? "mt-10" : ""} ${COLUMNS[points.length] ?? "lg:grid-cols-3"}`}>
+				<ul className={`grid gap-x-6 gap-y-10 ${heading ? "mt-10 md:mt-12" : ""} ${COLUMNS[points.length] ?? "lg:grid-cols-3"}`}>
 					{points.map((point) => {
 						const Heading = heading ? "h3" : "h2";
 						return (
-							<li key={point.heading} className="border-t-4 border-ink pt-5">
+							<li key={point.heading} className={infoBlock}>
 								<Heading className="type-subheading">{point.heading}</Heading>
 								{isFilled.richText(point.text) && (
 									<div className="mt-3 max-w-[48ch] space-y-4">
@@ -65,7 +65,7 @@ function Timeline({ slice }: Variation<"timeline">) {
 						<PrismicRichText field={text} />
 					</div>
 				)}
-				<ol className="mt-10 border-b border-ink/15">
+				<ol className="mt-10 border-b border-ink/15 md:mt-12">
 					{events.map(({ date, by, text: event, source }) => (
 						<li key={event} className="grid gap-x-6 gap-y-1 border-t border-ink/15 py-5 lg:grid-cols-12">
 							<p className="lg:col-span-4">

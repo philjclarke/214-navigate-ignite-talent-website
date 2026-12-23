@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { container, gradientLine } from "@/components/styles";
+import { container, gradientLine, openingSpace } from "@/components/styles";
 
 type Props = { name: string | null; headline: string | null; children: ReactNode; aside?: ReactNode };
 
 /** The opening of a market or product page: its name, its question, an introduction, and room for a student example. */
 export function PageOpening({ name, headline, children, aside }: Props) {
 	return (
-		<div className={`${container} grid gap-x-6 gap-y-12 pt-10 pb-14 md:pt-14 md:pb-20 lg:grid-cols-12`}>
+		<div className={`${container} grid gap-x-6 gap-y-12 ${openingSpace} lg:grid-cols-12`}>
 			<div className={aside ? "lg:col-span-7" : "lg:col-span-10"}>
 				<h1 className="type-title">{name}</h1>
 				<span aria-hidden className={`mt-7 ${gradientLine}`} />
