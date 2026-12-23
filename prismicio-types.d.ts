@@ -1673,7 +1673,7 @@ export interface HeroSliceDefaultPrimary {
 	secondary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
-	 * Portrait (shown in black and white) field in *Hero → Default → Primary*
+	 * Photo beside the headline (shown in black and white) field in *Hero → Default → Primary*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -1691,6 +1691,16 @@ export interface HeroSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	image_brief: prismic.KeyTextField;
+	
+	/**
+	 * Silent looping clip, MP4 under 5 MB (optional; phones show the photo) field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	video: prismic.LinkToMediaField<prismic.FieldState, never>;
 	
 	/**
 	 * Heading above the choices field in *Hero → Default → Primary*
